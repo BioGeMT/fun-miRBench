@@ -59,43 +59,34 @@ def number(value) -> str:
 
 
 def key_results(frame: pd.DataFrame, predictor_labels: dict[str, str] | None = None) -> list[str]:
-    """Summarize primary FPS results using the main report's comparison style."""
+    """Summarize the primary FPS results for this experiment."""
     predictor_labels = predictor_labels or {}
     fps = frame[frame.universe == "fps"]
     if fps.empty:
         return ["No FPS metric rows are available."]
 
     metrics = (("average_precision", "AP"), ("auroc", "AUROC"), ("spearman", "Spearman"))
-    predictors, experiments = fps.predictor.nunique(), fps.experiment_id.nunique()
-    if predictors == 1 and experiments == 1:
+    predictors = fps.predictor.nunique()
+    counts = fps.iloc[0]
+    lines = [f"Classification genes: {int(counts.n_responsive):,} responsive, "
+             f"{int(counts.n_no_response):,} no-response."]
+    if predictors == 1:
         row = fps.iloc[0]
-        lines = [f"FPS {label}: {number(row[column])}." for column, label in metrics]
+        tool = row.predictor
+        lines.extend(f"FPS {label} ({predictor_labels.get(tool, tool)}): {number(row[column])}."
+                     for column, label in metrics)
         if pd.isna(row.average_precision):
             lines.append(f"Classification unavailable: {row.classification_note}.")
         if pd.isna(row.spearman):
             lines.append(f"Continuous metrics unavailable: {row.spearman_na_reason}.")
         return lines
 
-    if predictors == 1:
-        tool = fps.predictor.iloc[0]
-        label = predictor_labels.get(tool, tool)
-        lines = []
-        for column, name in metrics:
-            values = fps[column].dropna()
-            if len(values):
-                lines.append(f"Mean FPS {name}: {number(values.mean())} over {len(values)} comparisons ({label}).")
-            else:
-                reason = fps.classification_note.iloc[0] if column in {"average_precision", "auroc"} else fps.spearman_na_reason.iloc[0]
-                lines.append(f"No FPS {name} is available: {reason}.")
-        return lines
-
     means = fps.groupby("predictor")[[column for column, _ in metrics]].mean()
-    lines = []
     for column, name in metrics:
         available = means[column].dropna()
         if len(available):
             winner = available.idxmax()
-            lines.append(f"Highest mean FPS {name}: {predictor_labels.get(winner, winner)} ({number(available[winner])}).")
+            lines.append(f"Highest FPS {name}: {predictor_labels.get(winner, winner)} ({number(available[winner])}).")
         else:
             reason_column = "classification_note" if column in {"average_precision", "auroc"} else "spearman_na_reason"
             reasons = [str(value) for value in fps[reason_column].dropna().unique() if str(value)]

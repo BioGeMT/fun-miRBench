@@ -170,16 +170,20 @@ class DetailedMetricTests(unittest.TestCase):
     def test_report_key_results_use_primary_fps_and_explain_unavailable_metrics(self):
         frame = pd.DataFrame([
             {"universe": "fps", "experiment_id": "E1", "predictor": "a", "average_precision": .5,
-             "auroc": .7, "spearman": .2, "classification_note": "", "spearman_na_reason": ""},
+             "auroc": .7, "spearman": .2, "n_responsive": 4, "n_no_response": 6,
+             "classification_note": "", "spearman_na_reason": ""},
             {"universe": "fps", "experiment_id": "E1", "predictor": "b", "average_precision": .6,
-             "auroc": .8, "spearman": .1, "classification_note": "", "spearman_na_reason": ""},
+             "auroc": .8, "spearman": .1, "n_responsive": 4, "n_no_response": 6,
+             "classification_note": "", "spearman_na_reason": ""},
             {"universe": "ips", "experiment_id": "E1", "predictor": "b", "average_precision": .99,
-             "auroc": .99, "spearman": .99, "classification_note": "", "spearman_na_reason": ""},
+             "auroc": .99, "spearman": .99, "n_responsive": 4, "n_no_response": 6,
+             "classification_note": "", "spearman_na_reason": ""},
         ])
         lines = key_results(frame)
-        self.assertIn("Highest mean FPS AP: b (0.600).", lines)
-        self.assertIn("Highest mean FPS AUROC: b (0.800).", lines)
-        self.assertIn("Highest mean FPS AP: Tool B (0.600).", key_results(frame, {"b": "Tool B"}))
+        self.assertIn("Highest FPS AP: b (0.600).", lines)
+        self.assertIn("Highest FPS AUROC: b (0.800).", lines)
+        self.assertIn("Classification genes: 4 responsive, 6 no-response.", lines)
+        self.assertIn("Highest FPS AP: Tool B (0.600).", key_results(frame, {"b": "Tool B"}))
         unavailable = frame.iloc[[0]].assign(average_precision=np.nan, auroc=np.nan, spearman=np.nan,
                                               classification_note="Needs both labelled states",
                                               spearman_na_reason="Needs 3 finite genes")
