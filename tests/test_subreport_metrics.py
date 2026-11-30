@@ -180,10 +180,11 @@ class DetailedMetricTests(unittest.TestCase):
              "classification_note": "", "spearman_na_reason": ""},
         ])
         lines = key_results(frame)
-        self.assertIn("Highest FPS AP: b (0.600).", lines)
-        self.assertIn("Highest FPS AUROC: b (0.800).", lines)
+        self.assertIn("Highest FPS (all benchmark pairs) AP: b (0.600).", lines)
+        self.assertIn("Highest FPS (all benchmark pairs) AUROC: b (0.800).", lines)
         self.assertIn("Classification genes: 4 responsive, 6 no-response.", lines)
-        self.assertIn("Highest FPS AP: Tool B (0.600).", key_results(frame, {"b": "Tool B"}))
+        self.assertIn("Highest FPS (all benchmark pairs) AP: Tool B (0.600).",
+                      key_results(frame, {"b": "Tool B"}))
         unavailable = frame.iloc[[0]].assign(average_precision=np.nan, auroc=np.nan, spearman=np.nan,
                                               classification_note="Needs both labelled states",
                                               spearman_na_reason="Needs 3 finite genes")
