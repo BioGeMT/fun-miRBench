@@ -303,7 +303,7 @@ def write_report(path: pathlib.Path, *, comps: pd.DataFrame, set_aside: pd.DataF
         _draw_basic_table(
             ax, settings,
             columns=["Run setting", "Value"], col_widths=[0.27, 0.73], bbox=[LEFT, y - settings_height, WIDTH, settings_height],
-            font_size=REPORT_TABLE_SIZE)
+            font_size=REPORT_TABLE_SIZE, wrap_scale=70)
         y = _bullet_block(
             ax, "Evaluation design",
             [f"Every predictor is scored on the same {n_genes:,} genes; unscored genes rank last.",
