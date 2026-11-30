@@ -63,7 +63,7 @@ def key_results(frame: pd.DataFrame, predictor_labels: dict[str, str] | None = N
     predictor_labels = predictor_labels or {}
     fps = frame[frame.universe == "fps"]
     if fps.empty:
-        return ["No FPS metric rows are available."]
+        return ["No FPS (all benchmark pairs) metric rows are available."]
 
     metrics = (("average_precision", "AP"), ("auroc", "AUROC"), ("spearman", "Spearman"))
     predictors = fps.predictor.nunique()
@@ -73,7 +73,7 @@ def key_results(frame: pd.DataFrame, predictor_labels: dict[str, str] | None = N
     if predictors == 1:
         row = fps.iloc[0]
         tool = row.predictor
-        lines.extend(f"FPS {label} ({predictor_labels.get(tool, tool)}): {number(row[column])}."
+        lines.extend(f"FPS (all benchmark pairs) {label} ({predictor_labels.get(tool, tool)}): {number(row[column])}."
                      for column, label in metrics)
         if pd.isna(row.average_precision):
             lines.append(f"Classification unavailable: {row.classification_note}.")
@@ -86,11 +86,13 @@ def key_results(frame: pd.DataFrame, predictor_labels: dict[str, str] | None = N
         available = means[column].dropna()
         if len(available):
             winner = available.idxmax()
-            lines.append(f"Highest FPS {name}: {predictor_labels.get(winner, winner)} ({number(available[winner])}).")
+            lines.append(f"Highest FPS (all benchmark pairs) {name}: "
+                         f"{predictor_labels.get(winner, winner)} ({number(available[winner])}).")
         else:
             reason_column = "classification_note" if column in {"average_precision", "auroc"} else "spearman_na_reason"
             reasons = [str(value) for value in fps[reason_column].dropna().unique() if str(value)]
-            lines.append(f"No FPS {name} is available: {reasons[0] if reasons else 'no usable comparisons'}.")
+            lines.append(f"No FPS (all benchmark pairs) {name} is available: "
+                         f"{reasons[0] if reasons else 'no usable comparisons'}.")
     return lines
 
 
