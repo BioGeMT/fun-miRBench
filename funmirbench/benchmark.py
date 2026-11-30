@@ -80,6 +80,18 @@ def expression_tenths(expression: pd.Series) -> pd.Series:
     return np.ceil(10 * ranks / len(ranks)).clip(1, 10).astype(int)
 
 
+def _positive_int_setting(value, name: str) -> int:
+    try:
+        parsed = int(value)
+        integral = not isinstance(value, bool) and parsed == float(value)
+    except (TypeError, ValueError, OverflowError):
+        integral = False
+        parsed = 0
+    if not integral or parsed < 1:
+        raise ValueError(f"{name} must be a positive integer")
+    return parsed
+
+
 def score_metrics(score: pd.Series, table: pd.DataFrame, *, min_per_state: int) -> dict:
     """All metrics of one ranking on one comparison. table is indexed by gene_id (the universe)."""
     s = score.reindex(table.index).to_numpy(float)
@@ -176,19 +188,8 @@ def run_benchmark(config_path: pathlib.Path) -> pathlib.Path:
         report_config = {}
     if not isinstance(report_config, dict) or not isinstance(report_config.get("detailed", True), bool):
         raise ValueError("reports must be a mapping with a boolean detailed setting")
-    try:
-        top_n = int(report_config.get("top_n", 100))
-    except (TypeError, ValueError, OverflowError) as exc:
-        raise ValueError("reports.top_n must be a positive integer") from exc
-    if isinstance(report_config.get("top_n"), bool) or top_n < 1 or top_n != float(report_config.get("top_n", 100)):
-        raise ValueError("reports.top_n must be a positive integer")
-    try:
-        report_workers = int(report_config.get("workers", 2))
-    except (TypeError, ValueError, OverflowError) as exc:
-        raise ValueError("reports.workers must be a positive integer") from exc
-    if (isinstance(report_config.get("workers"), bool) or report_workers < 1
-            or report_workers != float(report_config.get("workers", 2))):
-        raise ValueError("reports.workers must be a positive integer")
+    top_n = _positive_int_setting(report_config.get("top_n", 100), "reports.top_n")
+    report_workers = _positive_int_setting(report_config.get("workers", 2), "reports.workers")
     input_dir = resolve_predictor_output_path(config["input_dir"], root)
     if not (input_dir / "comparisons.tsv").is_file():
         raise FileNotFoundError(f"no benchmark tables in {input_dir}; run `uv run funmirbench-download-data`")
