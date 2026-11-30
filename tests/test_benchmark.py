@@ -193,7 +193,9 @@ class EndToEndTests(unittest.TestCase):
             self.assertFalse(list((out / "reports").rglob("*rank_counts*")))
             detailed = pd.read_csv(reports / "experiments/E1/metrics.tsv", sep="\t")
             self.assertNotIn("pearson", detailed.columns)
-            fps = detailed[detailed.universe == "fps"].set_index("experiment_id")
+            self.assertIn("pair_set", detailed.columns)
+            self.assertNotIn("universe", detailed.columns)
+            fps = detailed[detailed.pair_set == "All benchmark pairs"].set_index("experiment_id")
             self.assertTrue((reports / "experiments/E1/plots/overview/fps_classification.png").is_file())
             self.assertTrue((reports / "experiments/E1/plots/predictors/tool/classification.png").is_file())
             self.assertTrue((reports / "experiments/E1/plots/data/fps_tool_curves.tsv.gz").is_file())
@@ -202,7 +204,7 @@ class EndToEndTests(unittest.TestCase):
             for exp in ("E1", "E2"):
                 exp_metrics = detailed if exp == "E1" else pd.read_csv(
                     reports / f"experiments/{exp}/metrics.tsv", sep="\t")
-                fps_metrics = exp_metrics[exp_metrics.universe == "fps"].set_index("experiment_id")
+                fps_metrics = exp_metrics[exp_metrics.pair_set == "All benchmark pairs"].set_index("experiment_id")
                 self.assertAlmostEqual(fps_metrics.loc[exp, "auroc"], tool.loc[exp, "auroc_d05"])
 
     def test_unresolved_genes_use_up_the_budget_and_too_few_genes_leave_out_recovery(self):

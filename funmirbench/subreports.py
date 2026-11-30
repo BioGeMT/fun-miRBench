@@ -155,8 +155,7 @@ def pdf_report(path, title, settings, specs, frame, *, predictor_labels=None):
             return
 
         columns = ["Predictor", "Pair set", "n (+ / -)", "AP", "AUROC", "Spearman"]
-        pair_set = {"fps": "All pairs", "ips": "Common scores", "own_scored": "Predictor scores"}
-        rows = [[(predictor_labels or {}).get(r.predictor, r.predictor), pair_set[r.universe],
+        rows = [[(predictor_labels or {}).get(r.predictor, r.predictor), UNIVERSE_LABELS[r.universe],
                  f"{r.n_responsive} / {r.n_no_response}", number(r.average_precision),
                  number(r.auroc), number(r.spearman)] for r in frame.itertuples(index=False)]
         widths = [.18, .23, .20, .09, .12, .18]
@@ -261,7 +260,9 @@ def _write_experiment_subreports(task):
     specs.append((image, "Predictor rank agreement", ["Spearman correlations describe agreement, not target validity.",
                   "Shared-top cells are NA with fewer than three genes or constant ranks."]))
     exp_frame = pd.DataFrame(exp_records)
-    export(exp_frame, folder / "metrics.tsv")
+    metrics_export = exp_frame.rename(columns={"universe": "pair_set"}).copy()
+    metrics_export["pair_set"] = metrics_export["pair_set"].map(UNIVERSE_LABELS)
+    export(metrics_export, folder / "metrics.tsv")
     pdf_report(folder / "REPORT.pdf", "Experiment report", [f"Experiment: {exp}",
                f"miRNA: {comparison['mirna_name']}; cell line: {comparison['cell_line']}",
                f"QC action: {comparison['action']}; dependency group: {comparison['dependency_group']}",
