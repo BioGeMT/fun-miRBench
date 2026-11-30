@@ -15,12 +15,12 @@ from matplotlib.backends.backend_pdf import PdfPages
 from funmirbench import subreport_plots as plots
 from funmirbench.plots import drawn_tools, tool_colors
 from funmirbench.report_pdf import (
-    BLOCK_GAP, BOTTOM, INVENTORY_WRAP_SCALE, LEFT, REPORT_TABLE_SIZE, ROW_HEIGHT, TOP, WIDTH,
+    BLOCK_GAP, BOTTOM, LEFT, REPORT_TABLE_SIZE, ROW_HEIGHT, TOP, WIDTH,
     _bullet_block, _draw_basic_table, _header, _new_page, _paginate_table_rows,
     _save_page, _table_row_weight, draw_plot,
 )
 from funmirbench.subreport_metrics import (
-    UNIVERSES, UNIVERSE_LABELS, metrics, threshold_curves, top_weights, weighted_cdf,
+    UNIVERSES, UNIVERSE_LABELS, metrics, top_weights, weighted_cdf,
 )
 
 logger = logging.getLogger(__name__)
