@@ -140,17 +140,19 @@ def _paginate_table_rows(rows, *, col_widths, wrap_scale=96, max_weight=18.0):
         pages.append(current_page)
     return pages
 
-def _draw_basic_table(ax, rows, *, columns, col_widths, bbox, font_size=REPORT_TABLE_SIZE, wrap_scale=96):
+def _draw_basic_table(ax, rows, *, columns, col_widths, bbox, font_size=REPORT_TABLE_SIZE, wrap_scale=96,
+                      column_wrap_scales=None):
+    wrap_scales = column_wrap_scales or [wrap_scale] * len(col_widths)
     wrapped_rows = [
         [
-            _wrap_table_cell(value, width, wrap_scale=wrap_scale)
-            for value, width in zip(row, col_widths)
+            _wrap_table_cell(value, width, wrap_scale=scale)
+            for value, width, scale in zip(row, col_widths, wrap_scales)
         ]
         for row in rows
     ]
     wrapped_columns = [
-        _wrap_table_cell(value, width, wrap_scale=wrap_scale)
-        for value, width in zip(columns, col_widths)
+        _wrap_table_cell(value, width, wrap_scale=scale)
+        for value, width, scale in zip(columns, col_widths, wrap_scales)
     ]
     table = ax.table(
         cellText=wrapped_rows,
@@ -303,7 +305,7 @@ def write_report(path: pathlib.Path, *, comps: pd.DataFrame, set_aside: pd.DataF
         _draw_basic_table(
             ax, settings,
             columns=["Run setting", "Value"], col_widths=[0.27, 0.73], bbox=[LEFT, y - settings_height, WIDTH, settings_height],
-            font_size=REPORT_TABLE_SIZE, wrap_scale=70)
+            font_size=REPORT_TABLE_SIZE, column_wrap_scales=[96, 70])
         y = _bullet_block(
             ax, "Evaluation design",
             [f"Every predictor is scored on the same {n_genes:,} genes; unscored genes rank last.",

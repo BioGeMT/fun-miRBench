@@ -55,12 +55,13 @@ class DetailedMetricTests(unittest.TestCase):
             with patch("funmirbench.subreports._save_page", side_effect=capture):
                 pdf_report(root / "REPORT.pdf", "Test report", ["Experiment: E1"],
                            [(image, "First plot", ["First caption"]), (image, "Second plot", ["Second caption"])], frame)
-        self.assertEqual(len(pages), 4)
+        self.assertEqual(len(pages), 3)
         self.assertEqual(save_dpi[1:3], [300, 300])
         self.assertIn("First plot", pages[1])
         self.assertNotIn("Second plot", pages[1])
         self.assertIn("Second plot", pages[2])
         self.assertNotIn("First plot", pages[2])
+        self.assertFalse(any("Metric details" in page for page in pages))
 
     def test_ten_predictor_curve_legend_has_no_overlapping_labels(self):
         tools = {f"tool_{i}": f"Synthetic predictor {i}" for i in range(10)}
