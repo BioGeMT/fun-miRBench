@@ -119,7 +119,8 @@ def pdf_report(path, title, settings, specs, frame, *, predictor_labels=None):
                         for setting in settings]
         setting_height = ROW_HEIGHT * (len(setting_rows) + 1)
         _draw_basic_table(ax, setting_rows, columns=["Run setting", "Value"], col_widths=[.27, .73],
-                          bbox=[LEFT, y - setting_height, WIDTH, setting_height], font_size=REPORT_TABLE_SIZE)
+                          bbox=[LEFT, y - setting_height, WIDTH, setting_height], font_size=REPORT_TABLE_SIZE,
+                          wrap_scale=70)
         y -= setting_height + BLOCK_GAP
         y = _bullet_block(ax, "Evaluation design", [
             "Positives: responsive. Negatives: no_response_above_margin. Unresolved genes are excluded from PR and ROC.",
@@ -157,6 +158,11 @@ def pdf_report(path, title, settings, specs, frame, *, predictor_labels=None):
                 fig = None
         if fig is not None:
             _save_plot_page(pdf, fig)
+        # Predictor reports already show AP, AUROC and Spearman in order under
+        # Key results; a one-row Metric details table only repeats that block.
+        if len(frame) == 1:
+            return
+
         columns = ["Predictor", "Pair set", "n (+ / -)", "AP", "AUROC", "Spearman"]
         pair_set = {"fps": "All pairs", "ips": "Common scores", "own_scored": "Predictor scores"}
         rows = [[(predictor_labels or {}).get(r.predictor, r.predictor), pair_set[r.universe],
@@ -194,10 +200,10 @@ def _write_experiment_subreports(task):
             exp_records.append(rec)
             export(curve, plot_data / f"{universe}_{component(tool)}_curves.tsv.gz")
         image = plots.classification(curves, recs, labels, overview_plots, f"{universe}_classification")
-        specs.append((image, f"Classification — {UNIVERSE_LABELS[universe]}", ["PR baselines are dashed; tied genes enter at one threshold.",
+        specs.append((image, f"Classification - {UNIVERSE_LABELS[universe]}", ["PR baselines are dashed; tied genes enter at one threshold.",
                       "Missing curves have too few labelled genes; counts and reasons are in metrics.tsv."]))
         image = plots.enrichment(curves, labels, overview_plots, f"{universe}_enrichment_burden")
-        specs.append((image, f"Enrichment and false-positive burden — {UNIVERSE_LABELS[universe]}", [
+        specs.append((image, f"Enrichment and false-positive burden - {UNIVERSE_LABELS[universe]}", [
                       f"This view uses {UNIVERSE_LABELS[universe].lower()}.",
                       "Running ES uses score blocks, so gene order inside ties cannot create enrichment."]))
         if universe == "fps":
@@ -210,7 +216,7 @@ def _write_experiment_subreports(task):
                                              "classification", palette=colors)
                 second = plots.scatter_and_enrichment(table, ranked[tool], curves[tool], tool,
                                                        labels[tool], colors[tool], tool_plots)
-                pdf_report(pair / "REPORT.pdf", f"{labels[tool]} predictor-experiment report",
+                pdf_report(pair / "REPORT.pdf", f"{labels[tool]} predictor report",
                            [f"Experiment: {exp}", f"miRNA: {comparison['mirna_name']}; predictor: {labels[tool]}",
                             f"QC action: {comparison['action']}; pair set: FPS",
                             f"Minimum genes per classification state: {max(1, min_per_state)}"],
