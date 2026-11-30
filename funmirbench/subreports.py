@@ -109,18 +109,17 @@ def pdf_report(path, title, settings, specs, frame, *, predictor_labels=None):
         setting_rows = [setting.split(": ", 1) if ": " in setting else ["Description", setting]
                         for setting in settings]
         setting_height = ROW_HEIGHT * (len(setting_rows) + 1)
-        _draw_basic_table(ax, setting_rows, columns=["Run setting", "Value"], col_widths=[.27, .73],
+        _draw_basic_table(ax, setting_rows, columns=["Run setting", "Value"], col_widths=[.34, .66],
                           bbox=[LEFT, y - setting_height, WIDTH, setting_height], font_size=REPORT_TABLE_SIZE,
                           wrap_scale=70)
         y -= setting_height + BLOCK_GAP
         y = _bullet_block(ax, "Evaluation design", [
             "Positives: responsive. Negatives: no_response_above_margin. Unresolved genes are excluded from PR and ROC.",
             "Classification on all benchmark pairs ranks missing predictions last; each plot names the pairs it includes.",
-            "Continuous metrics use eligible, finite oriented shrunken log2FC. Enrichment is descriptive, without an NES or p-value.",
+            "Spearman uses eligible genes with finite scores and effects. Enrichment is descriptive, without an NES or p-value.",
         ], y=y)
         y = _bullet_block(ax, "Key results", key_results(frame, predictor_labels), y=y)
-        _bullet_block(ax, "Output tables", ["metrics.tsv and plot-data TSVs contain the plotted values and unavailable-metric reasons.",
-                     "Average precision (AP) is the precision–recall summary; AUROC summarizes the ROC curve."], y=y)
+        _bullet_block(ax, "Output tables", ["metrics.tsv and plot-data TSVs contain values and unavailable-metric reasons; AP summarizes precision–recall."], y=y)
         _save_page(pdf, fig)
         fig = None
         for image, label, lines in specs:
@@ -207,9 +206,12 @@ def _write_experiment_subreports(task):
                 second = plots.scatter_and_enrichment(table, ranked[tool], curves[tool], tool,
                                                        labels[tool], colors[tool], tool_plots)
                 pdf_report(pair / "REPORT.pdf", f"{labels[tool]} predictor report",
-                           [f"Experiment: {exp}", f"miRNA: {comparison['mirna_name']}; predictor: {labels[tool]}",
-                            f"QC action: {comparison['action']}; pair set: FPS",
-                            f"Minimum genes per classification state: {max(1, min_per_state)}"],
+                           [f"Experiment: {exp}", f"miRNA: {comparison['mirna_name']}",
+                            f"Cell line: {comparison['cell_line']}", f"Predictor: {labels[tool]}",
+                            f"QC action: {comparison['action']}",
+                            f"Dependency group: {comparison['dependency_group']}",
+                            f"Pair set: {UNIVERSE_LABELS['fps']}",
+                            f"Minimum classification genes: {max(1, min_per_state)}"],
                            [(first, "Classification", ["Unresolved genes are excluded from PR and ROC."]),
                             (second, "Score and enrichment", ["Coloured points: responsive; grey: no-response or unresolved."])],
                            pair_frame, predictor_labels=labels)
@@ -264,10 +266,11 @@ def _write_experiment_subreports(task):
     metrics_export["pair_set"] = metrics_export["pair_set"].map(UNIVERSE_LABELS)
     export(metrics_export, folder / "metrics.tsv")
     pdf_report(folder / "REPORT.pdf", "Experiment report", [f"Experiment: {exp}",
-               f"miRNA: {comparison['mirna_name']}; cell line: {comparison['cell_line']}",
-               f"QC action: {comparison['action']}; dependency group: {comparison['dependency_group']}",
-               f"Genes: {len(table):,}; top-effect budget: {top_n}",
-               f"Minimum genes per classification state: {max(1, min_per_state)}"],
+               f"miRNA: {comparison['mirna_name']}", f"Cell line: {comparison['cell_line']}",
+               f"QC action: {comparison['action']}",
+               f"Dependency group: {comparison['dependency_group']}",
+               f"Genes: {len(table):,}", f"Top-effect budget: {top_n}",
+               f"Minimum classification genes: {max(1, min_per_state)}"],
                specs, exp_frame, predictor_labels=labels)
 
 
