@@ -178,7 +178,7 @@ def group_bootstrap(values: pd.Series, groups: pd.Series, *, n: int, rng: np.ran
 
 
 # ---------------------------------------------------------------- main
-def run_benchmark(config_path: pathlib.Path) -> pathlib.Path:
+def run_benchmark(config_path: pathlib.Path, *, gene_property_plots: bool = False) -> pathlib.Path:
     config_path = config_path.expanduser().resolve()
     with config_path.open(encoding="utf-8") as handle:
         config = yaml.safe_load(handle)
@@ -331,6 +331,30 @@ def run_benchmark(config_path: pathlib.Path) -> pathlib.Path:
         logger.info("Writing detailed experiment and predictor reports...")
         write_subreports(tables, comps, preds, tools, out, min_per_state=min_per_state,
                          top_n=top_n, workers=report_workers)
+    if gene_property_plots:
+        from funmirbench.gene_conservation import load_utr3_conservation
+        from funmirbench.gene_property_plots import gene_property_membership, write_gene_property_outputs
+
+        logger.info("Preparing 3'UTR length and conservation plots...")
+        membership = gene_property_membership(comps, tables, preds)
+        annotations = load_utr3_conservation(root=root)
+        write_gene_property_outputs(membership, annotations, out / "gene_property_plots")
+        logger.info("Adding gene-property plots to the main report...")
+        write_report(
+            out / "REPORT.pdf",
+            comps=comps,
+            set_aside=set_aside,
+            summary=summary,
+            per=per,
+            coverage=coverage,
+            recovery=recovery,
+            precision=precision,
+            tools=tools,
+            n_genes=len(universe),
+            min_per_state=min_per_state,
+            plots=plots,
+            gene_property_plots=out / "gene_property_plots" / "plots",
+        )
     logger.info("wrote %s", out)
     return out
 
@@ -338,10 +362,15 @@ def run_benchmark(config_path: pathlib.Path) -> pathlib.Path:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the fun-miRBench benchmark.")
     parser.add_argument("--config", type=pathlib.Path, required=True)
+    parser.add_argument(
+        "--gene-property-plots",
+        action="store_true",
+        help="also generate 3'UTR length and conservation plots (downloads Ensembl/UCSC annotations if needed)",
+    )
     parser.add_argument("--log-level", default="INFO", choices=["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"])
     args = parser.parse_args()
     setup_logging(parse_log_level(args.log_level))
-    run_benchmark(args.config)
+    run_benchmark(args.config, gene_property_plots=args.gene_property_plots)
 
 
 if __name__ == "__main__":
