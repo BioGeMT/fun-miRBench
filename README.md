@@ -1,96 +1,99 @@
 # fun-miRBench
 
-Benchmark functional miRNA target predictors on miRNA overexpression (OE) experiments.
+fun-miRBench evaluates miRNA target predictors against gene-expression changes in miRNA overexpression (OE) experiments. The benchmark uses a fixed set of protein-coding genes and reports how well predictor scores rank responsive genes.
 
-## Install
+## Quick start
 
-You need Python 3.10+ and `uv`.
+Requirements: Python 3.10 or later and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-python -m pip install uv
 git clone https://github.com/BioGeMT/fun-miRBench.git
 cd fun-miRBench
+python -m pip install uv
 uv sync
-```
-
-## Repo Layout
-
-- `benchmark.yaml`: the benchmark config
-- `funmirbench/`: the code
-- `metadata/`: the comparisons, gene list, predictor list and miRNA sequences
-- `pipelines/processing/`: from reads to the per-gene benchmark tables
-- `pipelines/standardized_predictors/`: one pipeline per predictor
-- `tests/`: the tests
-- `benchmark_results/`: `REPORT.pdf`, plots and tables of our benchmark run on the 72 OE test experiments
-
-Not tracked by git:
-
-- `data/benchmark_data/`: the per-gene benchmark tables, the benchmark's input
-- `data/predictions/`: predictor scores, the benchmark's input
-- `data/common_resources/`: downloaded miRBase and Ensembl annotation
-- `data/experiments/`: reads, references and DE tables of `pipelines/processing/`
-- `results/<date_time>/`: one folder per benchmark run
-
-## Run The Benchmark
-
-`funmirbench` scores predictors on the overexpression (OE) comparisons of the per-gene benchmark tables, on all genes.
-
-```bash
 uv run funmirbench-download-data
 uv run funmirbench --config benchmark.yaml
 ```
 
-`funmirbench-download-data` puts the benchmark tables in `data/benchmark_data/` (Zenodo [10.5281/zenodo.23988869](https://doi.org/10.5281/zenodo.23988869)) and the predictor scores in `data/predictions/`, and keeps files that are already there; `--force` replaces them with the current Zenodo version. To build them yourself, use `pipelines/processing/` for the tables and `pipelines/standardized_predictors/targetscan/pipeline.py --expand-family-members` for the TargetScan scores.
+The download command fetches the benchmark tables and standardized scores for the default predictors. Existing files are kept; pass `--force` to replace them with the current Zenodo versions. The benchmark writes a timestamped run directory under `results/` by default.
 
-`benchmark.yaml` sets the benchmark tables (`input_dir`), which experiments and predictors to run, and `out_dir`. Each run creates its own folder under `out_dir`, with a copy of the config.
+## Choose a benchmark run
 
-- **Labels:** `state_d05`: responsive, no response above margin, or unresolved at d = 0.5, from the shrunken log2FC (FSOS s-value < 0.05 against d, in the direction of repression; whole shrunken 95% interval below d). Unresolved genes are never negatives.
-- **Genes:** every ranking is scored on the same 19,226-gene list. A gene a tool does not score ranks last; `coverage` is the share of genes it scores.
-- **Scores per comparison:**
-  - Spearman between the score and the oriented shrunken log2FC, overall and within tenths of control expression;
-  - AUROC of responsive against no-response genes, plain and within tenths of control expression (Mann-Whitney over pairs in the same tenth), only where each state has at least 30 genes.
-- **Decoy check:** for each tool, the same Spearman for its scores of the other benchmark miRNAs with a different nt 2–8 seed (`metadata/benchmark_mirnas.tsv`). `spearman_above_decoys_shrunk` is the cognate miRNA's Spearman minus the mean Spearman of its decoys, in Spearman units, so that tools can be compared on it (a z-score would divide by each tool's own decoy SD); it is NA without decoys.
-- **Summaries:**
-  - on all comparisons and on unflagged ones;
-  - mean over comparisons with a 95% interval from 2,000 bootstraps over dependency groups;
-- **Predictors:** the default config runs the five published tools. TargetScan is `targetscan_family_expanded`, which gives every family member the family score; plain `targetscan` stays in the registry and can be selected instead.
-- **Plots**, in `plots/` as PNG:
-  - `coverage`: genes each tool scores, the experiments it is retained in, and the responsive and no-response pairs it covers;
-  - `oe_all_genes`: AUROC at d = 0.5, Spearman with the shrunken log2FC, Spearman rho above decoys and the number of experiments in which each tool ranks first, for every tool on all genes, with y axes that follow the values of the run;
-  - `recovery`: recall by prediction budget, counting every gene in the ranking (genes tied at the budget count by the share taken from their tie), and each experiment's best precision at 50% recall relative to random, among responsive and no-response genes, on the comparisons with at least 30 genes in each state.
-- **Report:** `REPORT.pdf`: run settings, key results, the output tables, the plots, one table per plot with its numbers, and the experiments evaluated and skipped.
+`benchmark.yaml` controls the input tables, experiments, predictors, evaluation settings and output directory. Paths are relative to the YAML file. The default configuration includes all OE comparisons and these predictors: TargetScan family scores, miRDB, microT-CNN, miRBind2 and miRAW.
 
-Outputs: `REPORT.pdf`, `per_comparison.tsv`, `summary.tsv`, `coverage.tsv`, `recovery.tsv`, `precision_at_recall.tsv`, `benchmark_config.yaml`, `plots/`.
+Edit `experiments` to filter comparisons by columns in `comparisons.tsv` (AND across columns, OR among values in a list). Edit `predictors.tool_id` to select tools. To use the separate configuration prepared for the publication run:
 
-Detailed reports are generated by default in a separate `reports/` tree:
+```bash
+uv run funmirbench --config benchmark.publication.yaml
+```
 
-- `reports/experiments/<experiment>/REPORT.pdf`: PR/ROC curves for three pair sets: the Full Pair Set (FPS; every benchmark pair, with missing predictions assigned the lowest rank), the Intersection Pair Set (IPS; pairs scored by every predictor), and algorithm-specific pairs (pairs scored by that predictor). Also includes enrichment, false-positive burden, top-target effect CDFs, recovery, gene heatmaps and predictor agreement.
-- `reports/experiments/<experiment>/metrics.tsv`: all pair-set metrics for that experiment. `plots/overview/` contains cross-predictor figures, `plots/predictors/<tool>/` contains predictor-specific figures, and `plots/data/` contains compressed TSV coordinates, with gene scores and shared annotations stored once per experiment.
-- `reports/experiments/<experiment>/predictors/<tool>/REPORT.pdf`: the tool's FPS classification curves, score-versus-response scatter and enrichment plot, using the experiment's shared plot assets.
+### 3′UTR plots
 
-The main `REPORT.pdf` provides the run-level summary; detailed experiment reports are available separately under `reports/`. Generating all detailed PDFs and 300-dpi plots takes longer than the main summary; set `reports.detailed: false` for a summary-only run. Experiment report trees are generated in parallel; `reports.workers` controls the process count (default 2). `reports.top_n` sets the top-effect CDF budget (default 100).
+Add `--gene-property-plots` to generate 3′UTR length and conservation-score distributions and include both figures in the main report:
 
-## Predictors
+```bash
+uv run funmirbench --config benchmark.publication.yaml --gene-property-plots
+```
 
-A standardized score file is a TSV with the columns `Ensembl_ID`, `Gene_Name`, `miRNA_ID`, `miRNA_Name` and `Score`, on Ensembl 115 (GRCh38) and miRBase 22.1. To add your own predictor, put its file under `data/predictions/`, register it in `metadata/predictions_info.tsv`, and add it to `predictors` in `benchmark.yaml`.
+The plots use the longest annotated protein-coding 3′UTR per gene and mean phastCons conservation score across that UTR. If needed, Ensembl 115 annotations and the UCSC hg38 phastCons100way BigWig are downloaded and cached under `data/resources/`. The BigWig is about 5.5 GB. Figures and source/QC tables are saved in the run's `gene_property_plots/` directory; the figures are also appended to `REPORT.pdf`.
 
-`funmirbench-download-data` fetches the scores of the five published tools. To rebuild one, run `uv run python pipelines/standardized_predictors/<tool>/pipeline.py`; downloads are cached under `data/common_resources/` and the tool's folder.
+## Outputs
 
-- **`targetscan`:** TargetScan v8 `Summary_Counts.all_predictions.txt`, human rows on representative transcripts that agree with Ensembl 115. `Score` is the cumulative weighted context++ score; lower is stronger. `--expand-family-members` gives each family score to every member miRNA without recomputing it, which writes the `targetscan_family_expanded` file used in the benchmark.
-- **`mirdb_mirtarget`:** miRDB v6.0 (MirTarget v4.0) all-score file, mapped to genes through the NCBI gene ID, then the RefSeq ID, with BioMart. Higher is stronger.
-- **`microt_cnn`:** microT-CNN all-score file from Zenodo, with transcripts mapped to genes through Ensembl 115. Higher is stronger.
-- **`mirbind2`:** miRBind2-3UTR predictions from Zenodo record 20609975. The score is a signed repression prediction; lower is stronger.
-- **`miraw`:** miRAW site-level predictions from Figshare (10.6084/m9.figshare.32982218), keeping the highest score per miRNA and gene. Higher is stronger.
+Each run directory contains:
 
-## Build The Benchmark Tables
+- `REPORT.pdf`: run settings, results, figures, tables and included or skipped comparisons.
+- `summary.tsv`, `per_comparison.tsv`: aggregate and per-comparison metrics.
+- `coverage.tsv`, `recovery.tsv`, `precision_at_recall.tsv`: prediction coverage and recovery results.
+- `plots/`: PNG figures and their tabular data.
+- `benchmark_config.yaml`: a copy of the configuration used.
+- `reports/` (when `reports.detailed: true`): detailed experiment and predictor reports.
 
-`pipelines/processing/` goes from reads to the tables, for anyone who wants to rebuild them. It needs `conda` for the aligners and R; see its [README](pipelines/processing/README.md).
+Detailed reports include classification curves, enrichment, false-positive burden, top-effect distributions, recovery, gene-level heatmaps, predictor agreement and `metrics.tsv`. Set `reports.detailed: false` for a summary-only run. `reports.top_n` sets the top-effect plot budget; `reports.workers` sets the number of report-generation processes.
 
-## Add Your Own Experiment
+## How to read the evaluation
 
-`funmirbench-add` adds one OE experiment, from raw reads or a count matrix, to the benchmark tables. It needs `conda` for the aligners and R; see [ADD_EXPERIMENT.md](pipelines/processing/ADD_EXPERIMENT.md).
+- **Gene universe:** every predictor is evaluated against the same 19,226-gene list. A gene without a predictor score ranks last; coverage reports the fraction scored.
+- **Response labels:** at the default margin (d=0.5), genes are `responsive`, `no_response_above_margin` or `unresolved`, based on shrunken log2 fold changes and FSOS s-values. Unresolved genes are not treated as negatives.
+- **Ranking metrics:** Spearman correlation with oriented shrunken log2 fold change is reported overall and within control-expression tenths. AUROC compares responsive with no-response genes overall and within expression tenths, where each group has at least 30 genes.
+- **Decoy comparison:** each predictor's cognate-miRNA Spearman correlation is compared with the mean for other benchmark miRNAs that have a different nt 2–8 seed. The difference is in Spearman units and is unavailable when no decoys exist.
+- **Summaries:** results are shown for all comparisons and for unflagged comparisons. Means have 95% intervals from 2,000 bootstrap samples over dependency groups.
 
-## Tests
+The main report's coverage, ranking and recovery plots summarize these results. Recovery counts the full ranking, including tied scores proportionally; precision at 50% recall is also reported relative to random ranking.
+
+## Inputs and repository layout
+
+- `metadata/`: fixed gene list, miRNA sequences and predictor registry.
+- `data/benchmark_data/`: per-comparison gene-expression tables (downloaded or rebuilt).
+- `data/predictions/`: standardized predictor scores (downloaded or rebuilt).
+- `pipelines/processing/`: workflow for rebuilding expression tables from reads.
+- `pipelines/standardized_predictors/`: one data-preparation pipeline per predictor.
+- `results/`: benchmark run outputs.
+
+Data and run outputs are not tracked by Git. The default benchmark tables are available from [Zenodo record 23988869](https://doi.org/10.5281/zenodo.23988869); the download command also fetches the standardized predictor scores registered in `metadata/predictions_info.tsv`.
+
+## Add data
+
+### Add a predictor
+
+A standardized score file is a TSV with `Ensembl_ID`, `Gene_Name`, `miRNA_ID`, `miRNA_Name` and `Score` columns, using Ensembl 115 / GRCh38 and miRBase 22.1 identifiers. Put the file under `data/predictions/`, add its entry to `metadata/predictions_info.tsv`, then include its `tool_id` in the config.
+
+To rebuild a published predictor's scores, run `uv run python pipelines/standardized_predictors/<tool>/pipeline.py`. TargetScan's benchmark entry, `targetscan_family_expanded`, assigns each family score to every member miRNA; the ordinary `targetscan` entry is also available.
+
+| Benchmark entry | Source and score direction |
+|---|---|
+| `targetscan_family_expanded` | TargetScan v8 context++ cumulative weighted score; lower scores indicate stronger predictions. Each family score is assigned to its member miRNAs. |
+| `mirdb_mirtarget` | miRDB 6.0 / MirTarget 4.0; higher scores indicate stronger predictions. |
+| `microt_cnn` | microT-CNN all-score predictions; higher scores indicate stronger predictions. |
+| `mirbind2` | miRBind2 3′UTR predictions; lower signed repression scores indicate stronger predictions. |
+| `miraw` | miRAW site-level predictions, reduced to the highest score per miRNA-gene pair; higher scores indicate stronger predictions. |
+
+### Add an experiment or rebuild tables
+
+Use [`funmirbench-add`](pipelines/processing/ADD_EXPERIMENT.md) to add one OE experiment from reads or a count matrix. To rebuild the full 72-comparison tables from reads, follow the [processing workflow](pipelines/processing/README.md). It requires Conda, R and the listed RNA-seq tools, and downloads about 1.3 TB of FASTQ data.
+
+## Development
+
+Run the unit tests with:
 
 ```bash
 uv run python -m unittest discover -s tests
@@ -98,4 +101,4 @@ uv run python -m unittest discover -s tests
 
 ## License
 
-The code is under the [MIT License](LICENSE). The benchmark tables on Zenodo are under CC BY 4.0.
+Code is released under the [MIT License](LICENSE). Benchmark tables on Zenodo are licensed CC BY 4.0.
