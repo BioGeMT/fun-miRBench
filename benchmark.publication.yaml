@@ -25,4 +25,4 @@ out_dir: results/publication
 reports:
   detailed: true
   top_n: 100
-  workers: 35
+  workers: 2
