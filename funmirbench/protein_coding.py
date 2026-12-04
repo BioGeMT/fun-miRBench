@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 import gzip
 import logging
 import pathlib
@@ -72,6 +74,7 @@ def _download_file(
     *,
     retries: int = DOWNLOAD_RETRIES,
     timeout: int = DOWNLOAD_TIMEOUT_SECONDS,
+    validator: Callable[[pathlib.Path], None] | None = None,
 ) -> pathlib.Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
     last_error = None
@@ -87,9 +90,21 @@ def _download_file(
             ) as handle:
                 tmp_path = pathlib.Path(handle.name)
                 with urllib.request.urlopen(url, timeout=timeout) as response:
+                    content_length = response.headers.get("Content-Length")
+                    try:
+                        expected_size = int(content_length) if content_length is not None else None
+                    except ValueError as exc:
+                        raise RuntimeError(f"Invalid Content-Length from {url}: {content_length!r}") from exc
                     shutil.copyfileobj(response, handle)
-            if tmp_path.stat().st_size == 0:
+            actual_size = tmp_path.stat().st_size
+            if actual_size == 0:
                 raise RuntimeError(f"Downloaded empty file from {url}")
+            if expected_size is not None and actual_size != expected_size:
+                raise RuntimeError(
+                    f"Downloaded {actual_size} bytes from {url}; expected {expected_size}"
+                )
+            if validator is not None:
+                validator(tmp_path)
             tmp_path.replace(dest)
             tmp_path = None
             return dest

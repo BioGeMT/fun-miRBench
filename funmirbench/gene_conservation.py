@@ -63,10 +63,40 @@ def ensure_phastcons_bigwig(
     """Return the local phastCons BigWig path, downloading it if needed."""
     root = root.resolve()
     phastcons = _resolve_repo_path(root, phastcons_path, DEFAULT_PHASTCONS_REL_PATH)
-    if not phastcons.exists():
-        logger.info("Downloading phastCons BigWig: %s", phastcons)
-        _download_file(phastcons_url, phastcons)
+    if phastcons.exists():
+        try:
+            _validate_phastcons_bigwig(phastcons)
+        except RuntimeError as exc:
+            if phastcons_path is not None:
+                raise
+            logger.warning("Removing invalid cached phastCons BigWig %s: %s", phastcons, exc)
+            phastcons.unlink()
+        else:
+            return phastcons
+
+    logger.info("Downloading phastCons BigWig: %s", phastcons)
+    _download_file(phastcons_url, phastcons, validator=_validate_phastcons_bigwig)
     return phastcons
+
+
+def _validate_phastcons_bigwig(path: pathlib.Path) -> None:
+    """Check that a downloaded or cached file opens as a BigWig with chromosome data."""
+    bigwig = None
+    try:
+        bigwig = pyBigWig.open(str(path))
+        if bigwig is None:
+            raise RuntimeError(f"pyBigWig could not open {path}")
+        if not bigwig.isBigWig():
+            raise RuntimeError(f"{path} is not a BigWig file")
+        if not bigwig.chroms():
+            raise RuntimeError(f"{path} has no chromosome entries")
+    except RuntimeError:
+        raise
+    except Exception as exc:
+        raise RuntimeError(f"Invalid phastCons BigWig {path}: {exc}") from exc
+    finally:
+        if bigwig is not None:
+            bigwig.close()
 
 
 def parse_longest_protein_coding_utr3_transcript_intervals_from_gtf(
