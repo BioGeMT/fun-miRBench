@@ -11,6 +11,7 @@ dependencies = [
     "scipy>=1.11",
     "pyyaml>=6",
     "requests>=2.32",
+    "pyBigWig>=0.3.24",
 ]
 
 [dependency-groups]
