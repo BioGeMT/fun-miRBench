@@ -1,0 +1,28 @@
+# Configuration for the publication benchmark run.
+# Run with: uv run funmirbench --config benchmark.publication.yaml
+# Add --gene-property-plots to also create the 3'UTR length and conservation plots.
+
+# These inputs are relative to this configuration file.
+input_dir: data/benchmark_data
+mirnas_tsv: metadata/benchmark_mirnas.tsv
+predictions_tsv: metadata/predictions_info.tsv
+
+# With no filters, include all overexpression comparisons in input_dir.
+experiments: {}
+
+# Publication predictor set.
+predictors:
+  tool_id: [targetscan_family_expanded, mirdb_mirtarget, microt_cnn, mirbind2, miraw]
+
+evaluation:
+  min_per_state: 30
+  bootstrap: 2000
+  seed: 0
+
+# Keep publication runs separate from exploratory benchmark runs.
+out_dir: results/publication
+
+reports:
+  detailed: true
+  top_n: 100
+  workers: 35

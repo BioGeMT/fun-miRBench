@@ -224,6 +224,17 @@ def draw_inventory(pdf, rows: list[list[str]]) -> None:
         _save_page(pdf, fig)
 
 
+def draw_gene_property_page(pdf, plots_dir: pathlib.Path, *, stem: str, title: str) -> None:
+    """Append a full-page gene-property figure to the main benchmark report."""
+    fig, ax = _new_page()
+    _header(ax, title)
+    image = plt.imread(plots_dir / f"{stem}.png")
+    image_ax = fig.add_axes([LEFT, 0.21, WIDTH, 0.53])
+    image_ax.imshow(image, interpolation="antialiased")
+    image_ax.axis("off")
+    _save_page(pdf, fig)
+
+
 def draw_plot(fig, page_ax, plots: pathlib.Path, stem: str, title: str, lines: list[str], y: float) -> float:
     """Draw a plot at full width under its title and one line per metric; returns where the next block starts."""
     page_w, page_h = REPORT_PAGE_SIZE
@@ -284,7 +295,8 @@ def draw_tables(pdf, tables: list[tuple]) -> None:
 
 def write_report(path: pathlib.Path, *, comps: pd.DataFrame, set_aside: pd.DataFrame, summary: pd.DataFrame,
                  per: pd.DataFrame, coverage: pd.DataFrame, recovery: pd.DataFrame, precision: pd.DataFrame,
-                 tools: pd.DataFrame, n_genes: int, min_per_state: int, plots: pathlib.Path) -> None:
+                 tools: pd.DataFrame, n_genes: int, min_per_state: int, plots: pathlib.Path,
+                 gene_property_plots: pathlib.Path | None = None) -> None:
     means = tool_means(summary, tools)
     pairs = coverage.set_index("predictor").loc[list(drawn_tools(tools))].rename(index=drawn_tools(tools))
     responsive_pairs = pairs.responsive_scored / pairs.responsive_total
@@ -332,3 +344,17 @@ def write_report(path: pathlib.Path, *, comps: pd.DataFrame, set_aside: pd.DataF
         draw_tables(pdf, plot_tables(per, coverage, recovery, precision, means, tools))
 
         draw_inventory(pdf, rows)
+
+        if gene_property_plots is not None:
+            draw_gene_property_page(
+                pdf,
+                gene_property_plots,
+                stem="utr3_length_by_predictor_coverage",
+                title="3′UTR length",
+            )
+            draw_gene_property_page(
+                pdf,
+                gene_property_plots,
+                stem="utr3_conservation_by_predictor_coverage",
+                title="3′UTR conservation",
+            )
