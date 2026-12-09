@@ -74,9 +74,10 @@ The main report's coverage, ranking and recovery plots summarize these results. 
 - `data/predictions/`: standardized predictor scores (downloaded or rebuilt).
 - `pipelines/processing/`: workflow for rebuilding expression tables from reads.
 - `pipelines/standardized_predictors/`: one data-preparation pipeline per predictor.
+- `benchmark_results/`: checked-in report, tables and plots for the 72-experiment reference run.
 - `results/`: benchmark run outputs.
 
-Data and run outputs are not tracked by Git. The default benchmark tables are available from [Zenodo record 23988869](https://doi.org/10.5281/zenodo.23988869); the download command also fetches the standardized predictor scores registered in `metadata/predictions_info.tsv`.
+Downloaded data and generated run directories under `data/` and `results/` are not tracked by Git. The checked-in `benchmark_results/` contains the report and tables from the 72-experiment reference run. Default benchmark tables are available from [Zenodo record 23988869](https://doi.org/10.5281/zenodo.23988869); the download command also fetches standardized predictor scores registered in `metadata/predictions_info.tsv`.
 
 ## Add data
 
