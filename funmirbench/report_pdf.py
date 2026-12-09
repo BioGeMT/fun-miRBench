@@ -357,15 +357,16 @@ def write_report(path: pathlib.Path, *, comps: pd.DataFrame, set_aside: pd.DataF
         draw_inventory(pdf, rows)
 
         if gene_property_plots is not None:
-            draw_gene_property_page(
-                pdf,
-                gene_property_plots,
-                stem="utr3_length_by_predictor_coverage",
-                title="3′UTR length",
-            )
-            draw_gene_property_page(
-                pdf,
-                gene_property_plots,
-                stem="utr3_conservation_by_predictor_coverage",
-                title="3′UTR conservation",
-            )
+            with plt.rc_context({"savefig.dpi": 300}):
+                draw_gene_property_page(
+                    pdf,
+                    gene_property_plots,
+                    stem="utr3_length_by_predictor_coverage",
+                    title="3′UTR length",
+                )
+                draw_gene_property_page(
+                    pdf,
+                    gene_property_plots,
+                    stem="utr3_conservation_by_predictor_coverage",
+                    title="3′UTR conservation",
+                )
