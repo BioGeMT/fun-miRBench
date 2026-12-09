@@ -166,7 +166,7 @@ def write_gene_property_outputs(membership: pd.DataFrame, annotations: pd.DataFr
     missing = sorted(required - set(annotations.columns))
     if missing:
         raise ValueError(f"Gene-property annotations are missing required columns: {missing}")
-    annotation_columns = [column for column in ("gene_id", "utr3_length_bp", "mean_phyloP", "mean_phastCons") if column in annotations]
+    annotation_columns = [column for column in ("gene_id", "utr3_length_bp", "mean_phastCons") if column in annotations]
     table = membership.merge(annotations[annotation_columns], on="gene_id", how="left", validate="many_to_one")
     tables_dir = out_dir / "tables"
     plots_dir = out_dir / "plots"
