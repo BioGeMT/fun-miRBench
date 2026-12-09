@@ -17,7 +17,9 @@ DEFAULT_ENSEMBL_GTF_URL = (
     "https://ftp.ensembl.org/pub/release-115/gtf/homo_sapiens/"
     "Homo_sapiens.GRCh38.115.gtf.gz"
 )
-DEFAULT_GTF_REL_PATH = pathlib.Path("data/resources/ensembl/Homo_sapiens.GRCh38.115.gtf.gz")
+DEFAULT_GTF_REL_PATH = pathlib.Path(
+    "data/common_resources/ensembl/Homo_sapiens.GRCh38.115.gtf.gz"
+)
 DOWNLOAD_RETRIES = 3
 DOWNLOAD_TIMEOUT_SECONDS = 60
 

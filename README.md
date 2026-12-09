@@ -41,7 +41,7 @@ Install the optional dependency before using this flag:
 uv sync --extra gene-property-plots
 ```
 
-The plots use the longest annotated protein-coding 3′UTR per gene and mean phastCons conservation score across that UTR. If needed, Ensembl 115 annotations and the UCSC hg38 phastCons100way BigWig are downloaded and cached under `data/resources/`. The BigWig is about 5.5 GB. Figures and source/QC tables are saved in the run's `gene_property_plots/` directory; the figures are also appended to `REPORT.pdf`.
+The plots use the longest annotated protein-coding 3′UTR per gene and mean phastCons conservation score across that UTR. If needed, the Ensembl 115 GTF is downloaded to the shared cache at `data/common_resources/ensembl/`; the UCSC hg38 phastCons100way BigWig is cached under `data/resources/` and is about 5.5 GB. Figures and source/QC tables are saved in the run's `gene_property_plots/` directory; the figures are also appended to `REPORT.pdf`.
 
 ## Outputs
 
