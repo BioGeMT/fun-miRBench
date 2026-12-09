@@ -8,7 +8,6 @@ import pathlib
 
 import numpy as np
 import pandas as pd
-import pyBigWig
 
 from funmirbench.gene_ids import strip_ensembl_version
 from funmirbench.protein_coding import (
@@ -27,6 +26,15 @@ DEFAULT_UTR3_CONSERVATION_CACHE_REL_PATH = pathlib.Path(
     "data/resources/ensembl/utr3_conservation_longest_protein_coding_transcript.tsv"
 )
 UTR3_FEATURE_NAMES = {"three_prime_utr", "three_prime_UTR", "3UTR", "3utr"}
+
+
+def _pybigwig():
+    try:
+        import pyBigWig
+    except ImportError as exc:
+        message = "Install optional gene-property dependencies with `uv sync --extra gene-property-plots`"
+        raise ImportError(message) from exc
+    return pyBigWig
 
 
 def _merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:
@@ -80,6 +88,7 @@ def ensure_phastcons_bigwig(
     phastcons_url: str = DEFAULT_PHASTCONS_URL,
 ) -> pathlib.Path:
     """Return the local phastCons BigWig path, downloading it if needed."""
+    _pybigwig()
     root = root.resolve()
     phastcons = _resolve_repo_path(root, phastcons_path, DEFAULT_PHASTCONS_REL_PATH)
     if phastcons.exists():
@@ -102,7 +111,7 @@ def _validate_phastcons_bigwig(path: pathlib.Path) -> None:
     """Check that a downloaded or cached file opens as a BigWig with chromosome data."""
     bigwig = None
     try:
-        bigwig = pyBigWig.open(str(path))
+        bigwig = _pybigwig().open(str(path))
         if bigwig is None:
             raise RuntimeError(f"pyBigWig could not open {path}")
         if not bigwig.isBigWig():
@@ -230,7 +239,7 @@ def build_utr3_conservation_table(
         protein_coding_only=protein_coding_only,
     )
     rows = []
-    with pyBigWig.open(str(phastcons_bw_path)) as bw_phastcons:
+    with _pybigwig().open(str(phastcons_bw_path)) as bw_phastcons:
         for gene_id, selected in selected_by_gene.items():
             chrom_intervals = selected["intervals_by_chrom"]
             mean_phastcons, phastcons_bases = _mean_bigwig_signal_for_transcript(bw_phastcons, chrom_intervals)

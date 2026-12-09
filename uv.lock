@@ -361,11 +361,15 @@ dependencies = [
     { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "pandas", version = "3.0.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-    { name = "pybigwig" },
     { name = "pyyaml" },
     { name = "requests" },
     { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+]
+
+[package.optional-dependencies]
+gene-property-plots = [
+    { name = "pybigwig" },
 ]
 
 [package.dev-dependencies]
@@ -379,11 +383,12 @@ requires-dist = [
     { name = "matplotlib", specifier = ">=3.9" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "pandas", specifier = ">=2.2" },
-    { name = "pybigwig", specifier = ">=0.3.24" },
+    { name = "pybigwig", marker = "extra == 'gene-property-plots'", specifier = ">=0.3.24" },
     { name = "pyyaml", specifier = ">=6" },
     { name = "requests", specifier = ">=2.32" },
     { name = "scipy", specifier = ">=1.11" },
 ]
+provides-extras = ["gene-property-plots"]
 
 [package.metadata.requires-dev]
 dev = [{ name = "scikit-learn", specifier = ">=1.5" }]
