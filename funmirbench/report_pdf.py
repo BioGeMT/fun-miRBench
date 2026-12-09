@@ -228,6 +228,17 @@ def draw_gene_property_page(pdf, plots_dir: pathlib.Path, *, stem: str, title: s
     """Append a full-page gene-property figure to the main benchmark report."""
     fig, ax = _new_page()
     _header(ax, title)
+    fig.text(
+        LEFT,
+        0.87,
+        "IPS pairs are eligible pairs scored by every selected predictor; non-IPS pairs are not.\n"
+        "Vertical ticks mark each group's smoothed distribution peak.",
+        fontsize=REPORT_BODY_SIZE,
+        color="#22303C",
+        va="top",
+        ha="left",
+        family="DejaVu Sans",
+    )
     image = plt.imread(plots_dir / f"{stem}.png")
     image_ax = fig.add_axes([LEFT, 0.21, WIDTH, 0.53])
     image_ax.imshow(image, interpolation="antialiased")

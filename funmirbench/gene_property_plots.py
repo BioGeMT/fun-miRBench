@@ -18,10 +18,10 @@ logger = logging.getLogger(__name__)
 
 
 def gene_property_membership(comps: pd.DataFrame, tables: dict, preds: dict) -> pd.DataFrame:
-    """Classify eligible experiment-gene pairs as IGS or non-IGS.
+    """Classify eligible experiment-gene pairs by IPS membership.
 
-    IGS means the miRNA has a score from every predictor selected for the run.
-    The non-IGS group contains eligible genes missing one or more selected scores.
+    IPS pairs have a score from every predictor selected for the run. The
+    non-IPS group contains eligible pairs missing one or more selected scores.
     """
     if not preds:
         raise ValueError("Gene-property plots require at least one selected predictor")
@@ -47,9 +47,9 @@ def gene_property_membership(comps: pd.DataFrame, tables: dict, preds: dict) -> 
             {
                 "experiment_id": comparison.experiment_id,
                 "gene_id": gene_id,
-                "gene_set": "IGS genes" if is_igs else "non-IGS genes",
+                "gene_set": "IPS pairs" if is_ips else "non-IPS pairs",
             }
-            for gene_id, is_igs in zip(fgs_genes, scored_by_all)
+            for gene_id, is_ips in zip(fgs_genes, scored_by_all)
         )
 
     if not rows:
@@ -91,20 +91,20 @@ def _plot_gene_property_distribution(
     if data.empty:
         raise ValueError(f"No annotated values available for {png_path.name}")
 
-    igs = data.loc[data.gene_set == "IGS genes", value_col].to_numpy(float)
-    non_igs = data.loc[data.gene_set == "non-IGS genes", value_col].to_numpy(float)
+    ips = data.loc[data.gene_set == "IPS pairs", value_col].to_numpy(float)
+    non_ips = data.loc[data.gene_set == "non-IPS pairs", value_col].to_numpy(float)
     log_axis = value_col == "utr3_length_bp"
     if log_axis:
-        igs = igs[igs > 0]
-        non_igs = non_igs[non_igs > 0]
-    if not len(igs) or not len(non_igs):
-        raise ValueError(f"{png_path.name} requires both IGS and non-IGS genes")
+        ips = ips[ips > 0]
+        non_ips = non_ips[non_ips > 0]
+    if not len(ips) or not len(non_ips):
+        raise ValueError(f"{png_path.name} requires both IPS and non-IPS pairs")
 
-    all_values = np.concatenate([igs, non_igs])
+    all_values = np.concatenate([ips, non_ips])
     lower, upper = (float(np.quantile(all_values, q)) for q in (0.01, 0.99))
     if log_axis:
         lower, upper = np.log10(max(lower, np.finfo(float).tiny)), np.log10(upper)
-        igs, non_igs = np.log10(igs), np.log10(non_igs)
+        ips, non_ips = np.log10(ips), np.log10(non_ips)
     if upper <= lower:
         lower, upper = float(np.min(all_values)), float(np.max(all_values))
         if log_axis:
@@ -114,8 +114,8 @@ def _plot_gene_property_distribution(
 
     edges = np.linspace(lower, upper, 501)
     centers = (edges[:-1] + edges[1:]) / 2
-    colors = {"IGS genes": "#2878A5", "non-IGS genes": "#D65F59"}
-    counts = {"IGS genes": igs, "non-IGS genes": non_igs}
+    colors = {"IPS pairs": "#2878A5", "non-IPS pairs": "#D65F59"}
+    counts = {"IPS pairs": ips, "non-IPS pairs": non_ips}
     fig, ax = plt.subplots(figsize=(8.0, 3.8))
     fig.subplots_adjust(left=0.10, right=0.98, top=0.83, bottom=0.20)
     plot_x = np.power(10.0, centers) if log_axis else centers
@@ -126,10 +126,10 @@ def _plot_gene_property_distribution(
     common_peak = max(float(density.max()) for density in densities.values())
     for group_name, values in counts.items():
         density = densities[group_name] / max(common_peak, 1e-12)
-        direction = 1.0 if group_name == "IGS genes" else -1.0
+        direction = 1.0 if group_name == "IPS pairs" else -1.0
         ax.fill_between(plot_x, 0, direction * density, color=colors[group_name], alpha=0.72)
         ax.plot(plot_x, direction * density, color=colors[group_name], linewidth=1.8,
-                label=f"{group_name.replace(' genes', ' pairs')} (n={len(values):,})")
+                label=f"{group_name} (n={len(values):,})")
         peak_x = float(centers[int(np.argmax(density))])
         if log_axis:
             peak_x = 10.0**peak_x
