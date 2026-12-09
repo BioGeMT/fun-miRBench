@@ -11,7 +11,6 @@ import pandas as pd
 import pyBigWig
 
 from funmirbench.gene_ids import strip_ensembl_version
-from funmirbench.gene_lengths import _interval_union_length, _merge_intervals
 from funmirbench.protein_coding import (
     DEFAULT_GTF_REL_PATH,
     ENSEMBL_RELEASE,
@@ -28,6 +27,26 @@ DEFAULT_UTR3_CONSERVATION_CACHE_REL_PATH = pathlib.Path(
     "data/resources/ensembl/utr3_conservation_longest_protein_coding_transcript.tsv"
 )
 UTR3_FEATURE_NAMES = {"three_prime_utr", "three_prime_UTR", "3UTR", "3utr"}
+
+
+def _merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    if not intervals:
+        return []
+    ordered = sorted((min(start, end), max(start, end)) for start, end in intervals)
+    merged = []
+    current_start, current_end = ordered[0]
+    for start, end in ordered[1:]:
+        if start <= current_end + 1:
+            current_end = max(current_end, end)
+            continue
+        merged.append((current_start, current_end))
+        current_start, current_end = start, end
+    merged.append((current_start, current_end))
+    return merged
+
+
+def _interval_union_length(intervals: list[tuple[int, int]]) -> int:
+    return int(sum(end - start + 1 for start, end in _merge_intervals(intervals)))
 
 
 def _resolve_repo_path(root: pathlib.Path, path: str | pathlib.Path | None, default: pathlib.Path) -> pathlib.Path:
@@ -242,9 +261,7 @@ def read_utr3_conservation_cache(cache_path: pathlib.Path) -> pd.DataFrame:
     table["gene_id"] = table["gene_id"].map(strip_ensembl_version)
     table["transcript_id"] = table["transcript_id"].map(strip_ensembl_version)
     for col in [
-        "mean_phyloP",
         "mean_phastCons",
-        "utr3_scored_bases_phyloP",
         "utr3_scored_bases_phastCons",
         "utr3_length_bp",
         "utr3_interval_count",
