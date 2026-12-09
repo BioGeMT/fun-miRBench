@@ -75,8 +75,8 @@ Genes with zero counts in all samples retain a row but have no statistics.
 
 The primary benchmark uses `state_d05`, with a minimum effect margin of 0.5 on the log2 scale:
 
-- **`responsive`:** the oriented shrunken effect is positive and the FSOS s-value against the margin is below 0.05. The s-value is calculated over the listed genes.
-- **`no_response_above_margin`:** the entire oriented shrunken 95% interval is below the margin. This includes genes that move in the opposite direction.
+- **`responsive`:** the oriented shrunken effect is positive and the FSOS s-value against the margin is below 0.05, unless the entire oriented shrunken 95% interval is below the margin. The s-value is calculated over the listed genes.
+- **`no_response_above_margin`:** the entire oriented shrunken 95% interval is below the margin. This rule takes precedence over the s-value and includes genes that move in the opposite direction.
 - **`unresolved`:** all other genes. They are not treated as negatives in the benchmark.
 
 The raw labels use the one-sided DESeq2 margin test at FDR < 0.05 for responsiveness; a gene is a no-response gene when its raw 95% interval is below the margin.
