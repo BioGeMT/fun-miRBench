@@ -97,10 +97,10 @@ def _plot_gene_property_distribution(
     if log_axis:
         ips = ips[ips > 0]
         non_ips = non_ips[non_ips > 0]
-    if not len(ips) or not len(non_ips):
-        raise ValueError(f"{png_path.name} requires both IPS and non-IPS pairs")
+    if not len(ips) and not len(non_ips):
+        raise ValueError(f"No usable values available for {png_path.name}")
 
-    all_values = np.concatenate([ips, non_ips])
+    all_values = np.concatenate([values for values in (ips, non_ips) if len(values)])
     lower, upper = (float(np.quantile(all_values, q)) for q in (0.01, 0.99))
     if log_axis:
         lower, upper = np.log10(max(lower, np.finfo(float).tiny)), np.log10(upper)
@@ -121,10 +121,14 @@ def _plot_gene_property_distribution(
     plot_x = np.power(10.0, centers) if log_axis else centers
     densities = {}
     for group_name, values in counts.items():
+        if not len(values):
+            continue
         density, _ = np.histogram(values, bins=edges, density=True)
         densities[group_name] = gaussian_filter1d(density, sigma=2.2, mode="nearest")
     common_peak = max(float(density.max()) for density in densities.values())
     for group_name, values in counts.items():
+        if not len(values):
+            continue
         density = densities[group_name] / max(common_peak, 1e-12)
         direction = 1.0 if group_name == "IPS pairs" else -1.0
         ax.fill_between(plot_x, 0, direction * density, color=colors[group_name], alpha=0.72)
