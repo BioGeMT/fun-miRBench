@@ -35,6 +35,12 @@ Add `--gene-property-plots` to generate 3′UTR length and conservation-score di
 uv run funmirbench --config benchmark.publication.yaml --gene-property-plots
 ```
 
+Install the optional dependency before using this flag:
+
+```bash
+uv sync --extra gene-property-plots
+```
+
 The plots use the longest annotated protein-coding 3′UTR per gene and mean phastCons conservation score across that UTR. If needed, Ensembl 115 annotations and the UCSC hg38 phastCons100way BigWig are downloaded and cached under `data/resources/`. The BigWig is about 5.5 GB. Figures and source/QC tables are saved in the run's `gene_property_plots/` directory; the figures are also appended to `REPORT.pdf`.
 
 ## Outputs
