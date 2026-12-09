@@ -175,7 +175,7 @@ def write_gene_property_outputs(membership: pd.DataFrame, annotations: pd.DataFr
     tables_dir = out_dir / "tables"
     plots_dir = out_dir / "plots"
     tables_dir.mkdir(parents=True, exist_ok=True)
-    table.to_csv(tables_dir / "gene_property_values.tsv", sep="\t", index=False)
+    table.to_csv(tables_dir / "gene_property_values.tsv.gz", sep="\t", index=False)
     gene_property_qc_table(table).to_csv(tables_dir / "gene_property_qc.tsv", sep="\t", index=False)
     _plot_gene_property_distribution(
         table,
