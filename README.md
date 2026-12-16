@@ -50,6 +50,7 @@ Each run directory contains:
 - `REPORT.pdf`: run settings, results, figures, tables and included or skipped comparisons.
 - `summary.tsv`, `per_comparison.tsv`: aggregate and per-comparison metrics.
 - `coverage.tsv`, `recovery.tsv`, `precision_at_recall.tsv`: prediction coverage and recovery results.
+- `leaderboard.json`: main report metrics grouped by predictor, including recovery curves and per-experiment results.
 - `plots/`: PNG figures.
 - `benchmark_config.yaml`: a copy of the configuration used.
 - `reports/` (when `reports.detailed: true`): detailed experiment and predictor reports.
