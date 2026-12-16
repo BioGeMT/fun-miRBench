@@ -1,3 +1,4 @@
+import json
 import pathlib
 import tempfile
 import unittest
@@ -206,6 +207,23 @@ class EndToEndTests(unittest.TestCase):
                     reports / f"experiments/{exp}/metrics.tsv", sep="\t")
                 fps_metrics = exp_metrics[exp_metrics.pair_set == "All benchmark pairs"].set_index("experiment_id")
                 self.assertAlmostEqual(fps_metrics.loc[exp, "auroc"], tool.loc[exp, "auroc_d05"])
+            leaderboard = json.loads((out / "leaderboard.json").read_text(encoding="utf-8"))
+            self.assertEqual(leaderboard["schema_version"], 1)
+            self.assertEqual(leaderboard["metadata"]["experiment_count"], 2)
+            self.assertEqual(leaderboard["metadata"]["skipped_experiment_count"], 1)
+            self.assertEqual(leaderboard["metadata"]["predictor_count"], 1)
+            self.assertEqual(leaderboard["metadata"]["gene_count"], 400)
+            self.assertEqual(len(leaderboard["main"]["leaderboard"]), 1)
+            entry = leaderboard["main"]["leaderboard"][0]
+            self.assertEqual(entry["predictor"], "tool")
+            self.assertEqual([r["budget"] for r in entry["recovery"]], list(benchmark.BUDGETS))
+            self.assertEqual({e["experiment_id"] for e in entry["per_experiment"]}, {"E1", "E2"})
+            e1_row = {e["experiment_id"]: e for e in entry["per_experiment"]}["E1"]
+            self.assertAlmostEqual(e1_row["auroc_d05"], tool.loc["E1", "auroc_d05"])
+            self.assertAlmostEqual(e1_row["spearman_shrunk"], tool.loc["E1", "spearman_shrunk"])
+            self.assertIsNotNone(e1_row["precision_at_50_recall"])
+            self.assertIsNotNone(e1_row["precision_over_random"])
+            self.assertIsNotNone(e1_row["false_positives_per_true_positive"])
 
     def test_unresolved_genes_use_up_the_budget_and_too_few_genes_leave_out_recovery(self):
         genes = [f"ENSG{i:011d}" for i in range(200)]
@@ -243,6 +261,10 @@ class EndToEndTests(unittest.TestCase):
             self.assertEqual(len(pd.read_csv(out / "recovery.tsv", sep="\t")), 0)
             self.assertFalse((out / "plots/recovery.png").exists())
             self.assertEqual((out / "REPORT.pdf").read_bytes()[:4], b"%PDF")
+            empty_lb = json.loads((out / "leaderboard.json").read_text(encoding="utf-8"))["main"]["leaderboard"][0]
+            self.assertTrue(all(r["mean_recall"] is None for r in empty_lb["recovery"]))
+            self.assertIsNone(empty_lb["per_experiment"][0]["auroc_d05"])
+            self.assertIsNone(empty_lb["per_experiment"][0]["precision_at_50_recall"])
 
     def test_missing_benchmark_tables_name_the_download_command(self):
         with tempfile.TemporaryDirectory() as tmp:

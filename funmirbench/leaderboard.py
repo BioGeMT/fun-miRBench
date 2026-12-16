@@ -12,10 +12,13 @@ MAIN_METRICS = ("auroc_d05", "spearman_shrunk", "spearman_above_decoys_shrunk")
 SUMMARY_FIELDS = ("mean", "ci95_low", "ci95_high", "n_comparisons", "n_groups")
 
 
-def _records(frame: pd.DataFrame | None) -> list[dict]:
-    if frame is None:
-        return []
+def _records(frame: pd.DataFrame) -> list[dict]:
     return json.loads(frame.to_json(orient="records", double_precision=15))
+
+
+def _mean_or_none(series: pd.Series) -> float | None:
+    value = series.mean()
+    return float(value) if pd.notna(value) else None
 
 
 def _performance(summary: pd.DataFrame, predictor: str, subset: str) -> dict:
@@ -83,11 +86,8 @@ def _leaderboard_rows(summary: pd.DataFrame, per_comparison: pd.DataFrame, cover
             },
             "recovery": [
                 {
-                    "budget": budget,
-                    "mean_recall": (
-                        float(predictor_recovery.loc[predictor_recovery.budget == budget, "recall"].mean())
-                        if (predictor_recovery.budget == budget).any() else None
-                    ),
+                    "budget": int(budget),
+                    "mean_recall": _mean_or_none(predictor_recovery.loc[predictor_recovery.budget == budget, "recall"]),
                 }
                 for budget in budgets
             ],
