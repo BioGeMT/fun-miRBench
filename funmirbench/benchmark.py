@@ -1,4 +1,4 @@
-"""Run the fun-miRBench benchmark from a single YAML config: TSV outputs, plots and REPORT.pdf.
+"""Run the fun-miRBench benchmark from a single YAML config: TSV/JSON outputs, plots and REPORT.pdf.
 
 For every overexpression (OE) comparison and every tool:
   * all scores are on the same fixed gene list; a gene the tool does not score is ranked last;
@@ -32,6 +32,7 @@ from funmirbench.benchmark_config import (
     validate_predictor_output_files,
 )
 from funmirbench.gene_ids import strip_ensembl_version
+from funmirbench.leaderboard import write_leaderboard
 from funmirbench.logger import parse_log_level, setup_logging
 from funmirbench.metric_helpers import auroc, spearman
 from funmirbench.plots import plot_all_genes, plot_coverage, plot_recovery
@@ -355,6 +356,25 @@ def run_benchmark(config_path: pathlib.Path, *, gene_property_plots: bool = Fals
             plots=plots,
             gene_property_plots=out / "gene_property_plots" / "plots",
         )
+    write_leaderboard(
+        out / "leaderboard.json",
+        metadata={
+            "run_name": out.name,
+            "experiment_count": len(comps),
+            "skipped_experiment_count": len(set_aside),
+            "predictor_count": len(tools),
+            "gene_count": len(universe),
+            "min_per_state": min_per_state,
+            "bootstrap_replicates": bootstrap,
+        },
+        summary=summary,
+        per_comparison=per,
+        coverage=coverage,
+        recovery=recovery,
+        precision_at_recall=precision,
+        tools=tools,
+        budgets=BUDGETS,
+    )
     logger.info("wrote %s", out)
     return out
 
