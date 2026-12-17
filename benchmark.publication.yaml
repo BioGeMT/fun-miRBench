@@ -1,5 +1,6 @@
 # Configuration for the publication benchmark run.
 # Run with: uv run funmirbench --config benchmark.publication.yaml
+# Add --pair-set-plots for comparable FPS, IPS and predictor-specific publication plots.
 # Add --gene-property-plots to also create the 3'UTR length and conservation plots.
 
 # These inputs are relative to this configuration file.

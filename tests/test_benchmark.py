@@ -155,10 +155,14 @@ class EndToEndTests(unittest.TestCase):
                 "input_dir": "final", "mirnas_tsv": "mirnas.tsv",
                 "predictions_tsv": "predictions.tsv", "evaluation": {"bootstrap": 100}, "out_dir": "results"}))
             with self.assertLogs("funmirbench.benchmark", "WARNING") as logs:
-                out = benchmark.run_benchmark(tmp / "benchmark.yaml")
+                out = benchmark.run_benchmark(tmp / "benchmark.yaml", pair_set_plots=True)
             self.assertIn("skipping 1 others: E3", logs.output[0])
             self.assertEqual(out.parent, (tmp / "results").resolve())
             self.assertTrue((out / "benchmark_config.yaml").exists())
+            publication = pd.read_csv(out / "pair_set_results/per_comparison.tsv", sep="\t")
+            self.assertEqual(set(publication.pair_set), {"fps", "ips", "own_scored"})
+            self.assertEqual(len(publication), 6)
+            self.assertEqual(len(list((out / "pair_set_results/plots").glob("*.png"))), 6)
             per = pd.read_csv(out / "per_comparison.tsv", sep="\t")
             tool = per[per.predictor == "tool"].set_index("experiment_id")
             self.assertAlmostEqual(tool.loc["E1", "coverage"], 0.75)

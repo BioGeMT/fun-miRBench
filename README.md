@@ -27,6 +27,56 @@ Edit `experiments` to filter comparisons by columns in `comparisons.tsv` (AND ac
 uv run funmirbench --config benchmark.publication.yaml
 ```
 
+### Publication pair-set plots
+
+The optional publication analysis regenerates comparable FPS, IPS and
+predictor-specific ranking figures from the **current** response states and
+the comparisons selected by the run, without rebuilding RNA-seq tables:
+
+```bash
+uv run funmirbench --config benchmark.publication.yaml --pair-set-plots
+```
+
+Combine with `--gene-property-plots` (after installing that extra) for 3′UTR
+length and conservation distributions. The new `pair_set_results/` directory
+contains `per_comparison.tsv`, `summary.tsv`, `ranked_first.tsv`, and six PNGs
+under `plots/` (`fps`, `ips`, and `own_scored` each have a `_ranking.png` and
+`_original_metrics.png`). The three ranking plots are also appended to
+`REPORT.pdf`. Existing FPS outputs and the FPS recovery analysis are unchanged.
+
+- The ranking plots share metric axes and display AUROC, Spearman correlation,
+  cognate Spearman above decoys, and experiment wins.
+- The original-style plots retain AUROC and Spearman, add average precision
+  and the median oriented shrunken effect among the top prediction budget
+  (default 100), with ties weighted proportionally. The budget counts all
+  selected pairs; unusable effects are excluded from the median, and sets
+  smaller than the budget have no top-effect value.
+- All metrics use the existing response states and minimum labelled count
+  within each evaluated pair set. Control-expression tenths are inherited
+  from the full comparison; decoys use the cognate-selected genes, with missing
+  decoy scores ranked last. AP depends on responsive prevalence, which is
+  exported per comparison.
+- Counts and unavailable values are preserved. Wins are counted only when
+  all predictors have a defined metric in a comparison; exact ties share one
+  win. The summary and win table include both available and matched-comparison
+  analyses (the same comparisons have defined metrics across every predictor
+  and pair set). The original FPS report's legacy winner convention is unchanged.
+
+**Reuse a finished detailed run:** If the 72-experiment run already contains
+`reports/experiments/*/metrics.tsv` and the gene-score exports, regenerate
+plots using its saved data, with no benchmark rerun:
+
+```bash
+uv run python -m funmirbench.publication_pair_sets --run-dir results/publication/<run>
+```
+
+Outputs go to `pair_set_results_from_reports/`. The saved detailed tables
+supply AUROC, Spearman and AP; the gene-score exports supply the top-effect
+median. Restricted decoy and expression-stratified metrics require a fresh
+`--pair-set-plots` run and are intentionally unavailable in this offline mode.
+The checked-in `benchmark_results/` contains only FPS aggregate results;
+it is not sufficient to recover IPS or predictor-specific metrics.
+
 ### 3′UTR plots
 
 Add `--gene-property-plots` to generate 3′UTR length and conservation-score distributions and include both figures in the main report:

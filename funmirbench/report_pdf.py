@@ -307,7 +307,8 @@ def draw_tables(pdf, tables: list[tuple]) -> None:
 def write_report(path: pathlib.Path, *, comps: pd.DataFrame, set_aside: pd.DataFrame, summary: pd.DataFrame,
                  per: pd.DataFrame, coverage: pd.DataFrame, recovery: pd.DataFrame, precision: pd.DataFrame,
                  tools: pd.DataFrame, n_genes: int, min_per_state: int, plots: pathlib.Path,
-                 gene_property_plots: pathlib.Path | None = None) -> None:
+                 gene_property_plots: pathlib.Path | None = None,
+                 pair_set_plots: pathlib.Path | None = None) -> None:
     means = tool_means(summary, tools)
     pairs = coverage.set_index("predictor").loc[list(drawn_tools(tools))].rename(index=drawn_tools(tools))
     responsive_pairs = pairs.responsive_scored / pairs.responsive_total
@@ -351,6 +352,18 @@ def write_report(path: pathlib.Path, *, comps: pd.DataFrame, set_aside: pd.DataF
             fig, ax = _new_page()
             draw_plot(fig, ax, plots, *PERFORMANCE, TOP)
             _save_page(pdf, fig)
+
+        if pair_set_plots is not None:
+            from funmirbench.publication_pair_sets import PAIR_SET_NAMES
+            with plt.rc_context({"savefig.dpi": 300}):
+                for pair_set, name in PAIR_SET_NAMES.items():
+                    fig, ax = _new_page()
+                    draw_plot(fig, ax, pair_set_plots, f"{pair_set}_ranking", name,
+                              ["Same metric definitions and axes for all three pair sets.",
+                               "Decoys are compared on the cognate-selected pairs.",
+                               "Ranked first: only comparisons with a defined metric for every predictor; ties share wins."],
+                              TOP)
+                    _save_page(pdf, fig)
 
         draw_tables(pdf, plot_tables(per, coverage, recovery, precision, means, tools))
 

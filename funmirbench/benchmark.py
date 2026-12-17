@@ -36,6 +36,7 @@ from funmirbench.leaderboard import write_leaderboard
 from funmirbench.logger import parse_log_level, setup_logging
 from funmirbench.metric_helpers import auroc, spearman
 from funmirbench.plots import plot_all_genes, plot_coverage, plot_recovery
+from funmirbench.publication_pair_sets import collect_pair_set_metrics, write_pair_set_results
 from funmirbench.report_pdf import write_report
 
 logger = logging.getLogger(__name__)
@@ -179,7 +180,7 @@ def group_bootstrap(values: pd.Series, groups: pd.Series, *, n: int, rng: np.ran
 
 
 # ---------------------------------------------------------------- main
-def run_benchmark(config_path: pathlib.Path, *, gene_property_plots: bool = False) -> pathlib.Path:
+def run_benchmark(config_path: pathlib.Path, *, gene_property_plots: bool = False, pair_set_plots: bool = False) -> pathlib.Path:
     config_path = config_path.expanduser().resolve()
     with config_path.open(encoding="utf-8") as handle:
         config = yaml.safe_load(handle)
@@ -242,6 +243,7 @@ def run_benchmark(config_path: pathlib.Path, *, gene_property_plots: bool = Fals
         preds[r.tool_id] = load_predictions(path, r.score_direction, set(mirnas.index), set(universe))
 
     rows, decoy_rows, pair_rows, recovery_rows, precision_rows = [], [], [], [], []
+    publication_rows = []
     covered, measured = {tool: set() for tool in preds}, set()
     for c in comps.itertuples(index=False):
         t = tables[c.experiment_id]
@@ -253,9 +255,11 @@ def run_benchmark(config_path: pathlib.Path, *, gene_property_plots: bool = Fals
             rankings[tool] = rank_last(scored, universe)
             decoy_scores[tool] = [rank_last(by_mirna[d], universe) for d in decoys if d in by_mirna]
         est = t.eligible.to_numpy(bool)
+        fps_above, fps_records = {}, {}
         y = t.oriented_logFC_shrunk.to_numpy(float)[est]
         for name, scores in decoy_scores.items():
             above = spearman_above_decoys(rankings[name].to_numpy(float)[est], [d.to_numpy(float)[est] for d in scores], y)
+            fps_above[name] = above
             decoy_rows.append({"experiment_id": c.experiment_id, "predictor": name, "spearman_above_decoys_shrunk": above})
         for name, score in rankings.items():
             rec = {"experiment_id": c.experiment_id, "action": c.action,
@@ -263,6 +267,15 @@ def run_benchmark(config_path: pathlib.Path, *, gene_property_plots: bool = Fals
                    "coverage": float(preds[name].get(c.mirna_name, pd.Series(dtype=float)).size / len(universe))}
             rec.update(score_metrics(score, t, min_per_state=min_per_state))
             rows.append(rec)
+            fps_records[name] = rec
+        if pair_set_plots:
+            raw = pd.DataFrame({tool: by_mirna.get(c.mirna_name, pd.Series(dtype=float)).reindex(universe)
+                                for tool, by_mirna in preds.items()})
+            publication_rows.extend(collect_pair_set_metrics(
+                t, raw, rankings, decoy_scores, fps_records, fps_above,
+                min_per_state=min_per_state, top_n=top_n, score_metrics=score_metrics,
+                spearman_above_decoys=spearman_above_decoys,
+            ))
         state = t.state_d05.to_numpy()
         responsive, no_response = state == "responsive", state == "no_response_above_margin"
         labelled = responsive | no_response
@@ -287,6 +300,10 @@ def run_benchmark(config_path: pathlib.Path, *, gene_property_plots: bool = Fals
 
     per = pd.DataFrame(rows).merge(pd.DataFrame(decoy_rows), on=["experiment_id", "predictor"], how="left")
     per.to_csv(out / "per_comparison.tsv", sep="\t", index=False)
+    if pair_set_plots:
+        logger.info("Writing publication pair-set comparisons...")
+        write_pair_set_results(pd.DataFrame(publication_rows), tools, out / "pair_set_results",
+                               bootstrap=bootstrap, seed=seed, group_bootstrap=group_bootstrap)
 
     metrics = ["spearman_shrunk", "spearman_within_tenths_shrunk", "auroc_d05", "auroc_within_tenths_d05",
                "spearman_above_decoys_shrunk", "coverage"]
@@ -325,7 +342,8 @@ def run_benchmark(config_path: pathlib.Path, *, gene_property_plots: bool = Fals
         plot_recovery(recovery, precision, tools, plots)
     write_report(out / "REPORT.pdf", comps=comps, set_aside=set_aside, summary=summary, per=per, coverage=coverage,
                  recovery=recovery, precision=precision, tools=tools,
-                 n_genes=len(universe), min_per_state=min_per_state, plots=plots)
+                 n_genes=len(universe), min_per_state=min_per_state, plots=plots,
+                 pair_set_plots=out / "pair_set_results" / "plots" if pair_set_plots else None)
     if report_config.get("detailed", True):
         from funmirbench.subreports import write_subreports
         logger.info("Writing detailed experiment and predictor reports...")
@@ -354,6 +372,7 @@ def run_benchmark(config_path: pathlib.Path, *, gene_property_plots: bool = Fals
             min_per_state=min_per_state,
             plots=plots,
             gene_property_plots=out / "gene_property_plots" / "plots",
+            pair_set_plots=out / "pair_set_results" / "plots" if pair_set_plots else None,
         )
     write_leaderboard(
         out / "leaderboard.json",
@@ -387,9 +406,12 @@ def main() -> None:
         help="also generate 3'UTR length and conservation plots (downloads Ensembl/UCSC annotations if needed)",
     )
     parser.add_argument("--log-level", default="INFO", choices=["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"])
+    parser.add_argument("--pair-set-plots", action="store_true",
+                        help="Generate publication-wide FPS, IPS and predictor-specific ranking plots and tables.")
     args = parser.parse_args()
     setup_logging(parse_log_level(args.log_level))
-    run_benchmark(args.config, gene_property_plots=args.gene_property_plots)
+    run_benchmark(args.config, gene_property_plots=args.gene_property_plots,
+                  pair_set_plots=args.pair_set_plots)
 
 
 if __name__ == "__main__":
