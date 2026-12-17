@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>fun-miRBench</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23111827'/><text x='16' y='22' font-size='16' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'>fM</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-row">
+        <div class="brand">
+          <h1>fun-miRBench</h1>
+        </div>
+        <div class="header-actions">
+          <a class="btn btn-primary"
+             href="https://github.com/BioGeMT/fun-miRBench/issues/new?template=submit_predictor.yml"
+             target="_blank" rel="noopener">
+            Submit predictor
+          </a>
+          <a class="btn btn-ghost"
+             href="https://github.com/BioGeMT/fun-miRBench"
+             target="_blank" rel="noopener">
+            GitHub
+          </a>
+        </div>
+      </div>
+      <div class="header-notes">
+        <p class="header-note">To add your method, run <code>funmirbench</code> locally and upload <code>leaderboard.json</code> using <strong>Submit predictor</strong>.</p>
+        <p class="header-note disclaimer">Community entries are self-reported and linked to a public GitHub repository.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section" id="leaderboard">
+      <div class="controls">
+        <div class="control-group">
+          <div class="segmented" role="group" aria-label="Predictor source" id="type-toggle">
+            <button type="button" class="active" data-type="all">All</button>
+            <button type="button" data-type="baseline">Baselines</button>
+            <button type="button" data-type="community">Community</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="leaderboard-table" id="leaderboard-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th class="sortable" data-sort="name">Predictor</th>
+              <th class="sortable num" data-sort="auroc_d05">AUROC (<span class="no-upper">d</span>=0.5)</th>
+              <th class="sortable num" data-sort="spearman_shrunk">Spearman <span class="no-upper">&rho;</span></th>
+              <th class="sortable num" data-sort="spearman_above_decoys_shrunk">Spearman &gt; decoys</th>
+              <th class="sortable num" data-sort="wins_auroc">Wins (AUROC / <span class="no-upper">&rho;</span>)</th>
+              <th class="sortable num" data-sort="gene_coverage">Gene cov.</th>
+              <th class="sortable num" data-sort="responsive_pair_coverage">Resp. pairs</th>
+              <th class="sortable num" data-sort="recall_max">Recall @ 5,000</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+      </div>
+
+      <p class="footnote">
+        Mean across experiments with 95% bootstrap CI; unscored genes rank last.
+      </p>
+    </section>
+
+    <section class="section" id="performance">
+      <div class="section-head">
+        <h2>Performance</h2>
+      </div>
+      <div class="plot-legend" id="legend-performance"></div>
+      <div class="plot-grid-2">
+        <div class="plot-panel">
+          <h3>AUROC</h3>
+          <div id="plot-auroc"></div>
+        </div>
+        <div class="plot-panel">
+          <h3>Spearman &rho;</h3>
+          <div id="plot-spearman"></div>
+        </div>
+        <div class="plot-panel">
+          <h3>Spearman &rho; above decoys</h3>
+          <div id="plot-decoys"></div>
+        </div>
+        <div class="plot-panel">
+          <h3>Experiments ranked first</h3>
+          <div id="plot-wins"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="coverage">
+      <div class="section-head">
+        <h2>Coverage</h2>
+      </div>
+      <div class="plot-legend" id="legend-coverage"></div>
+      <div class="plot-grid-2">
+        <div class="plot-panel">
+          <h3>Gene coverage</h3>
+          <div id="plot-gene-cov"></div>
+        </div>
+        <div class="plot-panel">
+          <h3>miRNA&ndash;gene pair coverage</h3>
+          <div id="plot-pair-cov"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="recovery">
+      <div class="section-head">
+        <h2>Recovery</h2>
+      </div>
+      <div class="plot-legend" id="legend-recovery"></div>
+      <div class="plot-grid-2">
+        <div class="plot-panel">
+          <h3>Recovery by prediction budget</h3>
+          <div id="plot-recovery-curve"></div>
+        </div>
+        <div class="plot-panel">
+          <h3>Best precision at 50% recall</h3>
+          <div id="plot-best-precision"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="container">
+    <footer>
+      <span id="footer-meta">fun-miRBench</span>
+      <a href="https://github.com/BioGeMT/fun-miRBench" target="_blank" rel="noopener">BioGeMT/fun-miRBench</a>
+    </footer>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+  <script src="app.js"></script>
+</body>
+</html>

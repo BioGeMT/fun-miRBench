@@ -1,0 +1,3696 @@
+{
+  "schema_version": 1,
+  "metadata": {
+    "run_name": "published_baseline",
+    "experiment_count": 72,
+    "skipped_experiment_count": 0,
+    "predictor_count": 5,
+    "gene_count": 19226,
+    "min_per_state": 30,
+    "bootstrap_replicates": 2000
+  },
+  "main": {
+    "leaderboard": [
+      {
+        "predictor": "targetscan_family_expanded",
+        "name": "TargetScan v8",
+        "performance": {
+          "all": {
+            "spearman_shrunk": {
+              "mean": 0.068954796787182,
+              "ci95_low": 0.044385872470568,
+              "ci95_high": 0.091272557335889,
+              "n_comparisons": 72,
+              "n_groups": 51
+            },
+            "auroc_d05": {
+              "mean": 0.607684259628889,
+              "ci95_low": 0.56784834684926,
+              "ci95_high": 0.640430046286669,
+              "n_comparisons": 58,
+              "n_groups": 39
+            },
+            "spearman_above_decoys_shrunk": {
+              "mean": 0.058173582181568,
+              "ci95_low": 0.039741936409185,
+              "ci95_high": 0.074343339540559,
+              "n_comparisons": 72,
+              "n_groups": 51
+            }
+          }
+        },
+        "coverage": {
+          "gene_coverage": {
+            "scored": 14635,
+            "total": 19030,
+            "fraction": 0.7690488702049396
+          },
+          "experiments_retained": 70,
+          "experiments_total": 72,
+          "responsive_pair_coverage": {
+            "scored": 10153,
+            "total": 37467,
+            "fraction": 0.27098513358422077
+          },
+          "no_response_pair_coverage": {
+            "scored": 184846,
+            "total": 996055,
+            "fraction": 0.18557810562669733
+          }
+        },
+        "recovery": [
+          {
+            "budget": 10,
+            "mean_recall": 0.013401883878228797
+          },
+          {
+            "budget": 25,
+            "mean_recall": 0.022136705264826053
+          },
+          {
+            "budget": 50,
+            "mean_recall": 0.036888641922003064
+          },
+          {
+            "budget": 100,
+            "mean_recall": 0.05701117599111538
+          },
+          {
+            "budget": 250,
+            "mean_recall": 0.10002873921680856
+          },
+          {
+            "budget": 500,
+            "mean_recall": 0.1410896499527114
+          },
+          {
+            "budget": 1000,
+            "mean_recall": 0.2078617996397561
+          },
+          {
+            "budget": 2500,
+            "mean_recall": 0.3254713975562586
+          },
+          {
+            "budget": 5000,
+            "mean_recall": 0.436352471133362
+          }
+        ],
+        "per_experiment": [
+          {
+            "experiment_id": "E-MTAB-10350_hsa-miR-99b-5p_PC-3_24h",
+            "auroc_d05": 0.559830460735346,
+            "spearman_shrunk": 0.070171534687985,
+            "spearman_above_decoys_shrunk": 0.029553469967107,
+            "precision_at_50_recall": 0.019087026161239,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 51.39160839160839
+          },
+          {
+            "experiment_id": "GSE109108_miR-138-5p_DDC_day2",
+            "auroc_d05": 0.551995684457271,
+            "spearman_shrunk": 0.066787230790107,
+            "spearman_above_decoys_shrunk": 0.071802359474379,
+            "precision_at_50_recall": 0.004492584159025,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 221.5890410958904
+          },
+          {
+            "experiment_id": "GSE109108_miR-138-5p_DDC_day7",
+            "auroc_d05": 0.528035609614776,
+            "spearman_shrunk": 0.048952278178253,
+            "spearman_above_decoys_shrunk": 0.050978571843737,
+            "precision_at_50_recall": 0.015394651011089,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 63.95762711864407
+          },
+          {
+            "experiment_id": "GSE112859_OE_miR_574_5p",
+            "auroc_d05": 0.501461846035221,
+            "spearman_shrunk": -0.002448524563887,
+            "spearman_above_decoys_shrunk": 0.006449529378345,
+            "precision_at_50_recall": 0.188233926287641,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 4.312538604076591
+          },
+          {
+            "experiment_id": "GSE115361_hsa-miR-340-5p_A549_24_h",
+            "auroc_d05": 0.4468692495664,
+            "spearman_shrunk": -0.219333458917107,
+            "spearman_above_decoys_shrunk": -0.128622615708498,
+            "precision_at_50_recall": 0.012888074235308,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 76.5911111111111
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-101-3p_HepG2",
+            "auroc_d05": 0.76272306990796,
+            "spearman_shrunk": 0.225316339543862,
+            "spearman_above_decoys_shrunk": 0.145935563062824,
+            "precision_at_50_recall": 0.107569721115538,
+            "precision_over_random": 8.269588313413015,
+            "false_positives_per_true_positive": 8.296296296296296
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-133a-3p_HepG2",
+            "auroc_d05": 0.68540641013936,
+            "spearman_shrunk": 0.107286961630411,
+            "spearman_above_decoys_shrunk": 0.100409573021018,
+            "precision_at_50_recall": 0.017491926803014,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 56.16923076923077
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-140-5p_HepG2",
+            "auroc_d05": 0.578092459555395,
+            "spearman_shrunk": 0.087984519979636,
+            "spearman_above_decoys_shrunk": 0.023891360894883,
+            "precision_at_50_recall": 0.047228221742261,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 20.17378048780488
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-18a-5p_HepG2",
+            "auroc_d05": 0.680994409393274,
+            "spearman_shrunk": 0.138044479034666,
+            "spearman_above_decoys_shrunk": 0.096918100496884,
+            "precision_at_50_recall": 0.017580925073568,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 55.87982832618026
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-211-5p_HepG2",
+            "auroc_d05": 0.826238874330099,
+            "spearman_shrunk": 0.102884790657923,
+            "spearman_above_decoys_shrunk": 0.103856505723052,
+            "precision_at_50_recall": 0.071808510638298,
+            "precision_over_random": 19.951501877346683,
+            "false_positives_per_true_positive": 12.925925925925926
+          },
+          {
+            "experiment_id": "GSE119161_hsa-miR-1275_DBTRG-05MG",
+            "auroc_d05": 0.493918727046478,
+            "spearman_shrunk": -0.017706216969122,
+            "spearman_above_decoys_shrunk": -0.009711862303368,
+            "precision_at_50_recall": 0.322888402625821,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 2.097045269720792
+          },
+          {
+            "experiment_id": "GSE123680_miR-139-5p_CAL62_96h",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.000268425436826,
+            "spearman_above_decoys_shrunk": 0.048238725986262,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE124411_OE_miR_150_5p_1",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.036303267612588,
+            "spearman_above_decoys_shrunk": 0.064445753047275,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE125602_hsa-miR-375-3p_fibrolamellar_carcinoma_cell_line_prFLC_48_h_50_nM",
+            "auroc_d05": 0.58496534910077,
+            "spearman_shrunk": 0.1259407215399,
+            "spearman_above_decoys_shrunk": 0.100557197551928,
+            "precision_at_50_recall": 0.109183673469388,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 8.158878504672897
+          },
+          {
+            "experiment_id": "GSE127502_miR-138-5p_293T_40nM_24h",
+            "auroc_d05": 0.719387523258762,
+            "spearman_shrunk": 0.106891336678983,
+            "spearman_above_decoys_shrunk": 0.120548340545516,
+            "precision_at_50_recall": 0.040418118466899,
+            "precision_over_random": 5.06411149825784,
+            "false_positives_per_true_positive": 23.74137931034483
+          },
+          {
+            "experiment_id": "GSE129076_OE_miR_450a_5p_1",
+            "auroc_d05": 0.497062051498522,
+            "spearman_shrunk": -0.018667569325151,
+            "spearman_above_decoys_shrunk": -0.003372592340042,
+            "precision_at_50_recall": 0.247205503009458,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 3.045217391304348
+          },
+          {
+            "experiment_id": "GSE139947_miR-126-3p_HMEC-1_50nM_48h",
+            "auroc_d05": 0.523880799159471,
+            "spearman_shrunk": 0.05234026386361,
+            "spearman_above_decoys_shrunk": 0.016265466159486,
+            "precision_at_50_recall": 0.044399933233183,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 21.52255639097744
+          },
+          {
+            "experiment_id": "GSE139947_miR-143-3p_HMEC-1_50nM_48h",
+            "auroc_d05": 0.696342917502591,
+            "spearman_shrunk": 0.17021894297074,
+            "spearman_above_decoys_shrunk": 0.107931232299034,
+            "precision_at_50_recall": 0.058304752572268,
+            "precision_over_random": 3.387065164135228,
+            "false_positives_per_true_positive": 16.15126050420168
+          },
+          {
+            "experiment_id": "GSE141129_hsa-miR-126-3p_HLMVEC_air_control_5_nM_16_h",
+            "auroc_d05": 0.516756659554718,
+            "spearman_shrunk": 0.031471981145283,
+            "spearman_above_decoys_shrunk": 0.095125602504911,
+            "precision_at_50_recall": 0.004344443003501,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 229.17910447761196
+          },
+          {
+            "experiment_id": "GSE142895_miR-133a-3p_T-REx-293_batch2_7d",
+            "auroc_d05": 0.766882291861492,
+            "spearman_shrunk": 0.18109536357274,
+            "spearman_above_decoys_shrunk": 0.135080220792509,
+            "precision_at_50_recall": 0.07185628742515,
+            "precision_over_random": 8.47802267804816,
+            "false_positives_per_true_positive": 12.916666666666666
+          },
+          {
+            "experiment_id": "GSE142895_miR-302a-3p_T-REx-293_batch2_7d",
+            "auroc_d05": 0.729279479433315,
+            "spearman_shrunk": 0.163196818618614,
+            "spearman_above_decoys_shrunk": 0.093221464070456,
+            "precision_at_50_recall": 0.027810650887574,
+            "precision_over_random": 4.88698224852071,
+            "false_positives_per_true_positive": 34.95744680851064
+          },
+          {
+            "experiment_id": "GSE142895_miR-372-3p_T-REx-293_batch2_7d",
+            "auroc_d05": 0.713984177049342,
+            "spearman_shrunk": 0.151371568766406,
+            "spearman_above_decoys_shrunk": 0.094710280923479,
+            "precision_at_50_recall": 0.028919330289193,
+            "precision_over_random": 4.190005073566717,
+            "false_positives_per_true_positive": 33.578947368421055
+          },
+          {
+            "experiment_id": "GSE142895_miR-373-3p_T-REx-293_batch2_7d",
+            "auroc_d05": 0.780599872130368,
+            "spearman_shrunk": 0.132322604887524,
+            "spearman_above_decoys_shrunk": 0.095046172945348,
+            "precision_at_50_recall": 0.046349942062572,
+            "precision_over_random": 9.787949015063733,
+            "false_positives_per_true_positive": 20.575
+          },
+          {
+            "experiment_id": "GSE148827_OE_miR_1271_5p",
+            "auroc_d05": 0.634348538584071,
+            "spearman_shrunk": 0.206960059454341,
+            "spearman_above_decoys_shrunk": 0.11549714500662,
+            "precision_at_50_recall": 0.110003907776475,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 8.090586145648313
+          },
+          {
+            "experiment_id": "GSE154968_OE_miR_21_3p",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.045915440543408,
+            "spearman_above_decoys_shrunk": 0.041758438056546,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE158317_hsa-miR-330-3p_COV318",
+            "auroc_d05": null,
+            "spearman_shrunk": -0.130669530658421,
+            "spearman_above_decoys_shrunk": -0.047250890038248,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE161095_miR-150-5p_memoryT_input_24h",
+            "auroc_d05": null,
+            "spearman_shrunk": -0.027316737948509,
+            "spearman_above_decoys_shrunk": 0.015288776321156,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE168484_OE_miR_20b_5p",
+            "auroc_d05": 0.452460333231947,
+            "spearman_shrunk": -0.060782513094881,
+            "spearman_above_decoys_shrunk": -0.03908663332929,
+            "precision_at_50_recall": 0.427358417075641,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 1.339956252278527
+          },
+          {
+            "experiment_id": "GSE175729_OE_miR-100-3p_Kelly",
+            "auroc_d05": 0.658043498630686,
+            "spearman_shrunk": 0.054870888204072,
+            "spearman_above_decoys_shrunk": 0.10367929469718,
+            "precision_at_50_recall": 0.003946432037265,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 252.39344262295083
+          },
+          {
+            "experiment_id": "GSE175729_OE_miR-380-3p_Kelly",
+            "auroc_d05": 0.705943581445197,
+            "spearman_shrunk": 0.040432268638006,
+            "spearman_above_decoys_shrunk": 0.063303847579691,
+            "precision_at_50_recall": 0.049362174154187,
+            "precision_over_random": 4.260292189784701,
+            "false_positives_per_true_positive": 19.25842696629213
+          },
+          {
+            "experiment_id": "GSE175729_OE_miR-485-3p_Kelly",
+            "auroc_d05": 0.726343470571617,
+            "spearman_shrunk": 0.207065926636305,
+            "spearman_above_decoys_shrunk": 0.211606521909408,
+            "precision_at_50_recall": 0.123054114158636,
+            "precision_over_random": 5.474235138930259,
+            "false_positives_per_true_positive": 7.126506024096385
+          },
+          {
+            "experiment_id": "GSE175729_OE_miR-99b-5p_Kelly",
+            "auroc_d05": 0.564662301476169,
+            "spearman_shrunk": 0.073730729856229,
+            "spearman_above_decoys_shrunk": 0.143002109161808,
+            "precision_at_50_recall": 0.01842194378598,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 53.28308823529412
+          },
+          {
+            "experiment_id": "GSE180331_miR-101-3p_143BTK_120h",
+            "auroc_d05": 0.678917564602824,
+            "spearman_shrunk": 0.085916835695848,
+            "spearman_above_decoys_shrunk": 0.084633270714791,
+            "precision_at_50_recall": 0.017252776308831,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 56.96168582375479
+          },
+          {
+            "experiment_id": "GSE202135_OE_miR_130a_3p",
+            "auroc_d05": 0.556687043852536,
+            "spearman_shrunk": 0.051499427805849,
+            "spearman_above_decoys_shrunk": 0.042450779401981,
+            "precision_at_50_recall": 0.020768431983385,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 47.15
+          },
+          {
+            "experiment_id": "GSE202135_OE_miR_130b_3p",
+            "auroc_d05": 0.550949782476374,
+            "spearman_shrunk": 0.044134523627249,
+            "spearman_above_decoys_shrunk": 0.044672238906829,
+            "precision_at_50_recall": 0.016753356719487,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 58.68953068592058
+          },
+          {
+            "experiment_id": "GSE203172_miR-139-5p_iPSC-MN_day34",
+            "auroc_d05": 0.520586490115861,
+            "spearman_shrunk": 0.051260460764221,
+            "spearman_above_decoys_shrunk": 0.009337978863287,
+            "precision_at_50_recall": 0.005262438490979,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 189.025974025974
+          },
+          {
+            "experiment_id": "GSE204669_hsa-miR-3648_AGS",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.086756595968003,
+            "spearman_above_decoys_shrunk": 0.118133060015573,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE204705_miR-130b-3p_HUVEC_48h",
+            "auroc_d05": 0.665893965573266,
+            "spearman_shrunk": 0.043867688077136,
+            "spearman_above_decoys_shrunk": 0.109758363499431,
+            "precision_at_50_recall": 0.018647038205398,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 52.62781954887218
+          },
+          {
+            "experiment_id": "GSE210778_OE_miR_375_3p",
+            "auroc_d05": 0.579865110491003,
+            "spearman_shrunk": 0.118847017503494,
+            "spearman_above_decoys_shrunk": 0.124079702181894,
+            "precision_at_50_recall": 0.075674752306115,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 12.214446952595935
+          },
+          {
+            "experiment_id": "GSE220728_ISO-miR-1246_G_Caco-2_5_isoform_100_pmol_mL",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.091468038944437,
+            "spearman_above_decoys_shrunk": 0.053842258265547,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE220728_ISO-miR-1246_a_Caco-2_5_isoform_100_pmol_mL",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.108969344018634,
+            "spearman_above_decoys_shrunk": 0.044979941718093,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE220728_hsa-miR-1246_Caco-2_canonical_100_pmol_mL",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.137093903952926,
+            "spearman_above_decoys_shrunk": 0.09084807283496,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE246708_hsa-miR-17-3p_Ge518",
+            "auroc_d05": 0.726706096651681,
+            "spearman_shrunk": 0.092486209977004,
+            "spearman_above_decoys_shrunk": 0.105266427743931,
+            "precision_at_50_recall": 0.043348281016442,
+            "precision_over_random": 4.318791743349145,
+            "false_positives_per_true_positive": 22.06896551724138
+          },
+          {
+            "experiment_id": "GSE246708_hsa-miR-340-5p_Ge518",
+            "auroc_d05": 0.865448343951654,
+            "spearman_shrunk": 0.220097042605125,
+            "spearman_above_decoys_shrunk": 0.193731407941626,
+            "precision_at_50_recall": 0.109442060085837,
+            "precision_over_random": 9.314435823167509,
+            "false_positives_per_true_positive": 8.137254901960784
+          },
+          {
+            "experiment_id": "GSE262978_hsa-miR-138-5p_cartilage_progenitor_cells_chondrogenic_pellets_5_O2_day_7",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.105983164583648,
+            "spearman_above_decoys_shrunk": 0.128115616169806,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE267283_hsa-miR-1229-5p_Ishikawa",
+            "auroc_d05": 0.576846959021704,
+            "spearman_shrunk": 0.046223015528394,
+            "spearman_above_decoys_shrunk": 0.005356100022873,
+            "precision_at_50_recall": 0.002181818181818,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 457.3333333333333
+          },
+          {
+            "experiment_id": "GSE274053_hsa-miR-637_HPASMC_hypoxia",
+            "auroc_d05": 0.580722587165235,
+            "spearman_shrunk": 0.070928947904717,
+            "spearman_above_decoys_shrunk": 0.080357990421466,
+            "precision_at_50_recall": 0.010128798299362,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 97.7283950617284
+          },
+          {
+            "experiment_id": "GSE274053_hsa-miR-661_HPASMC_hypoxia",
+            "auroc_d05": 0.525902864259029,
+            "spearman_shrunk": 0.000120290150411,
+            "spearman_above_decoys_shrunk": -0.085022255681521,
+            "precision_at_50_recall": 0.004449049244271,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 223.76712328767124
+          },
+          {
+            "experiment_id": "GSE293683_hsa-miR-369-5p_HMVEC-D_50_nM_24_h",
+            "auroc_d05": 0.514076643687148,
+            "spearman_shrunk": 0.066826999362329,
+            "spearman_above_decoys_shrunk": -0.065940754788139,
+            "precision_at_50_recall": 0.135461604831751,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 6.382165605095541
+          },
+          {
+            "experiment_id": "GSE293683_hsa-miR-369-5p_HMVEC-D_50_nM_48_h",
+            "auroc_d05": 0.517010928582256,
+            "spearman_shrunk": 0.067110220488774,
+            "spearman_above_decoys_shrunk": -0.002975760048718,
+            "precision_at_50_recall": 0.091029561671764,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 9.985442329227324
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-526b-3p_MCF7_stable_DMSO_48_h",
+            "auroc_d05": 0.515603332514174,
+            "spearman_shrunk": 0.048950119533693,
+            "spearman_above_decoys_shrunk": 0.016068257862729,
+            "precision_at_50_recall": 0.011200916438618,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 88.2784090909091
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-526b-3p_MCF7_stable_DOX_48_h",
+            "auroc_d05": 0.525372109708489,
+            "spearman_shrunk": 0.010010978629359,
+            "spearman_above_decoys_shrunk": 0.003418796560267,
+            "precision_at_50_recall": 0.021575363104924,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 45.34916201117319
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-526b-3p_MCF7_stable_H2O2_48_h",
+            "auroc_d05": 0.504154904572917,
+            "spearman_shrunk": 0.029940229014563,
+            "spearman_above_decoys_shrunk": 0.008396604214337,
+            "precision_at_50_recall": 0.021592189260233,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 45.31304347826087
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-655-3p_MCF7_stable_DMSO_48_h",
+            "auroc_d05": 0.538824409256303,
+            "spearman_shrunk": 0.03670395244376,
+            "spearman_above_decoys_shrunk": 0.045350050736628,
+            "precision_at_50_recall": 0.021255561047948,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 46.04651162790697
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-655-3p_MCF7_stable_DOX_48_h",
+            "auroc_d05": 0.542372200000852,
+            "spearman_shrunk": 0.052872951488573,
+            "spearman_above_decoys_shrunk": 0.056420875205239,
+            "precision_at_50_recall": 0.025295459257723,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 38.53278688524591
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-655-3p_MCF7_stable_H2O2_48_h",
+            "auroc_d05": 0.526132030562832,
+            "spearman_shrunk": 0.027598391636212,
+            "spearman_above_decoys_shrunk": 0.035055955225027,
+            "precision_at_50_recall": 0.022357858422344,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 43.72700296735905
+          },
+          {
+            "experiment_id": "GSE296044_hsa-miR-451a_HL-60_LPS180min",
+            "auroc_d05": 0.500190609771746,
+            "spearman_shrunk": 0.011114871019163,
+            "spearman_above_decoys_shrunk": 0.00942413761673,
+            "precision_at_50_recall": 0.172792518486298,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 4.787287602265576
+          },
+          {
+            "experiment_id": "GSE296044_hsa-miR-451a_HL-60_untreated",
+            "auroc_d05": 0.498406526409507,
+            "spearman_shrunk": 0.009826315388988,
+            "spearman_above_decoys_shrunk": 0.003401049223082,
+            "precision_at_50_recall": 0.181779160854169,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 4.501180637544274
+          },
+          {
+            "experiment_id": "GSE303559_hsa-let-7a-5p_HEK293T_50nM",
+            "auroc_d05": 0.824418604651163,
+            "spearman_shrunk": 0.115205414801546,
+            "spearman_above_decoys_shrunk": 0.104171115851873,
+            "precision_at_50_recall": 0.029530201342282,
+            "precision_over_random": 11.065584516934605,
+            "false_positives_per_true_positive": 32.86363636363637
+          },
+          {
+            "experiment_id": "GSE78078_hsa-miR-126-3p_huCB-progenitor_CD133pos-CD38pos_72h",
+            "auroc_d05": null,
+            "spearman_shrunk": -0.001809224423431,
+            "spearman_above_decoys_shrunk": 0.076149296379281,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE78078_hsa-miR-126-3p_huCB-stem_CD133pos-CD38neg_72h",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.009331945293495,
+            "spearman_above_decoys_shrunk": -0.00772433053527,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE81417_hsa-miR-372-3p_U1810_30h",
+            "auroc_d05": 0.755675673956465,
+            "spearman_shrunk": 0.089979403404144,
+            "spearman_above_decoys_shrunk": 0.096517392260279,
+            "precision_at_50_recall": 0.150793650793651,
+            "precision_over_random": 6.53505291005291,
+            "false_positives_per_true_positive": 5.631578947368421
+          },
+          {
+            "experiment_id": "GSE87785_hsa-miR-1271-5p_MKN74",
+            "auroc_d05": 0.760682704919855,
+            "spearman_shrunk": 0.129998136615435,
+            "spearman_above_decoys_shrunk": 0.121180322658157,
+            "precision_at_50_recall": 0.146399055489964,
+            "precision_over_random": 8.711924439197166,
+            "false_positives_per_true_positive": 5.830645161290323
+          },
+          {
+            "experiment_id": "GSE87785_hsa-miR-1271-5p_SNU601",
+            "auroc_d05": 0.614198004833676,
+            "spearman_shrunk": 0.098634202931133,
+            "spearman_above_decoys_shrunk": 0.129474807153208,
+            "precision_at_50_recall": 0.119207960599055,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 7.388701517706576
+          },
+          {
+            "experiment_id": "PRJNA427217_hsa-miR-942-5p_OS-RC-2",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.006875532479008,
+            "spearman_above_decoys_shrunk": -0.005690507491276,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "PRJNA531758_hsa-let-7d-5p_HUVEC",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.019859581155699,
+            "spearman_above_decoys_shrunk": 0.040939237876372,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "PRJNA758728_hsa-miR-20a-5p_LX-2",
+            "auroc_d05": 0.623473123889018,
+            "spearman_shrunk": 0.205763886585499,
+            "spearman_above_decoys_shrunk": 0.091875035686337,
+            "precision_at_50_recall": 0.040062319163143,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 23.961111111111112
+          },
+          {
+            "experiment_id": "PRJNA758728_hsa-miR-20a-5p_THP-1",
+            "auroc_d05": 0.517960553731232,
+            "spearman_shrunk": 0.028334538679749,
+            "spearman_above_decoys_shrunk": 0.014922427671965,
+            "precision_at_50_recall": 0.133802220150835,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 6.473717542748575
+          },
+          {
+            "experiment_id": "PRJNA758728_hsa-miR-340-5p_LX-2",
+            "auroc_d05": 0.697470301961632,
+            "spearman_shrunk": 0.333786219435315,
+            "spearman_above_decoys_shrunk": 0.20898495854868,
+            "precision_at_50_recall": 0.407252440725244,
+            "precision_over_random": 2.258421361146484,
+            "false_positives_per_true_positive": 1.455479452054794
+          },
+          {
+            "experiment_id": "PRJNA758728_hsa-miR-340-5p_THP-1",
+            "auroc_d05": 0.530677834267098,
+            "spearman_shrunk": 0.055596446710656,
+            "spearman_above_decoys_shrunk": 0.037499629939182,
+            "precision_at_50_recall": 0.117697374048413,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 7.496366279069767
+          },
+          {
+            "experiment_id": "PRJNA760808_hsa-miR-638_SPC-A1",
+            "auroc_d05": 0.51237610415137,
+            "spearman_shrunk": 0.026092611142093,
+            "spearman_above_decoys_shrunk": -0.029987969463274,
+            "precision_at_50_recall": 0.013108342989571,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 75.28729281767956
+          },
+          {
+            "experiment_id": "PRJNA992921_hsa-miR-574-5p_HUVEC",
+            "auroc_d05": 0.51157400361602,
+            "spearman_shrunk": -0.02041105369709,
+            "spearman_above_decoys_shrunk": -0.016030693991779,
+            "precision_at_50_recall": 0.007739841458086,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 128.2016129032258
+          }
+        ]
+      },
+      {
+        "predictor": "mirdb_mirtarget",
+        "name": "miRDB",
+        "performance": {
+          "all": {
+            "spearman_shrunk": {
+              "mean": 0.074807448424222,
+              "ci95_low": 0.046221880166996,
+              "ci95_high": 0.099608870439431,
+              "n_comparisons": 72,
+              "n_groups": 51
+            },
+            "auroc_d05": {
+              "mean": 0.61167228867443,
+              "ci95_low": 0.572095106492798,
+              "ci95_high": 0.643595146793185,
+              "n_comparisons": 58,
+              "n_groups": 39
+            },
+            "spearman_above_decoys_shrunk": {
+              "mean": 0.061812316462548,
+              "ci95_low": 0.041263673987178,
+              "ci95_high": 0.079572040115348,
+              "n_comparisons": 72,
+              "n_groups": 51
+            }
+          }
+        },
+        "coverage": {
+          "gene_coverage": {
+            "scored": 14279,
+            "total": 19030,
+            "fraction": 0.7503415659485023
+          },
+          "experiments_retained": 70,
+          "experiments_total": 72,
+          "responsive_pair_coverage": {
+            "scored": 9362,
+            "total": 37467,
+            "fraction": 0.2498732217684896
+          },
+          "no_response_pair_coverage": {
+            "scored": 153860,
+            "total": 996055,
+            "fraction": 0.1544693817108493
+          }
+        },
+        "recovery": [
+          {
+            "budget": 10,
+            "mean_recall": 0.011455853566663246
+          },
+          {
+            "budget": 25,
+            "mean_recall": 0.020261314809818288
+          },
+          {
+            "budget": 50,
+            "mean_recall": 0.030097184966100112
+          },
+          {
+            "budget": 100,
+            "mean_recall": 0.05106875489592875
+          },
+          {
+            "budget": 250,
+            "mean_recall": 0.09390756792966672
+          },
+          {
+            "budget": 500,
+            "mean_recall": 0.1410187867883426
+          },
+          {
+            "budget": 1000,
+            "mean_recall": 0.20628638664627846
+          },
+          {
+            "budget": 2500,
+            "mean_recall": 0.3276011244583642
+          },
+          {
+            "budget": 5000,
+            "mean_recall": 0.4428615959040473
+          }
+        ],
+        "per_experiment": [
+          {
+            "experiment_id": "E-MTAB-10350_hsa-miR-99b-5p_PC-3_24h",
+            "auroc_d05": 0.561393872150438,
+            "spearman_shrunk": 0.081523175421004,
+            "spearman_above_decoys_shrunk": 0.04206017664779,
+            "precision_at_50_recall": 0.019087026161239,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 51.39160839160839
+          },
+          {
+            "experiment_id": "GSE109108_miR-138-5p_DDC_day2",
+            "auroc_d05": 0.556732958009837,
+            "spearman_shrunk": 0.065556708665083,
+            "spearman_above_decoys_shrunk": 0.072491994656791,
+            "precision_at_50_recall": 0.004492584159025,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 221.5890410958904
+          },
+          {
+            "experiment_id": "GSE109108_miR-138-5p_DDC_day7",
+            "auroc_d05": 0.520112240131335,
+            "spearman_shrunk": 0.041222453645994,
+            "spearman_above_decoys_shrunk": 0.053685563681282,
+            "precision_at_50_recall": 0.015394651011089,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 63.95762711864407
+          },
+          {
+            "experiment_id": "GSE112859_OE_miR_574_5p",
+            "auroc_d05": 0.499932191292566,
+            "spearman_shrunk": -0.000880719168193,
+            "spearman_above_decoys_shrunk": 0.004980372378048,
+            "precision_at_50_recall": 0.188233926287641,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 4.312538604076591
+          },
+          {
+            "experiment_id": "GSE115361_hsa-miR-340-5p_A549_24_h",
+            "auroc_d05": 0.451092155231887,
+            "spearman_shrunk": -0.254738253297732,
+            "spearman_above_decoys_shrunk": -0.140390651968019,
+            "precision_at_50_recall": 0.012888074235308,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 76.5911111111111
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-101-3p_HepG2",
+            "auroc_d05": 0.761156508498954,
+            "spearman_shrunk": 0.251618244955287,
+            "spearman_above_decoys_shrunk": 0.153935262449442,
+            "precision_at_50_recall": 0.191943127962085,
+            "precision_over_random": 14.755924170616115,
+            "false_positives_per_true_positive": 4.209876543209877
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-133a-3p_HepG2",
+            "auroc_d05": 0.699111588676092,
+            "spearman_shrunk": 0.119323903721718,
+            "spearman_above_decoys_shrunk": 0.111819097124093,
+            "precision_at_50_recall": 0.017491926803014,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 56.16923076923077
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-140-5p_HepG2",
+            "auroc_d05": 0.582910057980737,
+            "spearman_shrunk": 0.097652354000472,
+            "spearman_above_decoys_shrunk": 0.028789400388938,
+            "precision_at_50_recall": 0.047228221742261,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 20.17378048780488
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-18a-5p_HepG2",
+            "auroc_d05": 0.68136788565627,
+            "spearman_shrunk": 0.156655335777632,
+            "spearman_above_decoys_shrunk": 0.102977289837689,
+            "precision_at_50_recall": 0.017580925073568,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 55.87982832618026
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-211-5p_HepG2",
+            "auroc_d05": 0.824420992988172,
+            "spearman_shrunk": 0.111274022249692,
+            "spearman_above_decoys_shrunk": 0.11916478680035,
+            "precision_at_50_recall": 0.046181172291297,
+            "precision_over_random": 12.831121791523003,
+            "false_positives_per_true_positive": 20.653846153846157
+          },
+          {
+            "experiment_id": "GSE119161_hsa-miR-1275_DBTRG-05MG",
+            "auroc_d05": 0.491938111936238,
+            "spearman_shrunk": -0.025446171873282,
+            "spearman_above_decoys_shrunk": -0.015619635128834,
+            "precision_at_50_recall": 0.322888402625821,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 2.097045269720792
+          },
+          {
+            "experiment_id": "GSE123680_miR-139-5p_CAL62_96h",
+            "auroc_d05": null,
+            "spearman_shrunk": -0.000218817403898,
+            "spearman_above_decoys_shrunk": 0.060670663440377,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE124411_OE_miR_150_5p_1",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.038087870467255,
+            "spearman_above_decoys_shrunk": 0.063501707792972,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE125602_hsa-miR-375-3p_fibrolamellar_carcinoma_cell_line_prFLC_48_h_50_nM",
+            "auroc_d05": 0.590598341274633,
+            "spearman_shrunk": 0.129699767240452,
+            "spearman_above_decoys_shrunk": 0.10351015458201,
+            "precision_at_50_recall": 0.109183673469388,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 8.158878504672897
+          },
+          {
+            "experiment_id": "GSE127502_miR-138-5p_293T_40nM_24h",
+            "auroc_d05": 0.735411853478171,
+            "spearman_shrunk": 0.125125167684878,
+            "spearman_above_decoys_shrunk": 0.126232951973405,
+            "precision_at_50_recall": 0.040845070422535,
+            "precision_over_random": 5.117605633802818,
+            "false_positives_per_true_positive": 23.48275862068965
+          },
+          {
+            "experiment_id": "GSE129076_OE_miR_450a_5p_1",
+            "auroc_d05": 0.497345020236883,
+            "spearman_shrunk": -0.020545620997084,
+            "spearman_above_decoys_shrunk": -0.000361874041142,
+            "precision_at_50_recall": 0.247205503009458,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 3.045217391304348
+          },
+          {
+            "experiment_id": "GSE139947_miR-126-3p_HMEC-1_50nM_48h",
+            "auroc_d05": 0.526070033161506,
+            "spearman_shrunk": 0.057626088571164,
+            "spearman_above_decoys_shrunk": 0.020613251528958,
+            "precision_at_50_recall": 0.044399933233183,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 21.52255639097744
+          },
+          {
+            "experiment_id": "GSE139947_miR-143-3p_HMEC-1_50nM_48h",
+            "auroc_d05": 0.708469905477646,
+            "spearman_shrunk": 0.194562243882797,
+            "spearman_above_decoys_shrunk": 0.121559369633971,
+            "precision_at_50_recall": 0.063163481953291,
+            "precision_over_random": 3.66932059447983,
+            "false_positives_per_true_positive": 14.831932773109244
+          },
+          {
+            "experiment_id": "GSE141129_hsa-miR-126-3p_HLMVEC_air_control_5_nM_16_h",
+            "auroc_d05": 0.510237318778948,
+            "spearman_shrunk": 0.028396978906866,
+            "spearman_above_decoys_shrunk": 0.100452159823491,
+            "precision_at_50_recall": 0.004344443003501,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 229.17910447761196
+          },
+          {
+            "experiment_id": "GSE142895_miR-133a-3p_T-REx-293_batch2_7d",
+            "auroc_d05": 0.784992013483562,
+            "spearman_shrunk": 0.203432953341049,
+            "spearman_above_decoys_shrunk": 0.135620736279907,
+            "precision_at_50_recall": 0.122625215889465,
+            "precision_over_random": 14.468036110192434,
+            "false_positives_per_true_positive": 7.154929577464789
+          },
+          {
+            "experiment_id": "GSE142895_miR-302a-3p_T-REx-293_batch2_7d",
+            "auroc_d05": 0.715378571576624,
+            "spearman_shrunk": 0.198494619614592,
+            "spearman_above_decoys_shrunk": 0.108313924100926,
+            "precision_at_50_recall": 0.020390455531453,
+            "precision_over_random": 3.583080260303688,
+            "false_positives_per_true_positive": 48.04255319148936
+          },
+          {
+            "experiment_id": "GSE142895_miR-372-3p_T-REx-293_batch2_7d",
+            "auroc_d05": 0.703256036818254,
+            "spearman_shrunk": 0.191742012592701,
+            "spearman_above_decoys_shrunk": 0.112771782369973,
+            "precision_at_50_recall": 0.024847428073234,
+            "precision_over_random": 3.600043591979076,
+            "false_positives_per_true_positive": 39.24561403508772
+          },
+          {
+            "experiment_id": "GSE142895_miR-373-3p_T-REx-293_batch2_7d",
+            "auroc_d05": 0.740162587724515,
+            "spearman_shrunk": 0.166552621246814,
+            "spearman_above_decoys_shrunk": 0.113081190021984,
+            "precision_at_50_recall": 0.025756600128783,
+            "precision_over_random": 5.43915003219575,
+            "false_positives_per_true_positive": 37.825
+          },
+          {
+            "experiment_id": "GSE148827_OE_miR_1271_5p",
+            "auroc_d05": 0.641308957228896,
+            "spearman_shrunk": 0.21052517059148,
+            "spearman_above_decoys_shrunk": 0.117445559453651,
+            "precision_at_50_recall": 0.110003907776475,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 8.090586145648313
+          },
+          {
+            "experiment_id": "GSE154968_OE_miR_21_3p",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.068078855713251,
+            "spearman_above_decoys_shrunk": 0.05005230077886,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE158317_hsa-miR-330-3p_COV318",
+            "auroc_d05": null,
+            "spearman_shrunk": -0.13982980883955,
+            "spearman_above_decoys_shrunk": -0.056234748563769,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE161095_miR-150-5p_memoryT_input_24h",
+            "auroc_d05": null,
+            "spearman_shrunk": -0.04401187588031,
+            "spearman_above_decoys_shrunk": 0.005441921654373,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE168484_OE_miR_20b_5p",
+            "auroc_d05": 0.45493998822543,
+            "spearman_shrunk": -0.064674697369653,
+            "spearman_above_decoys_shrunk": -0.040291504656835,
+            "precision_at_50_recall": 0.427358417075641,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 1.339956252278527
+          },
+          {
+            "experiment_id": "GSE175729_OE_miR-100-3p_Kelly",
+            "auroc_d05": 0.697698252473498,
+            "spearman_shrunk": 0.068560690786817,
+            "spearman_above_decoys_shrunk": 0.113017737986179,
+            "precision_at_50_recall": 0.01706108970831,
+            "precision_over_random": 4.323168256087769,
+            "false_positives_per_true_positive": 57.61290322580645
+          },
+          {
+            "experiment_id": "GSE175729_OE_miR-380-3p_Kelly",
+            "auroc_d05": 0.694803410756022,
+            "spearman_shrunk": 0.049782006880563,
+            "spearman_above_decoys_shrunk": 0.076224355172888,
+            "precision_at_50_recall": 0.038427947598253,
+            "precision_over_random": 3.316593886462882,
+            "false_positives_per_true_positive": 25.022727272727277
+          },
+          {
+            "experiment_id": "GSE175729_OE_miR-485-3p_Kelly",
+            "auroc_d05": 0.724124624770224,
+            "spearman_shrunk": 0.225867323808763,
+            "spearman_above_decoys_shrunk": 0.225925806160282,
+            "precision_at_50_recall": 0.108995403808273,
+            "precision_over_random": 4.848813658842363,
+            "false_positives_per_true_positive": 8.174698795180722
+          },
+          {
+            "experiment_id": "GSE175729_OE_miR-99b-5p_Kelly",
+            "auroc_d05": 0.571781610594973,
+            "spearman_shrunk": 0.087604219998584,
+            "spearman_above_decoys_shrunk": 0.162167184624216,
+            "precision_at_50_recall": 0.01842194378598,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 53.28308823529412
+          },
+          {
+            "experiment_id": "GSE180331_miR-101-3p_143BTK_120h",
+            "auroc_d05": 0.692559339038582,
+            "spearman_shrunk": 0.105574306729284,
+            "spearman_above_decoys_shrunk": 0.096095267069723,
+            "precision_at_50_recall": 0.017252776308831,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 56.96168582375479
+          },
+          {
+            "experiment_id": "GSE202135_OE_miR_130a_3p",
+            "auroc_d05": 0.551101909168633,
+            "spearman_shrunk": 0.059370483252058,
+            "spearman_above_decoys_shrunk": 0.043797127124877,
+            "precision_at_50_recall": 0.020768431983385,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 47.15
+          },
+          {
+            "experiment_id": "GSE202135_OE_miR_130b_3p",
+            "auroc_d05": 0.548753339022635,
+            "spearman_shrunk": 0.051238934452212,
+            "spearman_above_decoys_shrunk": 0.044729680659633,
+            "precision_at_50_recall": 0.016753356719487,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 58.68953068592058
+          },
+          {
+            "experiment_id": "GSE203172_miR-139-5p_iPSC-MN_day34",
+            "auroc_d05": 0.542235675694968,
+            "spearman_shrunk": 0.06176000197222,
+            "spearman_above_decoys_shrunk": 0.012816102603089,
+            "precision_at_50_recall": 0.005262438490979,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 189.025974025974
+          },
+          {
+            "experiment_id": "GSE204669_hsa-miR-3648_AGS",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.081504517626916,
+            "spearman_above_decoys_shrunk": 0.109691979436502,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE204705_miR-130b-3p_HUVEC_48h",
+            "auroc_d05": 0.670822486246332,
+            "spearman_shrunk": 0.056674773883563,
+            "spearman_above_decoys_shrunk": 0.122687154639136,
+            "precision_at_50_recall": 0.018647038205398,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 52.62781954887218
+          },
+          {
+            "experiment_id": "GSE210778_OE_miR_375_3p",
+            "auroc_d05": 0.584024245402622,
+            "spearman_shrunk": 0.120830645091632,
+            "spearman_above_decoys_shrunk": 0.127110927672685,
+            "precision_at_50_recall": 0.075674752306115,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 12.214446952595935
+          },
+          {
+            "experiment_id": "GSE220728_ISO-miR-1246_G_Caco-2_5_isoform_100_pmol_mL",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.082929086500475,
+            "spearman_above_decoys_shrunk": 0.049928007224125,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE220728_ISO-miR-1246_a_Caco-2_5_isoform_100_pmol_mL",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.114619202694023,
+            "spearman_above_decoys_shrunk": 0.041651347851563,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE220728_hsa-miR-1246_Caco-2_canonical_100_pmol_mL",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.13908093423868,
+            "spearman_above_decoys_shrunk": 0.091077830277027,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE246708_hsa-miR-17-3p_Ge518",
+            "auroc_d05": 0.732797599104847,
+            "spearman_shrunk": 0.104417943257412,
+            "spearman_above_decoys_shrunk": 0.116832056435584,
+            "precision_at_50_recall": 0.040921919096896,
+            "precision_over_random": 4.077053165052556,
+            "false_positives_per_true_positive": 23.436781609195403
+          },
+          {
+            "experiment_id": "GSE246708_hsa-miR-340-5p_Ge518",
+            "auroc_d05": 0.879113000436812,
+            "spearman_shrunk": 0.214792984481075,
+            "spearman_above_decoys_shrunk": 0.196874588541571,
+            "precision_at_50_recall": 0.131105398457584,
+            "precision_over_random": 11.158167335722515,
+            "false_positives_per_true_positive": 6.627450980392157
+          },
+          {
+            "experiment_id": "GSE262978_hsa-miR-138-5p_cartilage_progenitor_cells_chondrogenic_pellets_5_O2_day_7",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.119286365637326,
+            "spearman_above_decoys_shrunk": 0.133429403854864,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE267283_hsa-miR-1229-5p_Ishikawa",
+            "auroc_d05": 0.603730529910377,
+            "spearman_shrunk": 0.055399300271798,
+            "spearman_above_decoys_shrunk": 0.007780300712615,
+            "precision_at_50_recall": 0.002181818181818,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 457.3333333333333
+          },
+          {
+            "experiment_id": "GSE274053_hsa-miR-637_HPASMC_hypoxia",
+            "auroc_d05": 0.57906903661283,
+            "spearman_shrunk": 0.057445157032792,
+            "spearman_above_decoys_shrunk": 0.077855406333783,
+            "precision_at_50_recall": 0.010128798299362,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 97.7283950617284
+          },
+          {
+            "experiment_id": "GSE274053_hsa-miR-661_HPASMC_hypoxia",
+            "auroc_d05": 0.550858522963131,
+            "spearman_shrunk": 0.00661088960003,
+            "spearman_above_decoys_shrunk": -0.084345326182968,
+            "precision_at_50_recall": 0.004449049244271,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 223.76712328767124
+          },
+          {
+            "experiment_id": "GSE293683_hsa-miR-369-5p_HMVEC-D_50_nM_24_h",
+            "auroc_d05": 0.51394533782753,
+            "spearman_shrunk": 0.073935216795841,
+            "spearman_above_decoys_shrunk": -0.083068565476282,
+            "precision_at_50_recall": 0.135461604831751,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 6.382165605095541
+          },
+          {
+            "experiment_id": "GSE293683_hsa-miR-369-5p_HMVEC-D_50_nM_48_h",
+            "auroc_d05": 0.517561797043055,
+            "spearman_shrunk": 0.069625645509673,
+            "spearman_above_decoys_shrunk": -0.018393531519817,
+            "precision_at_50_recall": 0.091029561671764,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 9.985442329227324
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-526b-3p_MCF7_stable_DMSO_48_h",
+            "auroc_d05": 0.52691485720304,
+            "spearman_shrunk": 0.048079809356004,
+            "spearman_above_decoys_shrunk": 0.015873180562756,
+            "precision_at_50_recall": 0.011200916438618,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 88.2784090909091
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-526b-3p_MCF7_stable_DOX_48_h",
+            "auroc_d05": 0.527957048448675,
+            "spearman_shrunk": 0.018430021600757,
+            "spearman_above_decoys_shrunk": 0.008376403882543,
+            "precision_at_50_recall": 0.021575363104924,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 45.34916201117319
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-526b-3p_MCF7_stable_H2O2_48_h",
+            "auroc_d05": 0.527590094161644,
+            "spearman_shrunk": 0.038261889991973,
+            "spearman_above_decoys_shrunk": 0.01073902435948,
+            "precision_at_50_recall": 0.021592189260233,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 45.31304347826087
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-655-3p_MCF7_stable_DMSO_48_h",
+            "auroc_d05": 0.548448294046301,
+            "spearman_shrunk": 0.027391514481431,
+            "spearman_above_decoys_shrunk": 0.040713494443648,
+            "precision_at_50_recall": 0.021255561047948,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 46.04651162790697
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-655-3p_MCF7_stable_DOX_48_h",
+            "auroc_d05": 0.540738144695796,
+            "spearman_shrunk": 0.044031884624963,
+            "spearman_above_decoys_shrunk": 0.049716906392497,
+            "precision_at_50_recall": 0.025295459257723,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 38.53278688524591
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-655-3p_MCF7_stable_H2O2_48_h",
+            "auroc_d05": 0.536900185097478,
+            "spearman_shrunk": 0.02113684930198,
+            "spearman_above_decoys_shrunk": 0.03173102787797,
+            "precision_at_50_recall": 0.022357858422344,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 43.72700296735905
+          },
+          {
+            "experiment_id": "GSE296044_hsa-miR-451a_HL-60_LPS180min",
+            "auroc_d05": 0.499428087954827,
+            "spearman_shrunk": -0.000501741545754,
+            "spearman_above_decoys_shrunk": 0.003779506074161,
+            "precision_at_50_recall": 0.172792518486298,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 4.787287602265576
+          },
+          {
+            "experiment_id": "GSE296044_hsa-miR-451a_HL-60_untreated",
+            "auroc_d05": 0.498273675653705,
+            "spearman_shrunk": -0.000469572307802,
+            "spearman_above_decoys_shrunk": 0.002512724253805,
+            "precision_at_50_recall": 0.181779160854169,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 4.501180637544274
+          },
+          {
+            "experiment_id": "GSE303559_hsa-let-7a-5p_HEK293T_50nM",
+            "auroc_d05": 0.80882838164426,
+            "spearman_shrunk": 0.119355021598926,
+            "spearman_above_decoys_shrunk": 0.115688808825276,
+            "precision_at_50_recall": 0.028169014084507,
+            "precision_over_random": 10.555519161480513,
+            "false_positives_per_true_positive": 34.5
+          },
+          {
+            "experiment_id": "GSE78078_hsa-miR-126-3p_huCB-progenitor_CD133pos-CD38pos_72h",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.002973854334305,
+            "spearman_above_decoys_shrunk": 0.086543728951028,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE78078_hsa-miR-126-3p_huCB-stem_CD133pos-CD38neg_72h",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.012824245692125,
+            "spearman_above_decoys_shrunk": -0.003210515705734,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE81417_hsa-miR-372-3p_U1810_30h",
+            "auroc_d05": 0.764004145606947,
+            "spearman_shrunk": 0.11622626799178,
+            "spearman_above_decoys_shrunk": 0.111564070045058,
+            "precision_at_50_recall": 0.141791044776119,
+            "precision_over_random": 6.144900497512438,
+            "false_positives_per_true_positive": 6.052631578947368
+          },
+          {
+            "experiment_id": "GSE87785_hsa-miR-1271-5p_MKN74",
+            "auroc_d05": 0.767866710388831,
+            "spearman_shrunk": 0.137833431822416,
+            "spearman_above_decoys_shrunk": 0.132245339210359,
+            "precision_at_50_recall": 0.1053525913339,
+            "precision_over_random": 6.269328802039083,
+            "false_positives_per_true_positive": 8.491935483870968
+          },
+          {
+            "experiment_id": "GSE87785_hsa-miR-1271-5p_SNU601",
+            "auroc_d05": 0.617823069517146,
+            "spearman_shrunk": 0.102671641568444,
+            "spearman_above_decoys_shrunk": 0.142438776171707,
+            "precision_at_50_recall": 0.119207960599055,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 7.388701517706576
+          },
+          {
+            "experiment_id": "PRJNA427217_hsa-miR-942-5p_OS-RC-2",
+            "auroc_d05": null,
+            "spearman_shrunk": -0.000675468777591,
+            "spearman_above_decoys_shrunk": -0.006118755523245,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "PRJNA531758_hsa-let-7d-5p_HUVEC",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.028653132958848,
+            "spearman_above_decoys_shrunk": 0.048554614866795,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "PRJNA758728_hsa-miR-20a-5p_LX-2",
+            "auroc_d05": 0.634540439755777,
+            "spearman_shrunk": 0.233379906718555,
+            "spearman_above_decoys_shrunk": 0.104640055390131,
+            "precision_at_50_recall": 0.040062319163143,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 23.961111111111112
+          },
+          {
+            "experiment_id": "PRJNA758728_hsa-miR-20a-5p_THP-1",
+            "auroc_d05": 0.524148916225717,
+            "spearman_shrunk": 0.026446364421782,
+            "spearman_above_decoys_shrunk": 0.015959139690664,
+            "precision_at_50_recall": 0.133802220150835,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 6.473717542748575
+          },
+          {
+            "experiment_id": "PRJNA758728_hsa-miR-340-5p_LX-2",
+            "auroc_d05": 0.706912642390704,
+            "spearman_shrunk": 0.350671420305978,
+            "spearman_above_decoys_shrunk": 0.212310110031211,
+            "precision_at_50_recall": 0.417917675544794,
+            "precision_over_random": 2.317565498122609,
+            "false_positives_per_true_positive": 1.392815758980301
+          },
+          {
+            "experiment_id": "PRJNA758728_hsa-miR-340-5p_THP-1",
+            "auroc_d05": 0.528606807088345,
+            "spearman_shrunk": 0.051074836200325,
+            "spearman_above_decoys_shrunk": 0.034510443382337,
+            "precision_at_50_recall": 0.117697374048413,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 7.496366279069767
+          },
+          {
+            "experiment_id": "PRJNA760808_hsa-miR-638_SPC-A1",
+            "auroc_d05": 0.518325253690776,
+            "spearman_shrunk": 0.044185043724469,
+            "spearman_above_decoys_shrunk": -0.03140226748098,
+            "precision_at_50_recall": 0.013108342989571,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 75.28729281767956
+          },
+          {
+            "experiment_id": "PRJNA992921_hsa-miR-574-5p_HUVEC",
+            "auroc_d05": 0.506366082462303,
+            "spearman_shrunk": -0.029559281482179,
+            "spearman_above_decoys_shrunk": -0.016837074639986,
+            "precision_at_50_recall": 0.007739841458086,
+            "precision_over_random": 1.0,
+            "false_positives_per_true_positive": 128.2016129032258
+          }
+        ]
+      },
+      {
+        "predictor": "microt_cnn",
+        "name": "microT-CNN",
+        "performance": {
+          "all": {
+            "spearman_shrunk": {
+              "mean": 0.046202947701664,
+              "ci95_low": 0.011640240956804,
+              "ci95_high": 0.079936451321496,
+              "n_comparisons": 72,
+              "n_groups": 51
+            },
+            "auroc_d05": {
+              "mean": 0.601090066422027,
+              "ci95_low": 0.566891153995198,
+              "ci95_high": 0.630645512366756,
+              "n_comparisons": 58,
+              "n_groups": 39
+            },
+            "spearman_above_decoys_shrunk": {
+              "mean": 0.018627163783239,
+              "ci95_low": 0.002276273952859,
+              "ci95_high": 0.034822241461426,
+              "n_comparisons": 72,
+              "n_groups": 51
+            }
+          }
+        },
+        "coverage": {
+          "gene_coverage": {
+            "scored": 19005,
+            "total": 19030,
+            "fraction": 0.9986862848134525
+          },
+          "experiments_retained": 72,
+          "experiments_total": 72,
+          "responsive_pair_coverage": {
+            "scored": 34840,
+            "total": 37467,
+            "fraction": 0.9298849654362505
+          },
+          "no_response_pair_coverage": {
+            "scored": 906884,
+            "total": 996055,
+            "fraction": 0.9104758271380596
+          }
+        },
+        "recovery": [
+          {
+            "budget": 10,
+            "mean_recall": 0.0013644345076849946
+          },
+          {
+            "budget": 25,
+            "mean_recall": 0.0035447745795915636
+          },
+          {
+            "budget": 50,
+            "mean_recall": 0.00824655230815318
+          },
+          {
+            "budget": 100,
+            "mean_recall": 0.016321937876206664
+          },
+          {
+            "budget": 250,
+            "mean_recall": 0.03494017425825309
+          },
+          {
+            "budget": 500,
+            "mean_recall": 0.0681335598149766
+          },
+          {
+            "budget": 1000,
+            "mean_recall": 0.12407699647288799
+          },
+          {
+            "budget": 2500,
+            "mean_recall": 0.263696232342284
+          },
+          {
+            "budget": 5000,
+            "mean_recall": 0.4284044611214851
+          }
+        ],
+        "per_experiment": [
+          {
+            "experiment_id": "E-MTAB-10350_hsa-miR-99b-5p_PC-3_24h",
+            "auroc_d05": 0.622057898558103,
+            "spearman_shrunk": 0.074001591073621,
+            "spearman_above_decoys_shrunk": 0.005415069466805,
+            "precision_at_50_recall": 0.032745591939547,
+            "precision_over_random": 1.715594229448134,
+            "false_positives_per_true_positive": 29.53846153846154
+          },
+          {
+            "experiment_id": "GSE109108_miR-138-5p_DDC_day2",
+            "auroc_d05": 0.559694389116974,
+            "spearman_shrunk": 0.035070804122998,
+            "spearman_above_decoys_shrunk": 0.043721133817578,
+            "precision_at_50_recall": 0.005259417199716,
+            "precision_over_random": 1.170688631207952,
+            "false_positives_per_true_positive": 189.13513513513516
+          },
+          {
+            "experiment_id": "GSE109108_miR-138-5p_DDC_day7",
+            "auroc_d05": 0.476008819308604,
+            "spearman_shrunk": 0.009187287133801,
+            "spearman_above_decoys_shrunk": 0.025250400055808,
+            "precision_at_50_recall": 0.014211730699747,
+            "precision_over_random": 0.923160303504757,
+            "false_positives_per_true_positive": 69.36440677966101
+          },
+          {
+            "experiment_id": "GSE112859_OE_miR_574_5p",
+            "auroc_d05": 0.51439530645201,
+            "spearman_shrunk": 0.006272535304158,
+            "spearman_above_decoys_shrunk": 0.001670047578569,
+            "precision_at_50_recall": 0.199458261511943,
+            "precision_over_random": 1.059629714184201,
+            "false_positives_per_true_positive": 4.01358024691358
+          },
+          {
+            "experiment_id": "GSE115361_hsa-miR-340-5p_A549_24_h",
+            "auroc_d05": 0.391358182298819,
+            "spearman_shrunk": -0.30465727126706,
+            "spearman_above_decoys_shrunk": -0.121258985663072,
+            "precision_at_50_recall": 0.010154525386313,
+            "precision_over_random": 0.787900907530047,
+            "false_positives_per_true_positive": 97.47826086956522
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-101-3p_HepG2",
+            "auroc_d05": 0.757637457665932,
+            "spearman_shrunk": 0.31000564859094,
+            "spearman_above_decoys_shrunk": 0.118146282984966,
+            "precision_at_50_recall": 0.053358443188952,
+            "precision_over_random": 4.102012663427185,
+            "false_positives_per_true_positive": 17.741176470588236
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-133a-3p_HepG2",
+            "auroc_d05": 0.627350661450908,
+            "spearman_shrunk": 0.049413702444532,
+            "spearman_above_decoys_shrunk": 0.028834328705427,
+            "precision_at_50_recall": 0.033568311513931,
+            "precision_over_random": 1.91907454747334,
+            "false_positives_per_true_positive": 28.79
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-140-5p_HepG2",
+            "auroc_d05": 0.633823816702728,
+            "spearman_shrunk": 0.122949284788734,
+            "spearman_above_decoys_shrunk": -0.013288071972016,
+            "precision_at_50_recall": 0.08295397066262,
+            "precision_over_random": 1.756449165402124,
+            "false_positives_per_true_positive": 11.054878048780488
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-18a-5p_HepG2",
+            "auroc_d05": 0.641765227480996,
+            "spearman_shrunk": 0.166623334505579,
+            "spearman_above_decoys_shrunk": 0.077144358430186,
+            "precision_at_50_recall": 0.030596634370219,
+            "precision_over_random": 1.740331310336979,
+            "false_positives_per_true_positive": 31.683333333333334
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-211-5p_HepG2",
+            "auroc_d05": 0.640980239393725,
+            "spearman_shrunk": 0.043729414764753,
+            "spearman_above_decoys_shrunk": 0.038455784524863,
+            "precision_at_50_recall": 0.007497116493656,
+            "precision_over_random": 2.083022366962933,
+            "false_positives_per_true_positive": 132.3846153846154
+          },
+          {
+            "experiment_id": "GSE119161_hsa-miR-1275_DBTRG-05MG",
+            "auroc_d05": 0.478167855860361,
+            "spearman_shrunk": -0.033603418038356,
+            "spearman_above_decoys_shrunk": -0.01650187761043,
+            "precision_at_50_recall": 0.309691482226694,
+            "precision_over_random": 0.959128540103002,
+            "false_positives_per_true_positive": 2.229020032485111
+          },
+          {
+            "experiment_id": "GSE123680_miR-139-5p_CAL62_96h",
+            "auroc_d05": null,
+            "spearman_shrunk": -0.025413295094315,
+            "spearman_above_decoys_shrunk": 0.068264461720826,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE124411_OE_miR_150_5p_1",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.030439986557111,
+            "spearman_above_decoys_shrunk": 0.070026787511946,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE125602_hsa-miR-375-3p_fibrolamellar_carcinoma_cell_line_prFLC_48_h_50_nM",
+            "auroc_d05": 0.486443635016567,
+            "spearman_shrunk": -0.047031029521744,
+            "spearman_above_decoys_shrunk": -0.100094672830408,
+            "precision_at_50_recall": 0.107912584777694,
+            "precision_over_random": 0.988358253104114,
+            "false_positives_per_true_positive": 8.266759776536313
+          },
+          {
+            "experiment_id": "GSE127502_miR-138-5p_293T_40nM_24h",
+            "auroc_d05": 0.753382386002172,
+            "spearman_shrunk": 0.129093559199177,
+            "spearman_above_decoys_shrunk": 0.083942153623936,
+            "precision_at_50_recall": 0.029843196762772,
+            "precision_over_random": 3.739146739225228,
+            "false_positives_per_true_positive": 32.50847457627118
+          },
+          {
+            "experiment_id": "GSE129076_OE_miR_450a_5p_1",
+            "auroc_d05": 0.512591403669953,
+            "spearman_shrunk": 0.000932562171903,
+            "spearman_above_decoys_shrunk": 0.013464837255928,
+            "precision_at_50_recall": 0.255715045188729,
+            "precision_over_random": 1.034422948015625,
+            "false_positives_per_true_positive": 2.910602910602911
+          },
+          {
+            "experiment_id": "GSE139947_miR-126-3p_HMEC-1_50nM_48h",
+            "auroc_d05": 0.659722231342548,
+            "spearman_shrunk": 0.111389126360599,
+            "spearman_above_decoys_shrunk": 0.032156377159311,
+            "precision_at_50_recall": 0.076349024110218,
+            "precision_over_random": 1.719575200918485,
+            "false_positives_per_true_positive": 12.097744360902256
+          },
+          {
+            "experiment_id": "GSE139947_miR-143-3p_HMEC-1_50nM_48h",
+            "auroc_d05": 0.602675092704141,
+            "spearman_shrunk": 0.071964188205481,
+            "spearman_above_decoys_shrunk": -0.039145491610726,
+            "precision_at_50_recall": 0.026467971530249,
+            "precision_over_random": 1.53758896797153,
+            "false_positives_per_true_positive": 36.78151260504202
+          },
+          {
+            "experiment_id": "GSE141129_hsa-miR-126-3p_HLMVEC_air_control_5_nM_16_h",
+            "auroc_d05": 0.671984914243501,
+            "spearman_shrunk": -0.076437791038842,
+            "spearman_above_decoys_shrunk": 0.038385153980673,
+            "precision_at_50_recall": 0.008792345487458,
+            "precision_over_random": 2.02381421056085,
+            "false_positives_per_true_positive": 112.73529411764706
+          },
+          {
+            "experiment_id": "GSE142895_miR-133a-3p_T-REx-293_batch2_7d",
+            "auroc_d05": 0.726634333636456,
+            "spearman_shrunk": 0.187722407574086,
+            "spearman_above_decoys_shrunk": 0.085880242878724,
+            "precision_at_50_recall": 0.025172413793103,
+            "precision_over_random": 2.969987772071411,
+            "false_positives_per_true_positive": 38.72602739726028
+          },
+          {
+            "experiment_id": "GSE142895_miR-302a-3p_T-REx-293_batch2_7d",
+            "auroc_d05": 0.675536448995243,
+            "spearman_shrunk": 0.235774335914394,
+            "spearman_above_decoys_shrunk": 0.084069365385745,
+            "precision_at_50_recall": 0.011653855690553,
+            "precision_over_random": 2.047855194644185,
+            "false_positives_per_true_positive": 84.80851063829788
+          },
+          {
+            "experiment_id": "GSE142895_miR-372-3p_T-REx-293_batch2_7d",
+            "auroc_d05": 0.682289878509601,
+            "spearman_shrunk": 0.16741034836396,
+            "spearman_above_decoys_shrunk": 0.040949870128084,
+            "precision_at_50_recall": 0.017668939863608,
+            "precision_over_random": 2.559981401115933,
+            "false_positives_per_true_positive": 55.59649122807018
+          },
+          {
+            "experiment_id": "GSE142895_miR-373-3p_T-REx-293_batch2_7d",
+            "auroc_d05": 0.605976418460806,
+            "spearman_shrunk": 0.101049622066996,
+            "spearman_above_decoys_shrunk": 0.020253002346898,
+            "precision_at_50_recall": 0.009925558312655,
+            "precision_over_random": 2.096029776674938,
+            "false_positives_per_true_positive": 99.75
+          },
+          {
+            "experiment_id": "GSE148827_OE_miR_1271_5p",
+            "auroc_d05": 0.700935623999548,
+            "spearman_shrunk": 0.222435945094004,
+            "spearman_above_decoys_shrunk": 0.054109349857539,
+            "precision_at_50_recall": 0.251441241685144,
+            "precision_over_random": 2.28574826810758,
+            "false_positives_per_true_positive": 2.977072310405644
+          },
+          {
+            "experiment_id": "GSE154968_OE_miR_21_3p",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.016846615803193,
+            "spearman_above_decoys_shrunk": 0.004094149877989,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE158317_hsa-miR-330-3p_COV318",
+            "auroc_d05": null,
+            "spearman_shrunk": -0.25262612338198,
+            "spearman_above_decoys_shrunk": -0.098032649277824,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE161095_miR-150-5p_memoryT_input_24h",
+            "auroc_d05": null,
+            "spearman_shrunk": -0.072750403663833,
+            "spearman_above_decoys_shrunk": 0.02278697584542,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE168484_OE_miR_20b_5p",
+            "auroc_d05": 0.408594194058628,
+            "spearman_shrunk": -0.071004091680329,
+            "spearman_above_decoys_shrunk": -0.038069289908866,
+            "precision_at_50_recall": 0.374863537117904,
+            "precision_over_random": 0.877164277430283,
+            "false_positives_per_true_positive": 1.667637422642883
+          },
+          {
+            "experiment_id": "GSE175729_OE_miR-100-3p_Kelly",
+            "auroc_d05": 0.626727082614603,
+            "spearman_shrunk": -0.034908641252966,
+            "spearman_above_decoys_shrunk": 0.069488129556368,
+            "precision_at_50_recall": 0.006549757025143,
+            "precision_over_random": 1.659665480944745,
+            "false_positives_per_true_positive": 151.67741935483872
+          },
+          {
+            "experiment_id": "GSE175729_OE_miR-380-3p_Kelly",
+            "auroc_d05": 0.667464911537111,
+            "spearman_shrunk": -0.099317575311707,
+            "spearman_above_decoys_shrunk": -0.027732818965849,
+            "precision_at_50_recall": 0.028196090996475,
+            "precision_over_random": 2.43351489907081,
+            "false_positives_per_true_positive": 34.46590909090909
+          },
+          {
+            "experiment_id": "GSE175729_OE_miR-485-3p_Kelly",
+            "auroc_d05": 0.671224834785558,
+            "spearman_shrunk": 0.04605466908405,
+            "spearman_above_decoys_shrunk": 0.061304326053074,
+            "precision_at_50_recall": 0.0428829759752,
+            "precision_over_random": 1.907709429712456,
+            "false_positives_per_true_positive": 22.31927710843373
+          },
+          {
+            "experiment_id": "GSE175729_OE_miR-99b-5p_Kelly",
+            "auroc_d05": 0.632792301354406,
+            "spearman_shrunk": -0.046878702375064,
+            "spearman_above_decoys_shrunk": 0.089516169736103,
+            "precision_at_50_recall": 0.028811777076761,
+            "precision_over_random": 1.563992237273458,
+            "false_positives_per_true_positive": 33.70802919708029
+          },
+          {
+            "experiment_id": "GSE180331_miR-101-3p_143BTK_120h",
+            "auroc_d05": 0.659881601541329,
+            "spearman_shrunk": 0.038315315403425,
+            "spearman_above_decoys_shrunk": 0.013683032413446,
+            "precision_at_50_recall": 0.033606977937404,
+            "precision_over_random": 1.947917096693658,
+            "false_positives_per_true_positive": 28.75572519083969
+          },
+          {
+            "experiment_id": "GSE202135_OE_miR_130a_3p",
+            "auroc_d05": 0.565623130919138,
+            "spearman_shrunk": 0.03596026888177,
+            "spearman_above_decoys_shrunk": 0.00786026583159,
+            "precision_at_50_recall": 0.024886546625677,
+            "precision_over_random": 1.19828722002635,
+            "false_positives_per_true_positive": 39.18235294117647
+          },
+          {
+            "experiment_id": "GSE202135_OE_miR_130b_3p",
+            "auroc_d05": 0.583236013411829,
+            "spearman_shrunk": 0.011074525034482,
+            "spearman_above_decoys_shrunk": 0.00179542652864,
+            "precision_at_50_recall": 0.023049061573922,
+            "precision_over_random": 1.375787668098268,
+            "false_positives_per_true_positive": 42.385714285714286
+          },
+          {
+            "experiment_id": "GSE203172_miR-139-5p_iPSC-MN_day34",
+            "auroc_d05": 0.646556054731939,
+            "spearman_shrunk": 0.07993334670748,
+            "spearman_above_decoys_shrunk": -0.023946806729178,
+            "precision_at_50_recall": 0.009135628952916,
+            "precision_over_random": 1.736006790117823,
+            "false_positives_per_true_positive": 108.46153846153848
+          },
+          {
+            "experiment_id": "GSE204669_hsa-miR-3648_AGS",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.077330009756986,
+            "spearman_above_decoys_shrunk": 0.117420411509973,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE204705_miR-130b-3p_HUVEC_48h",
+            "auroc_d05": 0.622804824404751,
+            "spearman_shrunk": -0.127798729448719,
+            "spearman_above_decoys_shrunk": -0.01561591912818,
+            "precision_at_50_recall": 0.032088122605364,
+            "precision_over_random": 1.720816048742546,
+            "false_positives_per_true_positive": 30.16417910447761
+          },
+          {
+            "experiment_id": "GSE210778_OE_miR_375_3p",
+            "auroc_d05": 0.494947275281145,
+            "spearman_shrunk": -0.021999019908118,
+            "spearman_above_decoys_shrunk": -0.025836720044362,
+            "precision_at_50_recall": 0.072909809084924,
+            "precision_over_random": 0.963462804476629,
+            "false_positives_per_true_positive": 12.715575620767494
+          },
+          {
+            "experiment_id": "GSE220728_ISO-miR-1246_G_Caco-2_5_isoform_100_pmol_mL",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.056716378925996,
+            "spearman_above_decoys_shrunk": -0.018195222219411,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE220728_ISO-miR-1246_a_Caco-2_5_isoform_100_pmol_mL",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.079404294200764,
+            "spearman_above_decoys_shrunk": -0.056991303690192,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE220728_hsa-miR-1246_Caco-2_canonical_100_pmol_mL",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.080325652044256,
+            "spearman_above_decoys_shrunk": -0.028885724164133,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE246708_hsa-miR-17-3p_Ge518",
+            "auroc_d05": 0.759750248907568,
+            "spearman_shrunk": 0.045348077496323,
+            "spearman_above_decoys_shrunk": 0.055748186249681,
+            "precision_at_50_recall": 0.032467532467532,
+            "precision_over_random": 3.23474213647624,
+            "false_positives_per_true_positive": 29.8
+          },
+          {
+            "experiment_id": "GSE246708_hsa-miR-340-5p_Ge518",
+            "auroc_d05": 0.803161520613545,
+            "spearman_shrunk": 0.108183688515674,
+            "spearman_above_decoys_shrunk": 0.093078919423212,
+            "precision_at_50_recall": 0.046532846715328,
+            "precision_over_random": 3.960334939412463,
+            "false_positives_per_true_positive": 20.49019607843137
+          },
+          {
+            "experiment_id": "GSE262978_hsa-miR-138-5p_cartilage_progenitor_cells_chondrogenic_pellets_5_O2_day_7",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.046473696186566,
+            "spearman_above_decoys_shrunk": 0.066705618391697,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE267283_hsa-miR-1229-5p_Ishikawa",
+            "auroc_d05": 0.447228296080337,
+            "spearman_shrunk": -0.012386896353311,
+            "spearman_above_decoys_shrunk": -0.098087468794498,
+            "precision_at_50_recall": 0.002086714583816,
+            "precision_over_random": 0.956410850915836,
+            "false_positives_per_true_positive": 478.22222222222223
+          },
+          {
+            "experiment_id": "GSE274053_hsa-miR-637_HPASMC_hypoxia",
+            "auroc_d05": 0.517974613066831,
+            "spearman_shrunk": -0.033243740389794,
+            "spearman_above_decoys_shrunk": 0.017025582986577,
+            "precision_at_50_recall": 0.010963724959394,
+            "precision_over_random": 1.082430969139144,
+            "false_positives_per_true_positive": 90.20987654320987
+          },
+          {
+            "experiment_id": "GSE274053_hsa-miR-661_HPASMC_hypoxia",
+            "auroc_d05": 0.521884263976418,
+            "spearman_shrunk": 0.069996267811124,
+            "spearman_above_decoys_shrunk": -0.090958411921413,
+            "precision_at_50_recall": 0.004517704517704,
+            "precision_over_random": 1.015431448308161,
+            "false_positives_per_true_positive": 220.35135135135133
+          },
+          {
+            "experiment_id": "GSE293683_hsa-miR-369-5p_HMVEC-D_50_nM_24_h",
+            "auroc_d05": 0.663851586238351,
+            "spearman_shrunk": 0.278667898494661,
+            "spearman_above_decoys_shrunk": 0.013481702350163,
+            "precision_at_50_recall": 0.246860282574568,
+            "precision_over_random": 1.822363487286144,
+            "false_positives_per_true_positive": 3.05087440381558
+          },
+          {
+            "experiment_id": "GSE293683_hsa-miR-369-5p_HMVEC-D_50_nM_48_h",
+            "auroc_d05": 0.60361199671325,
+            "spearman_shrunk": 0.181207699719994,
+            "spearman_above_decoys_shrunk": 0.024509023714976,
+            "precision_at_50_recall": 0.130549065420561,
+            "precision_over_random": 1.434139229312095,
+            "false_positives_per_true_positive": 6.659955257270694
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-526b-3p_MCF7_stable_DMSO_48_h",
+            "auroc_d05": 0.586346485222958,
+            "spearman_shrunk": 0.084118939398444,
+            "spearman_above_decoys_shrunk": 0.025291623581932,
+            "precision_at_50_recall": 0.015435888440624,
+            "precision_over_random": 1.378091562883705,
+            "false_positives_per_true_positive": 63.78409090909091
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-526b-3p_MCF7_stable_DOX_48_h",
+            "auroc_d05": 0.552302770240858,
+            "spearman_shrunk": 0.040780609412442,
+            "spearman_above_decoys_shrunk": 0.021210657754434,
+            "precision_at_50_recall": 0.025024465259332,
+            "precision_over_random": 1.159862994547742,
+            "false_positives_per_true_positive": 38.960893854748605
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-526b-3p_MCF7_stable_H2O2_48_h",
+            "auroc_d05": 0.523817695195133,
+            "spearman_shrunk": 0.064953430484411,
+            "spearman_above_decoys_shrunk": 0.01532101008424,
+            "precision_at_50_recall": 0.022679601468275,
+            "precision_over_random": 1.050361368869839,
+            "false_positives_per_true_positive": 43.09248554913295
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-655-3p_MCF7_stable_DMSO_48_h",
+            "auroc_d05": 0.577275124285091,
+            "spearman_shrunk": 0.024487738110886,
+            "spearman_above_decoys_shrunk": 0.03056221461978,
+            "precision_at_50_recall": 0.02906865557468,
+            "precision_over_random": 1.36757884250179,
+            "false_positives_per_true_positive": 33.401315789473685
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-655-3p_MCF7_stable_DOX_48_h",
+            "auroc_d05": 0.567934621514083,
+            "spearman_shrunk": 0.047289131753523,
+            "spearman_above_decoys_shrunk": 0.04149602798763,
+            "precision_at_50_recall": 0.031885556704585,
+            "precision_over_random": 1.260524917919768,
+            "false_positives_per_true_positive": 30.36216216216216
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-655-3p_MCF7_stable_H2O2_48_h",
+            "auroc_d05": 0.555666576453796,
+            "spearman_shrunk": 0.022411552654957,
+            "spearman_above_decoys_shrunk": 0.024410314765781,
+            "precision_at_50_recall": 0.028127068166777,
+            "precision_over_random": 1.258039461358544,
+            "false_positives_per_true_positive": 34.55294117647059
+          },
+          {
+            "experiment_id": "GSE296044_hsa-miR-451a_HL-60_LPS180min",
+            "auroc_d05": 0.478588954908297,
+            "spearman_shrunk": -0.004915890914366,
+            "spearman_above_decoys_shrunk": -0.011010747002178,
+            "precision_at_50_recall": 0.165928312525171,
+            "precision_over_random": 0.960274865941771,
+            "false_positives_per_true_positive": 5.026699029126213
+          },
+          {
+            "experiment_id": "GSE296044_hsa-miR-451a_HL-60_untreated",
+            "auroc_d05": 0.484737375887898,
+            "spearman_shrunk": 0.003812285896695,
+            "spearman_above_decoys_shrunk": -0.008440968743303,
+            "precision_at_50_recall": 0.176299376299376,
+            "precision_over_random": 0.969854715309261,
+            "false_positives_per_true_positive": 4.672169811320755
+          },
+          {
+            "experiment_id": "GSE303559_hsa-let-7a-5p_HEK293T_50nM",
+            "auroc_d05": 0.696108594665779,
+            "spearman_shrunk": 0.083593005509416,
+            "spearman_above_decoys_shrunk": 0.036333474636332,
+            "precision_at_50_recall": 0.006697108066971,
+            "precision_over_random": 2.509546564723373,
+            "false_positives_per_true_positive": 148.3181818181818
+          },
+          {
+            "experiment_id": "GSE78078_hsa-miR-126-3p_huCB-progenitor_CD133pos-CD38pos_72h",
+            "auroc_d05": null,
+            "spearman_shrunk": -0.133096489887963,
+            "spearman_above_decoys_shrunk": 0.013151365716985,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE78078_hsa-miR-126-3p_huCB-stem_CD133pos-CD38neg_72h",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.029805613232867,
+            "spearman_above_decoys_shrunk": -0.022208828972746,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE81417_hsa-miR-372-3p_U1810_30h",
+            "auroc_d05": 0.680287557181569,
+            "spearman_shrunk": 0.024509118613879,
+            "spearman_above_decoys_shrunk": 0.033094477626395,
+            "precision_at_50_recall": 0.046341463414634,
+            "precision_over_random": 2.008333333333333,
+            "false_positives_per_true_positive": 20.57894736842105
+          },
+          {
+            "experiment_id": "GSE87785_hsa-miR-1271-5p_MKN74",
+            "auroc_d05": 0.722495887152353,
+            "spearman_shrunk": 0.085983435619963,
+            "spearman_above_decoys_shrunk": 0.07444374625434,
+            "precision_at_50_recall": 0.043893805309734,
+            "precision_over_random": 2.612035398230088,
+            "false_positives_per_true_positive": 21.782258064516128
+          },
+          {
+            "experiment_id": "GSE87785_hsa-miR-1271-5p_SNU601",
+            "auroc_d05": 0.577512542675695,
+            "spearman_shrunk": 0.005179003786062,
+            "spearman_above_decoys_shrunk": 0.065883969367519,
+            "precision_at_50_recall": 0.148398398398398,
+            "precision_over_random": 1.24486986986987,
+            "false_positives_per_true_positive": 5.738617200674536
+          },
+          {
+            "experiment_id": "PRJNA427217_hsa-miR-942-5p_OS-RC-2",
+            "auroc_d05": null,
+            "spearman_shrunk": -0.012111818162158,
+            "spearman_above_decoys_shrunk": -0.030482631985046,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "PRJNA531758_hsa-let-7d-5p_HUVEC",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.009747934731821,
+            "spearman_above_decoys_shrunk": 0.025581240287917,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "PRJNA758728_hsa-miR-20a-5p_LX-2",
+            "auroc_d05": 0.802952314707474,
+            "spearman_shrunk": 0.404606160979821,
+            "spearman_above_decoys_shrunk": 0.170578593370348,
+            "precision_at_50_recall": 0.142630744849445,
+            "precision_over_random": 3.560221870047544,
+            "false_positives_per_true_positive": 6.011111111111111
+          },
+          {
+            "experiment_id": "PRJNA758728_hsa-miR-20a-5p_THP-1",
+            "auroc_d05": 0.504960739226908,
+            "spearman_shrunk": 0.007710196313068,
+            "spearman_above_decoys_shrunk": -0.001980999265093,
+            "precision_at_50_recall": 0.137254901960784,
+            "precision_over_random": 1.02580436861255,
+            "false_positives_per_true_positive": 6.285714285714286
+          },
+          {
+            "experiment_id": "PRJNA758728_hsa-miR-340-5p_LX-2",
+            "auroc_d05": 0.80524785177874,
+            "spearman_shrunk": 0.462768875369336,
+            "spearman_above_decoys_shrunk": 0.211885281007905,
+            "precision_at_50_recall": 0.453067645516518,
+            "precision_over_random": 2.512489911310732,
+            "false_positives_per_true_positive": 1.207175925925926
+          },
+          {
+            "experiment_id": "PRJNA758728_hsa-miR-340-5p_THP-1",
+            "auroc_d05": 0.513514165699084,
+            "spearman_shrunk": 0.049370227463621,
+            "spearman_above_decoys_shrunk": 0.023032378470421,
+            "precision_at_50_recall": 0.123150953484227,
+            "precision_over_random": 1.046335608418679,
+            "false_positives_per_true_positive": 7.120115774240231
+          },
+          {
+            "experiment_id": "PRJNA760808_hsa-miR-638_SPC-A1",
+            "auroc_d05": 0.459558270528083,
+            "spearman_shrunk": -0.029664156512298,
+            "spearman_above_decoys_shrunk": -0.170494949908198,
+            "precision_at_50_recall": 0.010761589403974,
+            "precision_over_random": 0.820972522044565,
+            "false_positives_per_true_positive": 91.92307692307692
+          },
+          {
+            "experiment_id": "PRJNA992921_hsa-miR-574-5p_HUVEC",
+            "auroc_d05": 0.455189354047325,
+            "spearman_shrunk": -0.011974028912084,
+            "spearman_above_decoys_shrunk": -0.002496950614365,
+            "precision_at_50_recall": 0.007377439314612,
+            "precision_over_random": 0.953177058543551,
+            "false_positives_per_true_positive": 134.5483870967742
+          }
+        ]
+      },
+      {
+        "predictor": "mirbind2",
+        "name": "miRBind2-3UTR",
+        "performance": {
+          "all": {
+            "spearman_shrunk": {
+              "mean": 0.062065837385826,
+              "ci95_low": 0.035495861733281,
+              "ci95_high": 0.088268670496895,
+              "n_comparisons": 72,
+              "n_groups": 51
+            },
+            "auroc_d05": {
+              "mean": 0.620746685660123,
+              "ci95_low": 0.573749594632203,
+              "ci95_high": 0.659315041916426,
+              "n_comparisons": 58,
+              "n_groups": 39
+            },
+            "spearman_above_decoys_shrunk": {
+              "mean": 0.069411309373121,
+              "ci95_low": 0.042932069580682,
+              "ci95_high": 0.092144401188886,
+              "n_comparisons": 72,
+              "n_groups": 51
+            }
+          }
+        },
+        "coverage": {
+          "gene_coverage": {
+            "scored": 18756,
+            "total": 19030,
+            "fraction": 0.9856016815554388
+          },
+          "experiments_retained": 72,
+          "experiments_total": 72,
+          "responsive_pair_coverage": {
+            "scored": 37445,
+            "total": 37467,
+            "fraction": 0.9994128166119518
+          },
+          "no_response_pair_coverage": {
+            "scored": 991995,
+            "total": 996055,
+            "fraction": 0.995923919863863
+          }
+        },
+        "recovery": [
+          {
+            "budget": 10,
+            "mean_recall": 0.006878790699407898
+          },
+          {
+            "budget": 25,
+            "mean_recall": 0.015060301060427897
+          },
+          {
+            "budget": 50,
+            "mean_recall": 0.02602587546346888
+          },
+          {
+            "budget": 100,
+            "mean_recall": 0.041342153911430916
+          },
+          {
+            "budget": 250,
+            "mean_recall": 0.08104404204069467
+          },
+          {
+            "budget": 500,
+            "mean_recall": 0.1294230230855276
+          },
+          {
+            "budget": 1000,
+            "mean_recall": 0.20196742575427723
+          },
+          {
+            "budget": 2500,
+            "mean_recall": 0.3328115502080554
+          },
+          {
+            "budget": 5000,
+            "mean_recall": 0.46126631578416805
+          }
+        ],
+        "per_experiment": [
+          {
+            "experiment_id": "E-MTAB-10350_hsa-miR-99b-5p_PC-3_24h",
+            "auroc_d05": 0.6394793973206,
+            "spearman_shrunk": 0.00665965998853,
+            "spearman_above_decoys_shrunk": 0.062941179417605,
+            "precision_at_50_recall": 0.034243295019157,
+            "precision_over_random": 1.794061302681992,
+            "false_positives_per_true_positive": 28.202797202797203
+          },
+          {
+            "experiment_id": "GSE109108_miR-138-5p_DDC_day2",
+            "auroc_d05": 0.573884191699524,
+            "spearman_shrunk": 0.09123916710303,
+            "spearman_above_decoys_shrunk": 0.070322969226516,
+            "precision_at_50_recall": 0.006100577081616,
+            "precision_over_random": 1.357921602728433,
+            "false_positives_per_true_positive": 162.9189189189189
+          },
+          {
+            "experiment_id": "GSE109108_miR-138-5p_DDC_day7",
+            "auroc_d05": 0.520081219835921,
+            "spearman_shrunk": 0.044178469890961,
+            "spearman_above_decoys_shrunk": 0.038687203833042,
+            "precision_at_50_recall": 0.016034787335236,
+            "precision_over_random": 1.041581736649001,
+            "false_positives_per_true_positive": 61.36440677966102
+          },
+          {
+            "experiment_id": "GSE112859_OE_miR_574_5p",
+            "auroc_d05": 0.48174676291935,
+            "spearman_shrunk": -0.02510770286398,
+            "spearman_above_decoys_shrunk": 0.000502448252826,
+            "precision_at_50_recall": 0.183590208522212,
+            "precision_over_random": 0.975330070104723,
+            "false_positives_per_true_positive": 4.446913580246914
+          },
+          {
+            "experiment_id": "GSE115361_hsa-miR-340-5p_A549_24_h",
+            "auroc_d05": 0.489627523420827,
+            "spearman_shrunk": -0.114025546175585,
+            "spearman_above_decoys_shrunk": -0.157397648796439,
+            "precision_at_50_recall": 0.01284382814276,
+            "precision_over_random": 0.996566896516885,
+            "false_positives_per_true_positive": 76.85840707964601
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-101-3p_HepG2",
+            "auroc_d05": 0.691792162321775,
+            "spearman_shrunk": 0.040739588309758,
+            "spearman_above_decoys_shrunk": 0.097052108684534,
+            "precision_at_50_recall": 0.062888198757764,
+            "precision_over_random": 4.834627329192546,
+            "false_positives_per_true_positive": 14.901234567901234
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-133a-3p_HepG2",
+            "auroc_d05": 0.719231588582451,
+            "spearman_shrunk": 0.07347399381828,
+            "spearman_above_decoys_shrunk": 0.106932388084241,
+            "precision_at_50_recall": 0.06703146374829,
+            "precision_over_random": 3.832137219825318,
+            "false_positives_per_true_positive": 13.918367346938776
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-140-5p_HepG2",
+            "auroc_d05": 0.588324327213349,
+            "spearman_shrunk": 0.061059068422382,
+            "spearman_above_decoys_shrunk": 0.127455740345951,
+            "precision_at_50_recall": 0.070386266094421,
+            "precision_over_random": 1.490343347639485,
+            "false_positives_per_true_positive": 13.207317073170731
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-18a-5p_HepG2",
+            "auroc_d05": 0.720794683649453,
+            "spearman_shrunk": 0.087795798728192,
+            "spearman_above_decoys_shrunk": 0.11546783702517,
+            "precision_at_50_recall": 0.07533805537669,
+            "precision_over_random": 4.285215656254405,
+            "false_positives_per_true_positive": 12.273504273504274
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-211-5p_HepG2",
+            "auroc_d05": 0.863303377870732,
+            "spearman_shrunk": 0.105389191355404,
+            "spearman_above_decoys_shrunk": 0.114873406294212,
+            "precision_at_50_recall": 0.064356435643564,
+            "precision_over_random": 17.880993981751114,
+            "false_positives_per_true_positive": 14.538461538461538
+          },
+          {
+            "experiment_id": "GSE119161_hsa-miR-1275_DBTRG-05MG",
+            "auroc_d05": 0.495038423015068,
+            "spearman_shrunk": -0.024785929970781,
+            "spearman_above_decoys_shrunk": -0.019134419598061,
+            "precision_at_50_recall": 0.31799379524302,
+            "precision_over_random": 0.984841179357956,
+            "false_positives_per_true_positive": 2.144715447154472
+          },
+          {
+            "experiment_id": "GSE123680_miR-139-5p_CAL62_96h",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.072321107186628,
+            "spearman_above_decoys_shrunk": 0.042746931978362,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE124411_OE_miR_150_5p_1",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.168221710004813,
+            "spearman_above_decoys_shrunk": 0.095513820159494,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE125602_hsa-miR-375-3p_fibrolamellar_carcinoma_cell_line_prFLC_48_h_50_nM",
+            "auroc_d05": 0.59911871306922,
+            "spearman_shrunk": 0.0714381315698,
+            "spearman_above_decoys_shrunk": 0.092400584005576,
+            "precision_at_50_recall": 0.141549725442343,
+            "precision_over_random": 1.296436737696225,
+            "false_positives_per_true_positive": 6.064655172413793
+          },
+          {
+            "experiment_id": "GSE127502_miR-138-5p_293T_40nM_24h",
+            "auroc_d05": 0.775008849091892,
+            "spearman_shrunk": 0.110267806238911,
+            "spearman_above_decoys_shrunk": 0.090439675916843,
+            "precision_at_50_recall": 0.040845070422535,
+            "precision_over_random": 5.117605633802818,
+            "false_positives_per_true_positive": 23.48275862068965
+          },
+          {
+            "experiment_id": "GSE129076_OE_miR_450a_5p_1",
+            "auroc_d05": 0.496994572045788,
+            "spearman_shrunk": -0.011504392899653,
+            "spearman_above_decoys_shrunk": -0.001089333462936,
+            "precision_at_50_recall": 0.249349748569447,
+            "precision_over_random": 1.008673939430493,
+            "false_positives_per_true_positive": 3.010431154381085
+          },
+          {
+            "experiment_id": "GSE139947_miR-126-3p_HMEC-1_50nM_48h",
+            "auroc_d05": 0.735400728896477,
+            "spearman_shrunk": 0.111501722062634,
+            "spearman_above_decoys_shrunk": 0.135914510045003,
+            "precision_at_50_recall": 0.183955739972338,
+            "precision_over_random": 4.143153526970955,
+            "false_positives_per_true_positive": 4.43609022556391
+          },
+          {
+            "experiment_id": "GSE139947_miR-143-3p_HMEC-1_50nM_48h",
+            "auroc_d05": 0.699140121164745,
+            "spearman_shrunk": 0.144093208852214,
+            "spearman_above_decoys_shrunk": 0.139106904913017,
+            "precision_at_50_recall": 0.0476,
+            "precision_over_random": 2.7652,
+            "false_positives_per_true_positive": 20.008403361344534
+          },
+          {
+            "experiment_id": "GSE141129_hsa-miR-126-3p_HLMVEC_air_control_5_nM_16_h",
+            "auroc_d05": 0.857165005321812,
+            "spearman_shrunk": 0.251252533167222,
+            "spearman_above_decoys_shrunk": 0.212185508819268,
+            "precision_at_50_recall": 0.028571428571428,
+            "precision_over_random": 6.576545842217484,
+            "false_positives_per_true_positive": 34.0
+          },
+          {
+            "experiment_id": "GSE142895_miR-133a-3p_T-REx-293_batch2_7d",
+            "auroc_d05": 0.831881786657896,
+            "spearman_shrunk": 0.14455131699633,
+            "spearman_above_decoys_shrunk": 0.141772731989012,
+            "precision_at_50_recall": 0.078713968957871,
+            "precision_over_random": 9.287131826830842,
+            "false_positives_per_true_positive": 11.704225352112676
+          },
+          {
+            "experiment_id": "GSE142895_miR-302a-3p_T-REx-293_batch2_7d",
+            "auroc_d05": 0.70229671679224,
+            "spearman_shrunk": 0.118937183023971,
+            "spearman_above_decoys_shrunk": 0.152417848439454,
+            "precision_at_50_recall": 0.02324431256182,
+            "precision_over_random": 4.084569732937685,
+            "false_positives_per_true_positive": 42.02127659574468
+          },
+          {
+            "experiment_id": "GSE142895_miR-372-3p_T-REx-293_batch2_7d",
+            "auroc_d05": 0.702416973360671,
+            "spearman_shrunk": 0.105022212434647,
+            "spearman_above_decoys_shrunk": 0.127195306975587,
+            "precision_at_50_recall": 0.024348568987612,
+            "precision_over_random": 3.527765912003417,
+            "false_positives_per_true_positive": 40.07017543859649
+          },
+          {
+            "experiment_id": "GSE142895_miR-373-3p_T-REx-293_batch2_7d",
+            "auroc_d05": 0.747129624122755,
+            "spearman_shrunk": 0.093391878006368,
+            "spearman_above_decoys_shrunk": 0.12415135676324,
+            "precision_at_50_recall": 0.025,
+            "precision_over_random": 5.279375,
+            "false_positives_per_true_positive": 39.0
+          },
+          {
+            "experiment_id": "GSE148827_OE_miR_1271_5p",
+            "auroc_d05": 0.654089839401201,
+            "spearman_shrunk": 0.15802064749385,
+            "spearman_above_decoys_shrunk": 0.273986533749724,
+            "precision_at_50_recall": 0.221828211189913,
+            "precision_over_random": 2.016548463356974,
+            "false_positives_per_true_positive": 3.507992895204263
+          },
+          {
+            "experiment_id": "GSE154968_OE_miR_21_3p",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.076724852392802,
+            "spearman_above_decoys_shrunk": 0.038241317407385,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE158317_hsa-miR-330-3p_COV318",
+            "auroc_d05": null,
+            "spearman_shrunk": -0.044379812677044,
+            "spearman_above_decoys_shrunk": -0.1707020797998,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE161095_miR-150-5p_memoryT_input_24h",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.062838055518843,
+            "spearman_above_decoys_shrunk": 0.048178709504973,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE168484_OE_miR_20b_5p",
+            "auroc_d05": 0.486375294072896,
+            "spearman_shrunk": -0.021192263015246,
+            "spearman_above_decoys_shrunk": -0.050358430898089,
+            "precision_at_50_recall": 0.418714700045794,
+            "precision_over_random": 0.979774080293085,
+            "false_positives_per_true_positive": 1.388261028071455
+          },
+          {
+            "experiment_id": "GSE175729_OE_miR-100-3p_Kelly",
+            "auroc_d05": 0.663099634139589,
+            "spearman_shrunk": 0.101105616324989,
+            "spearman_above_decoys_shrunk": 0.053066255608582,
+            "precision_at_50_recall": 0.01043068640646,
+            "precision_over_random": 2.64306753745339,
+            "false_positives_per_true_positive": 94.87096774193547
+          },
+          {
+            "experiment_id": "GSE175729_OE_miR-380-3p_Kelly",
+            "auroc_d05": 0.678853524589171,
+            "spearman_shrunk": 0.202428936096292,
+            "spearman_above_decoys_shrunk": 0.141333696323198,
+            "precision_at_50_recall": 0.023867643070247,
+            "precision_over_random": 2.059940330892324,
+            "false_positives_per_true_positive": 40.89772727272727
+          },
+          {
+            "experiment_id": "GSE175729_OE_miR-485-3p_Kelly",
+            "auroc_d05": 0.741275422328958,
+            "spearman_shrunk": 0.225189635476553,
+            "spearman_above_decoys_shrunk": 0.22668419887845,
+            "precision_at_50_recall": 0.117981520966596,
+            "precision_over_random": 5.248573704631783,
+            "false_positives_per_true_positive": 7.475903614457831
+          },
+          {
+            "experiment_id": "GSE175729_OE_miR-99b-5p_Kelly",
+            "auroc_d05": 0.698235405733397,
+            "spearman_shrunk": 0.225329278613204,
+            "spearman_above_decoys_shrunk": 0.174177460639646,
+            "precision_at_50_recall": 0.042794210195091,
+            "precision_over_random": 2.323001887979861,
+            "false_positives_per_true_positive": 22.36764705882353
+          },
+          {
+            "experiment_id": "GSE180331_miR-101-3p_143BTK_120h",
+            "auroc_d05": 0.677773705914021,
+            "spearman_shrunk": 0.121805605471874,
+            "spearman_above_decoys_shrunk": 0.078471152401213,
+            "precision_at_50_recall": 0.0471562275018,
+            "precision_over_random": 2.733254443092828,
+            "false_positives_per_true_positive": 20.206106870229007
+          },
+          {
+            "experiment_id": "GSE202135_OE_miR_130a_3p",
+            "auroc_d05": 0.549166779805304,
+            "spearman_shrunk": 0.057347776273632,
+            "spearman_above_decoys_shrunk": 0.039352533251899,
+            "precision_at_50_recall": 0.022612396914073,
+            "precision_over_random": 1.08878691141261,
+            "false_positives_per_true_positive": 43.22352941176471
+          },
+          {
+            "experiment_id": "GSE202135_OE_miR_130b_3p",
+            "auroc_d05": 0.547501337385573,
+            "spearman_shrunk": 0.07444423828136,
+            "spearman_above_decoys_shrunk": 0.042189288181234,
+            "precision_at_50_recall": 0.017655277530801,
+            "precision_over_random": 1.053835229943219,
+            "false_positives_per_true_positive": 55.64028776978417
+          },
+          {
+            "experiment_id": "GSE203172_miR-139-5p_iPSC-MN_day34",
+            "auroc_d05": 0.429040763427572,
+            "spearman_shrunk": -0.037175684500427,
+            "spearman_above_decoys_shrunk": 0.000209968229882,
+            "precision_at_50_recall": 0.004234067962219,
+            "precision_over_random": 0.804582888612853,
+            "false_positives_per_true_positive": 235.1794871794872
+          },
+          {
+            "experiment_id": "GSE204669_hsa-miR-3648_AGS",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.347013489527147,
+            "spearman_above_decoys_shrunk": 0.270900516140296,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE204705_miR-130b-3p_HUVEC_48h",
+            "auroc_d05": 0.747630604119414,
+            "spearman_shrunk": 0.176785795842949,
+            "spearman_above_decoys_shrunk": 0.119492160818749,
+            "precision_at_50_recall": 0.063363506431634,
+            "precision_over_random": 3.398046688899476,
+            "false_positives_per_true_positive": 14.781954887218046
+          },
+          {
+            "experiment_id": "GSE210778_OE_miR_375_3p",
+            "auroc_d05": 0.591922315256982,
+            "spearman_shrunk": 0.082094714025857,
+            "spearman_above_decoys_shrunk": 0.124946999094375,
+            "precision_at_50_recall": 0.103649976602714,
+            "precision_over_random": 1.369677117454375,
+            "false_positives_per_true_positive": 8.647855530474041
+          },
+          {
+            "experiment_id": "GSE220728_ISO-miR-1246_G_Caco-2_5_isoform_100_pmol_mL",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.072995786117793,
+            "spearman_above_decoys_shrunk": 0.138081794084253,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE220728_ISO-miR-1246_a_Caco-2_5_isoform_100_pmol_mL",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.053563019090975,
+            "spearman_above_decoys_shrunk": 0.130241093186593,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE220728_hsa-miR-1246_Caco-2_canonical_100_pmol_mL",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.091378725875294,
+            "spearman_above_decoys_shrunk": 0.152356618968838,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE246708_hsa-miR-17-3p_Ge518",
+            "auroc_d05": 0.827971078956292,
+            "spearman_shrunk": 0.135270152204978,
+            "spearman_above_decoys_shrunk": 0.117045754080573,
+            "precision_at_50_recall": 0.059629883481837,
+            "precision_over_random": 5.940928738109482,
+            "false_positives_per_true_positive": 15.770114942528735
+          },
+          {
+            "experiment_id": "GSE246708_hsa-miR-340-5p_Ge518",
+            "auroc_d05": 0.884826178252764,
+            "spearman_shrunk": 0.195370679208069,
+            "spearman_above_decoys_shrunk": 0.225836089787588,
+            "precision_at_50_recall": 0.112211221122112,
+            "precision_over_random": 9.550114617373069,
+            "false_positives_per_true_positive": 7.911764705882353
+          },
+          {
+            "experiment_id": "GSE262978_hsa-miR-138-5p_cartilage_progenitor_cells_chondrogenic_pellets_5_O2_day_7",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.138100597548209,
+            "spearman_above_decoys_shrunk": 0.099828287086918,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE267283_hsa-miR-1229-5p_Ishikawa",
+            "auroc_d05": 0.536282866321132,
+            "spearman_shrunk": -0.029078009899341,
+            "spearman_above_decoys_shrunk": -0.014454989553388,
+            "precision_at_50_recall": 0.00234344486395,
+            "precision_over_random": 1.074078895977086,
+            "false_positives_per_true_positive": 425.72222222222223
+          },
+          {
+            "experiment_id": "GSE274053_hsa-miR-637_HPASMC_hypoxia",
+            "auroc_d05": 0.662511930829263,
+            "spearman_shrunk": 0.071820555613445,
+            "spearman_above_decoys_shrunk": 0.058520107024292,
+            "precision_at_50_recall": 0.018177737881508,
+            "precision_over_random": 1.794658886894075,
+            "false_positives_per_true_positive": 54.01234567901235
+          },
+          {
+            "experiment_id": "GSE274053_hsa-miR-661_HPASMC_hypoxia",
+            "auroc_d05": 0.582437911703167,
+            "spearman_shrunk": -0.136533945653172,
+            "spearman_above_decoys_shrunk": -0.064227234739441,
+            "precision_at_50_recall": 0.005658357547026,
+            "precision_over_random": 1.271812748378014,
+            "false_positives_per_true_positive": 175.72972972972974
+          },
+          {
+            "experiment_id": "GSE293683_hsa-miR-369-5p_HMVEC-D_50_nM_24_h",
+            "auroc_d05": 0.350121065591746,
+            "spearman_shrunk": -0.280460361650515,
+            "spearman_above_decoys_shrunk": -0.231530783980835,
+            "precision_at_50_recall": 0.096024464831804,
+            "precision_over_random": 0.708868501529052,
+            "false_positives_per_true_positive": 9.414012738853502
+          },
+          {
+            "experiment_id": "GSE293683_hsa-miR-369-5p_HMVEC-D_50_nM_48_h",
+            "auroc_d05": 0.477101566631474,
+            "spearman_shrunk": -0.069352260917469,
+            "spearman_above_decoys_shrunk": -0.061676916930706,
+            "precision_at_50_recall": 0.081465281574631,
+            "precision_over_random": 0.894932152572374,
+            "false_positives_per_true_positive": 11.2751677852349
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-526b-3p_MCF7_stable_DMSO_48_h",
+            "auroc_d05": 0.449283272481525,
+            "spearman_shrunk": -0.034568192882808,
+            "spearman_above_decoys_shrunk": 0.021479007119209,
+            "precision_at_50_recall": 0.009211765937402,
+            "precision_over_random": 0.822411807809065,
+            "false_positives_per_true_positive": 107.5568181818182
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-526b-3p_MCF7_stable_DOX_48_h",
+            "auroc_d05": 0.474558724598383,
+            "spearman_shrunk": -0.035652120892689,
+            "spearman_above_decoys_shrunk": 0.011302546681689,
+            "precision_at_50_recall": 0.020230560578662,
+            "precision_over_random": 0.937669529837251,
+            "false_positives_per_true_positive": 48.43016759776536
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-526b-3p_MCF7_stable_H2O2_48_h",
+            "auroc_d05": 0.463016639828234,
+            "spearman_shrunk": -0.034037217978382,
+            "spearman_above_decoys_shrunk": -0.001439773161562,
+            "precision_at_50_recall": 0.019422925788706,
+            "precision_over_random": 0.899534806527353,
+            "false_positives_per_true_positive": 50.48554913294798
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-655-3p_MCF7_stable_DMSO_48_h",
+            "auroc_d05": 0.518708561648761,
+            "spearman_shrunk": 0.030422221746478,
+            "spearman_above_decoys_shrunk": 0.048181682556021,
+            "precision_at_50_recall": 0.021522234891676,
+            "precision_over_random": 1.012546074089788,
+            "false_positives_per_true_positive": 45.4635761589404
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-655-3p_MCF7_stable_DOX_48_h",
+            "auroc_d05": 0.50686653887926,
+            "spearman_shrunk": 0.012470164096347,
+            "spearman_above_decoys_shrunk": 0.049765555541794,
+            "precision_at_50_recall": 0.024769897130482,
+            "precision_over_random": 0.979223064428804,
+            "false_positives_per_true_positive": 39.37158469945355
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-655-3p_MCF7_stable_H2O2_48_h",
+            "auroc_d05": 0.51190095029593,
+            "spearman_shrunk": 0.020131152394901,
+            "spearman_above_decoys_shrunk": 0.035784734332193,
+            "precision_at_50_recall": 0.022239768390578,
+            "precision_over_random": 0.994718186798747,
+            "false_positives_per_true_positive": 43.96449704142012
+          },
+          {
+            "experiment_id": "GSE296044_hsa-miR-451a_HL-60_LPS180min",
+            "auroc_d05": 0.521129928770353,
+            "spearman_shrunk": -0.000476144503095,
+            "spearman_above_decoys_shrunk": 0.001450045151595,
+            "precision_at_50_recall": 0.183095347766006,
+            "precision_over_random": 1.059625436158713,
+            "false_positives_per_true_positive": 4.461635220125786
+          },
+          {
+            "experiment_id": "GSE296044_hsa-miR-451a_HL-60_untreated",
+            "auroc_d05": 0.504383881394314,
+            "spearman_shrunk": -0.01865787360045,
+            "spearman_above_decoys_shrunk": 0.000306556175106,
+            "precision_at_50_recall": 0.184652278177458,
+            "precision_over_random": 1.015805537388271,
+            "false_positives_per_true_positive": 4.415584415584416
+          },
+          {
+            "experiment_id": "GSE303559_hsa-let-7a-5p_HEK293T_50nM",
+            "auroc_d05": 0.778667457779193,
+            "spearman_shrunk": 0.066280867883622,
+            "spearman_above_decoys_shrunk": 0.092937526894142,
+            "precision_at_50_recall": 0.034375,
+            "precision_over_random": 12.881031976744188,
+            "false_positives_per_true_positive": 28.09090909090909
+          },
+          {
+            "experiment_id": "GSE78078_hsa-miR-126-3p_huCB-progenitor_CD133pos-CD38pos_72h",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.153273535963257,
+            "spearman_above_decoys_shrunk": 0.043114188944839,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE78078_hsa-miR-126-3p_huCB-stem_CD133pos-CD38neg_72h",
+            "auroc_d05": null,
+            "spearman_shrunk": -0.065525946257233,
+            "spearman_above_decoys_shrunk": 0.009651728349201,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE81417_hsa-miR-372-3p_U1810_30h",
+            "auroc_d05": 0.779347752993797,
+            "spearman_shrunk": 0.152698794527112,
+            "spearman_above_decoys_shrunk": 0.104456042855151,
+            "precision_at_50_recall": 0.121405750798722,
+            "precision_over_random": 5.261448349307774,
+            "false_positives_per_true_positive": 7.236842105263157
+          },
+          {
+            "experiment_id": "GSE87785_hsa-miR-1271-5p_MKN74",
+            "auroc_d05": 0.830530112714257,
+            "spearman_shrunk": 0.160048897560411,
+            "spearman_above_decoys_shrunk": 0.17172859604558,
+            "precision_at_50_recall": 0.117535545023697,
+            "precision_over_random": 6.994312796208531,
+            "false_positives_per_true_positive": 7.508064516129032
+          },
+          {
+            "experiment_id": "GSE87785_hsa-miR-1271-5p_SNU601",
+            "auroc_d05": 0.700489987508802,
+            "spearman_shrunk": 0.166175649748728,
+            "spearman_above_decoys_shrunk": 0.141606200868512,
+            "precision_at_50_recall": 0.237580128205128,
+            "precision_over_random": 1.992988782051282,
+            "false_positives_per_true_positive": 3.209106239460371
+          },
+          {
+            "experiment_id": "PRJNA427217_hsa-miR-942-5p_OS-RC-2",
+            "auroc_d05": null,
+            "spearman_shrunk": -0.01443268074091,
+            "spearman_above_decoys_shrunk": 0.003956244160976,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "PRJNA531758_hsa-let-7d-5p_HUVEC",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.044541539417374,
+            "spearman_above_decoys_shrunk": 0.046030785665312,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "PRJNA758728_hsa-miR-20a-5p_LX-2",
+            "auroc_d05": 0.542025079217868,
+            "spearman_shrunk": -0.001085097072398,
+            "spearman_above_decoys_shrunk": 0.097707081186213,
+            "precision_at_50_recall": 0.054694621695533,
+            "precision_over_random": 1.365238529322394,
+            "false_positives_per_true_positive": 17.283333333333335
+          },
+          {
+            "experiment_id": "PRJNA758728_hsa-miR-20a-5p_THP-1",
+            "auroc_d05": 0.509460155541284,
+            "spearman_shrunk": 0.012513557216374,
+            "spearman_above_decoys_shrunk": 0.003976833599714,
+            "precision_at_50_recall": 0.136796536796537,
+            "precision_over_random": 1.022378676843528,
+            "false_positives_per_true_positive": 6.310126582278481
+          },
+          {
+            "experiment_id": "PRJNA758728_hsa-miR-340-5p_LX-2",
+            "auroc_d05": 0.632292058281534,
+            "spearman_shrunk": 0.138543750016351,
+            "spearman_above_decoys_shrunk": 0.242588580858878,
+            "precision_at_50_recall": 0.349392712550607,
+            "precision_over_random": 1.937559819280643,
+            "false_positives_per_true_positive": 1.862108922363847
+          },
+          {
+            "experiment_id": "PRJNA758728_hsa-miR-340-5p_THP-1",
+            "auroc_d05": 0.53487191970375,
+            "spearman_shrunk": 0.060561712695479,
+            "spearman_above_decoys_shrunk": 0.067282810484208,
+            "precision_at_50_recall": 0.130997715156131,
+            "precision_over_random": 1.113004569687738,
+            "false_positives_per_true_positive": 6.633720930232558
+          },
+          {
+            "experiment_id": "PRJNA760808_hsa-miR-638_SPC-A1",
+            "auroc_d05": 0.539153257244007,
+            "spearman_shrunk": -0.072645571775015,
+            "spearman_above_decoys_shrunk": -0.042970584616511,
+            "precision_at_50_recall": 0.014115092290988,
+            "precision_over_random": 1.076802178751177,
+            "false_positives_per_true_positive": 69.84615384615384
+          },
+          {
+            "experiment_id": "PRJNA992921_hsa-miR-574-5p_HUVEC",
+            "auroc_d05": 0.490547516573425,
+            "spearman_shrunk": -0.049406699718972,
+            "spearman_above_decoys_shrunk": -0.02193127268549,
+            "precision_at_50_recall": 0.007005649717514,
+            "precision_over_random": 0.905141242937853,
+            "false_positives_per_true_positive": 141.74193548387098
+          }
+        ]
+      },
+      {
+        "predictor": "miraw",
+        "name": "miRAW",
+        "performance": {
+          "all": {
+            "spearman_shrunk": {
+              "mean": 0.030168894287258,
+              "ci95_low": -0.000116278041532,
+              "ci95_high": 0.060010201310874,
+              "n_comparisons": 72,
+              "n_groups": 51
+            },
+            "auroc_d05": {
+              "mean": 0.576528816093236,
+              "ci95_low": 0.553347136002314,
+              "ci95_high": 0.596915367632324,
+              "n_comparisons": 58,
+              "n_groups": 39
+            },
+            "spearman_above_decoys_shrunk": {
+              "mean": 0.007875982182135,
+              "ci95_low": -0.004907092378365,
+              "ci95_high": 0.020643686928166,
+              "n_comparisons": 72,
+              "n_groups": 51
+            }
+          }
+        },
+        "coverage": {
+          "gene_coverage": {
+            "scored": 18260,
+            "total": 19030,
+            "fraction": 0.9595375722543352
+          },
+          "experiments_retained": 72,
+          "experiments_total": 72,
+          "responsive_pair_coverage": {
+            "scored": 35831,
+            "total": 37467,
+            "fraction": 0.9563349080524195
+          },
+          "no_response_pair_coverage": {
+            "scored": 941184,
+            "total": 996055,
+            "fraction": 0.9449116765640452
+          }
+        },
+        "recovery": [
+          {
+            "budget": 10,
+            "mean_recall": 0.0008378015434063397
+          },
+          {
+            "budget": 25,
+            "mean_recall": 0.0025803114454827363
+          },
+          {
+            "budget": 50,
+            "mean_recall": 0.00425086775553155
+          },
+          {
+            "budget": 100,
+            "mean_recall": 0.008896911561154375
+          },
+          {
+            "budget": 250,
+            "mean_recall": 0.022221594553685962
+          },
+          {
+            "budget": 500,
+            "mean_recall": 0.04154093805177035
+          },
+          {
+            "budget": 1000,
+            "mean_recall": 0.08174122804435358
+          },
+          {
+            "budget": 2500,
+            "mean_recall": 0.19566223481562883
+          },
+          {
+            "budget": 5000,
+            "mean_recall": 0.3653514263341205
+          }
+        ],
+        "per_experiment": [
+          {
+            "experiment_id": "E-MTAB-10350_hsa-miR-99b-5p_PC-3_24h",
+            "auroc_d05": 0.605525988503264,
+            "spearman_shrunk": 0.065095735171996,
+            "spearman_above_decoys_shrunk": -0.013322841650048,
+            "precision_at_50_recall": 0.028766847716757,
+            "precision_over_random": 1.507141420237377,
+            "false_positives_per_true_positive": 33.76223776223776
+          },
+          {
+            "experiment_id": "GSE109108_miR-138-5p_DDC_day2",
+            "auroc_d05": 0.578568113762313,
+            "spearman_shrunk": 0.05475880727839,
+            "spearman_above_decoys_shrunk": 0.057158822351464,
+            "precision_at_50_recall": 0.0049117217576,
+            "precision_over_random": 1.093295436153982,
+            "false_positives_per_true_positive": 202.59459459459455
+          },
+          {
+            "experiment_id": "GSE109108_miR-138-5p_DDC_day7",
+            "auroc_d05": 0.485744981168856,
+            "spearman_shrunk": -0.006037657156948,
+            "spearman_above_decoys_shrunk": 0.009251159691431,
+            "precision_at_50_recall": 0.014327343370568,
+            "precision_over_random": 0.930670228266148,
+            "false_positives_per_true_positive": 68.79661016949153
+          },
+          {
+            "experiment_id": "GSE112859_OE_miR_574_5p",
+            "auroc_d05": 0.51481365919494,
+            "spearman_shrunk": 0.015444818456639,
+            "spearman_above_decoys_shrunk": 0.021104331423392,
+            "precision_at_50_recall": 0.191943127962085,
+            "precision_over_random": 1.019705277085791,
+            "false_positives_per_true_positive": 4.209876543209877
+          },
+          {
+            "experiment_id": "GSE115361_hsa-miR-340-5p_A549_24_h",
+            "auroc_d05": 0.439379871951102,
+            "spearman_shrunk": -0.240752190665387,
+            "spearman_above_decoys_shrunk": -0.069536177459926,
+            "precision_at_50_recall": 0.010516519311308,
+            "precision_over_random": 0.815988418385812,
+            "false_positives_per_true_positive": 94.08849557522124
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-101-3p_HepG2",
+            "auroc_d05": 0.69053318830274,
+            "spearman_shrunk": 0.249777437267477,
+            "spearman_above_decoys_shrunk": 0.082499398607573,
+            "precision_at_50_recall": 0.026053393374075,
+            "precision_over_random": 2.002894821486009,
+            "false_positives_per_true_positive": 37.38271604938272
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-133a-3p_HepG2",
+            "auroc_d05": 0.555163905451498,
+            "spearman_shrunk": 0.035165301003479,
+            "spearman_above_decoys_shrunk": 0.014304639584752,
+            "precision_at_50_recall": 0.021388040157137,
+            "precision_over_random": 1.222737803444918,
+            "false_positives_per_true_positive": 45.755102040816325
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-140-5p_HepG2",
+            "auroc_d05": 0.660285360693262,
+            "spearman_shrunk": 0.182973122856202,
+            "spearman_above_decoys_shrunk": 0.056954605590787,
+            "precision_at_50_recall": 0.082661290322581,
+            "precision_over_random": 1.750252016129032,
+            "false_positives_per_true_positive": 11.097560975609756
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-18a-5p_HepG2",
+            "auroc_d05": 0.582306191201387,
+            "spearman_shrunk": 0.068639050588114,
+            "spearman_above_decoys_shrunk": -0.022687454304357,
+            "precision_at_50_recall": 0.022243346007604,
+            "precision_over_random": 1.265197702312375,
+            "false_positives_per_true_positive": 43.95726495726496
+          },
+          {
+            "experiment_id": "GSE115646_OE_miR-211-5p_HepG2",
+            "auroc_d05": 0.631903331486288,
+            "spearman_shrunk": 0.01558922940372,
+            "spearman_above_decoys_shrunk": 0.016198230030819,
+            "precision_at_50_recall": 0.0056967572305,
+            "precision_over_random": 1.582804901101545,
+            "false_positives_per_true_positive": 174.53846153846155
+          },
+          {
+            "experiment_id": "GSE119161_hsa-miR-1275_DBTRG-05MG",
+            "auroc_d05": 0.489706726837915,
+            "spearman_shrunk": -0.023433173796337,
+            "spearman_above_decoys_shrunk": -0.001346919218978,
+            "precision_at_50_recall": 0.316792582417582,
+            "precision_over_random": 0.981120968859008,
+            "false_positives_per_true_positive": 2.156639566395664
+          },
+          {
+            "experiment_id": "GSE123680_miR-139-5p_CAL62_96h",
+            "auroc_d05": null,
+            "spearman_shrunk": -0.055834393387305,
+            "spearman_above_decoys_shrunk": 0.03490222126991,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE124411_OE_miR_150_5p_1",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.015361798977222,
+            "spearman_above_decoys_shrunk": 0.070701311635936,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE125602_hsa-miR-375-3p_fibrolamellar_carcinoma_cell_line_prFLC_48_h_50_nM",
+            "auroc_d05": 0.557346869237744,
+            "spearman_shrunk": 0.042210590162227,
+            "spearman_above_decoys_shrunk": -0.00248601671821,
+            "precision_at_50_recall": 0.127636163579681,
+            "precision_over_random": 1.169004115028853,
+            "false_positives_per_true_positive": 6.834770114942529
+          },
+          {
+            "experiment_id": "GSE127502_miR-138-5p_293T_40nM_24h",
+            "auroc_d05": 0.64416814948747,
+            "spearman_shrunk": 0.042819929303654,
+            "spearman_above_decoys_shrunk": 0.048266106159597,
+            "precision_at_50_recall": 0.013223894208846,
+            "precision_over_random": 1.656862745098039,
+            "false_positives_per_true_positive": 74.62068965517241
+          },
+          {
+            "experiment_id": "GSE129076_OE_miR_450a_5p_1",
+            "auroc_d05": 0.500295403868597,
+            "spearman_shrunk": -0.028033396404018,
+            "spearman_above_decoys_shrunk": 0.000181642839097,
+            "precision_at_50_recall": 0.245727956254272,
+            "precision_over_random": 0.994023002169455,
+            "false_positives_per_true_positive": 3.069541029207232
+          },
+          {
+            "experiment_id": "GSE139947_miR-126-3p_HMEC-1_50nM_48h",
+            "auroc_d05": 0.632975096037036,
+            "spearman_shrunk": 0.075195710497271,
+            "spearman_above_decoys_shrunk": 0.01106470018649,
+            "precision_at_50_recall": 0.07146695325094,
+            "precision_over_random": 1.609618484685653,
+            "false_positives_per_true_positive": 12.992481203007518
+          },
+          {
+            "experiment_id": "GSE139947_miR-143-3p_HMEC-1_50nM_48h",
+            "auroc_d05": 0.623584700291656,
+            "spearman_shrunk": 0.128826502333568,
+            "spearman_above_decoys_shrunk": 0.018435750107891,
+            "precision_at_50_recall": 0.02578548212351,
+            "precision_over_random": 1.497941495124594,
+            "false_positives_per_true_positive": 37.78151260504202
+          },
+          {
+            "experiment_id": "GSE141129_hsa-miR-126-3p_HLMVEC_air_control_5_nM_16_h",
+            "auroc_d05": 0.545201864335114,
+            "spearman_shrunk": -0.137859492750051,
+            "spearman_above_decoys_shrunk": -0.029363790053014,
+            "precision_at_50_recall": 0.005888465535158,
+            "precision_over_random": 1.355401723629859,
+            "false_positives_per_true_positive": 168.8235294117647
+          },
+          {
+            "experiment_id": "GSE142895_miR-133a-3p_T-REx-293_batch2_7d",
+            "auroc_d05": 0.60993939706638,
+            "spearman_shrunk": 0.120595513841678,
+            "spearman_above_decoys_shrunk": 0.023827667545557,
+            "precision_at_50_recall": 0.013087557603687,
+            "precision_over_random": 1.544146158120078,
+            "false_positives_per_true_positive": 75.40845070422536
+          },
+          {
+            "experiment_id": "GSE142895_miR-302a-3p_T-REx-293_batch2_7d",
+            "auroc_d05": 0.67601447285239,
+            "spearman_shrunk": 0.191227072774255,
+            "spearman_above_decoys_shrunk": 0.051841213449738,
+            "precision_at_50_recall": 0.011030274583431,
+            "precision_over_random": 1.938277399671438,
+            "false_positives_per_true_positive": 89.65957446808511
+          },
+          {
+            "experiment_id": "GSE142895_miR-372-3p_T-REx-293_batch2_7d",
+            "auroc_d05": 0.660559257987681,
+            "spearman_shrunk": 0.157641521205011,
+            "spearman_above_decoys_shrunk": 0.04158349794294,
+            "precision_at_50_recall": 0.012861010830325,
+            "precision_over_random": 1.863379963898917,
+            "false_positives_per_true_positive": 76.75438596491227
+          },
+          {
+            "experiment_id": "GSE142895_miR-373-3p_T-REx-293_batch2_7d",
+            "auroc_d05": 0.663107752468181,
+            "spearman_shrunk": 0.13308484403107,
+            "spearman_above_decoys_shrunk": 0.051189539972016,
+            "precision_at_50_recall": 0.008673026886383,
+            "precision_over_random": 1.831526452732004,
+            "false_positives_per_true_positive": 114.3
+          },
+          {
+            "experiment_id": "GSE148827_OE_miR_1271_5p",
+            "auroc_d05": 0.593227875989729,
+            "spearman_shrunk": 0.09549476567991,
+            "spearman_above_decoys_shrunk": -0.0824227960519,
+            "precision_at_50_recall": 0.150938337801609,
+            "precision_over_random": 1.372117962466488,
+            "false_positives_per_true_positive": 5.625222024866785
+          },
+          {
+            "experiment_id": "GSE154968_OE_miR_21_3p",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.011462941524149,
+            "spearman_above_decoys_shrunk": 0.005731983109331,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE158317_hsa-miR-330-3p_COV318",
+            "auroc_d05": null,
+            "spearman_shrunk": -0.157691661903125,
+            "spearman_above_decoys_shrunk": 0.000794542415587,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE161095_miR-150-5p_memoryT_input_24h",
+            "auroc_d05": null,
+            "spearman_shrunk": -0.068541926033831,
+            "spearman_above_decoys_shrunk": 0.013824683207492,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE168484_OE_miR_20b_5p",
+            "auroc_d05": 0.451067490129461,
+            "spearman_shrunk": -0.041630591697449,
+            "spearman_above_decoys_shrunk": 0.010996779572621,
+            "precision_at_50_recall": 0.395929561200924,
+            "precision_over_random": 0.926457852193995,
+            "false_positives_per_true_positive": 1.525701786365294
+          },
+          {
+            "experiment_id": "GSE175729_OE_miR-100-3p_Kelly",
+            "auroc_d05": 0.52082880799356,
+            "spearman_shrunk": -0.152574505857745,
+            "spearman_above_decoys_shrunk": -0.060222864438908,
+            "precision_at_50_recall": 0.004174521949906,
+            "precision_over_random": 1.057796488191688,
+            "false_positives_per_true_positive": 238.5483870967742
+          },
+          {
+            "experiment_id": "GSE175729_OE_miR-380-3p_Kelly",
+            "auroc_d05": 0.615319451844945,
+            "spearman_shrunk": -0.080242628818234,
+            "spearman_above_decoys_shrunk": -0.016633222309528,
+            "precision_at_50_recall": 0.017224505774124,
+            "precision_over_random": 1.486592288119006,
+            "false_positives_per_true_positive": 57.05681818181818
+          },
+          {
+            "experiment_id": "GSE175729_OE_miR-485-3p_Kelly",
+            "auroc_d05": 0.592617056368317,
+            "spearman_shrunk": 0.015126700457063,
+            "spearman_above_decoys_shrunk": 0.01652472677718,
+            "precision_at_50_recall": 0.03125588401431,
+            "precision_over_random": 1.390461909700041,
+            "false_positives_per_true_positive": 30.99397590361446
+          },
+          {
+            "experiment_id": "GSE175729_OE_miR-99b-5p_Kelly",
+            "auroc_d05": 0.572943682751511,
+            "spearman_shrunk": -0.071632273038009,
+            "spearman_above_decoys_shrunk": 0.046764029078857,
+            "precision_at_50_recall": 0.025468164794007,
+            "precision_over_random": 1.38249063670412,
+            "false_positives_per_true_positive": 38.26470588235294
+          },
+          {
+            "experiment_id": "GSE180331_miR-101-3p_143BTK_120h",
+            "auroc_d05": 0.590267292084323,
+            "spearman_shrunk": -0.041606461266702,
+            "spearman_above_decoys_shrunk": -0.038143804875558,
+            "precision_at_50_recall": 0.023629148629149,
+            "precision_over_random": 1.369585289125519,
+            "false_positives_per_true_positive": 41.3206106870229
+          },
+          {
+            "experiment_id": "GSE202135_OE_miR_130a_3p",
+            "auroc_d05": 0.554941070059113,
+            "spearman_shrunk": -0.004153695206983,
+            "spearman_above_decoys_shrunk": -0.029938032944666,
+            "precision_at_50_recall": 0.023719826984791,
+            "precision_over_random": 1.142109669317706,
+            "false_positives_per_true_positive": 41.15882352941176
+          },
+          {
+            "experiment_id": "GSE202135_OE_miR_130b_3p",
+            "auroc_d05": 0.562714667316873,
+            "spearman_shrunk": -0.026007738815033,
+            "spearman_above_decoys_shrunk": -0.034328447991276,
+            "precision_at_50_recall": 0.019837305551591,
+            "precision_over_random": 1.18407945844769,
+            "false_positives_per_true_positive": 49.410071942446045
+          },
+          {
+            "experiment_id": "GSE203172_miR-139-5p_iPSC-MN_day34",
+            "auroc_d05": 0.597610942818775,
+            "spearman_shrunk": 0.025956096148969,
+            "spearman_above_decoys_shrunk": -0.044413586352403,
+            "precision_at_50_recall": 0.006743904547812,
+            "precision_over_random": 1.281517030436277,
+            "false_positives_per_true_positive": 147.28205128205127
+          },
+          {
+            "experiment_id": "GSE204669_hsa-miR-3648_AGS",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.144123259471715,
+            "spearman_above_decoys_shrunk": 0.202716456514357,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE204705_miR-130b-3p_HUVEC_48h",
+            "auroc_d05": 0.507071530888082,
+            "spearman_shrunk": -0.182824300659176,
+            "spearman_above_decoys_shrunk": -0.063375229303603,
+            "precision_at_50_recall": 0.018772053634439,
+            "precision_over_random": 1.006704304869442,
+            "false_positives_per_true_positive": 52.27067669172932
+          },
+          {
+            "experiment_id": "GSE210778_OE_miR_375_3p",
+            "auroc_d05": 0.514480889818541,
+            "spearman_shrunk": 0.019749126123908,
+            "spearman_above_decoys_shrunk": 0.013942126982262,
+            "precision_at_50_recall": 0.077828531271961,
+            "precision_over_random": 1.028460997891778,
+            "false_positives_per_true_positive": 11.848758465011286
+          },
+          {
+            "experiment_id": "GSE220728_ISO-miR-1246_G_Caco-2_5_isoform_100_pmol_mL",
+            "auroc_d05": null,
+            "spearman_shrunk": -0.010509490068502,
+            "spearman_above_decoys_shrunk": -0.080319180410703,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE220728_ISO-miR-1246_a_Caco-2_5_isoform_100_pmol_mL",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.035550684513227,
+            "spearman_above_decoys_shrunk": -0.091152458754195,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE220728_hsa-miR-1246_Caco-2_canonical_100_pmol_mL",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.007599733672156,
+            "spearman_above_decoys_shrunk": -0.079335828910653,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE246708_hsa-miR-17-3p_Ge518",
+            "auroc_d05": 0.622509780991829,
+            "spearman_shrunk": 0.040044646574058,
+            "spearman_above_decoys_shrunk": 0.067569179639433,
+            "precision_at_50_recall": 0.014945885586669,
+            "precision_over_random": 1.489059444923851,
+            "false_positives_per_true_positive": 65.9080459770115
+          },
+          {
+            "experiment_id": "GSE246708_hsa-miR-340-5p_Ge518",
+            "auroc_d05": 0.718211396234646,
+            "spearman_shrunk": 0.088726853704332,
+            "spearman_above_decoys_shrunk": 0.056221282544661,
+            "precision_at_50_recall": 0.024721279689772,
+            "precision_over_random": 2.103987927094551,
+            "false_positives_per_true_positive": 39.45098039215687
+          },
+          {
+            "experiment_id": "GSE262978_hsa-miR-138-5p_cartilage_progenitor_cells_chondrogenic_pellets_5_O2_day_7",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.036732875672366,
+            "spearman_above_decoys_shrunk": 0.073673134303707,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE267283_hsa-miR-1229-5p_Ishikawa",
+            "auroc_d05": 0.637841991955512,
+            "spearman_shrunk": 0.094320863298462,
+            "spearman_above_decoys_shrunk": 0.020225306721413,
+            "precision_at_50_recall": 0.004071477041393,
+            "precision_over_random": 1.866093643971952,
+            "false_positives_per_true_positive": 244.61111111111111
+          },
+          {
+            "experiment_id": "GSE274053_hsa-miR-637_HPASMC_hypoxia",
+            "auroc_d05": 0.566418068734053,
+            "spearman_shrunk": 0.000887533675621,
+            "spearman_above_decoys_shrunk": 0.030468117626494,
+            "precision_at_50_recall": 0.012143928035982,
+            "precision_over_random": 1.198950524737631,
+            "false_positives_per_true_positive": 81.34567901234568
+          },
+          {
+            "experiment_id": "GSE274053_hsa-miR-661_HPASMC_hypoxia",
+            "auroc_d05": 0.538606068992121,
+            "spearman_shrunk": 0.048410572988237,
+            "spearman_above_decoys_shrunk": -0.098224131369639,
+            "precision_at_50_recall": 0.004595702397218,
+            "precision_over_random": 1.032962807308886,
+            "false_positives_per_true_positive": 216.59459459459455
+          },
+          {
+            "experiment_id": "GSE293683_hsa-miR-369-5p_HMVEC-D_50_nM_24_h",
+            "auroc_d05": 0.671151377579236,
+            "spearman_shrunk": 0.302141719387253,
+            "spearman_above_decoys_shrunk": 0.053747076400995,
+            "precision_at_50_recall": 0.229616087751371,
+            "precision_over_random": 1.695063985374772,
+            "false_positives_per_true_positive": 3.355095541401274
+          },
+          {
+            "experiment_id": "GSE293683_hsa-miR-369-5p_HMVEC-D_50_nM_48_h",
+            "auroc_d05": 0.59203904968566,
+            "spearman_shrunk": 0.144300595393911,
+            "spearman_above_decoys_shrunk": 0.012851516662681,
+            "precision_at_50_recall": 0.120843471208435,
+            "precision_over_random": 1.327518983823902,
+            "false_positives_per_true_positive": 7.275167785234899
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-526b-3p_MCF7_stable_DMSO_48_h",
+            "auroc_d05": 0.574773305072349,
+            "spearman_shrunk": 0.072291979172488,
+            "spearman_above_decoys_shrunk": 0.000582410815529,
+            "precision_at_50_recall": 0.015677890611081,
+            "precision_over_random": 1.39969713165865,
+            "false_positives_per_true_positive": 62.78409090909091
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-526b-3p_MCF7_stable_DOX_48_h",
+            "auroc_d05": 0.523968579505276,
+            "spearman_shrunk": 0.040512399096428,
+            "spearman_above_decoys_shrunk": 0.006528096803426,
+            "precision_at_50_recall": 0.022811265451765,
+            "precision_over_random": 1.057283038103734,
+            "false_positives_per_true_positive": 42.83798882681564
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-526b-3p_MCF7_stable_H2O2_48_h",
+            "auroc_d05": 0.524529771191932,
+            "spearman_shrunk": 0.055455193369582,
+            "spearman_above_decoys_shrunk": -0.001774900079287,
+            "precision_at_50_recall": 0.022617335599425,
+            "precision_over_random": 1.047477646978576,
+            "false_positives_per_true_positive": 43.21387283236994
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-655-3p_MCF7_stable_DMSO_48_h",
+            "auroc_d05": 0.544974064326224,
+            "spearman_shrunk": 0.005443267449417,
+            "spearman_above_decoys_shrunk": 0.018642616903818,
+            "precision_at_50_recall": 0.024362697644401,
+            "precision_over_random": 1.146179938014513,
+            "false_positives_per_true_positive": 40.04635761589404
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-655-3p_MCF7_stable_DOX_48_h",
+            "auroc_d05": 0.555651551098108,
+            "spearman_shrunk": 0.032650100440515,
+            "spearman_above_decoys_shrunk": 0.027708716617304,
+            "precision_at_50_recall": 0.029995082773316,
+            "precision_over_random": 1.185789214882806,
+            "false_positives_per_true_positive": 32.33879781420765
+          },
+          {
+            "experiment_id": "GSE295502_hsa-miR-655-3p_MCF7_stable_H2O2_48_h",
+            "auroc_d05": 0.549175176478927,
+            "spearman_shrunk": 0.005698788204636,
+            "spearman_above_decoys_shrunk": 0.013298956488713,
+            "precision_at_50_recall": 0.025644916540212,
+            "precision_over_random": 1.147020258191757,
+            "false_positives_per_true_positive": 37.994082840236686
+          },
+          {
+            "experiment_id": "GSE296044_hsa-miR-451a_HL-60_LPS180min",
+            "auroc_d05": 0.466999855967182,
+            "spearman_shrunk": -0.012949808246065,
+            "spearman_above_decoys_shrunk": -0.004195447503279,
+            "precision_at_50_recall": 0.160282258064516,
+            "precision_over_random": 0.927599524959906,
+            "false_positives_per_true_positive": 5.238993710691824
+          },
+          {
+            "experiment_id": "GSE296044_hsa-miR-451a_HL-60_untreated",
+            "auroc_d05": 0.48596427119825,
+            "spearman_shrunk": 0.014754592243277,
+            "spearman_above_decoys_shrunk": 0.014640122063002,
+            "precision_at_50_recall": 0.174891596118109,
+            "precision_over_random": 0.962110262234152,
+            "false_positives_per_true_positive": 4.717827626918536
+          },
+          {
+            "experiment_id": "GSE303559_hsa-let-7a-5p_HEK293T_50nM",
+            "auroc_d05": 0.603403713405016,
+            "spearman_shrunk": 0.036955708503515,
+            "spearman_above_decoys_shrunk": 0.002915695812321,
+            "precision_at_50_recall": 0.003845481559168,
+            "precision_over_random": 1.440982427043573,
+            "false_positives_per_true_positive": 259.04545454545456
+          },
+          {
+            "experiment_id": "GSE78078_hsa-miR-126-3p_huCB-progenitor_CD133pos-CD38pos_72h",
+            "auroc_d05": null,
+            "spearman_shrunk": -0.217795661760575,
+            "spearman_above_decoys_shrunk": -0.067870232262421,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE78078_hsa-miR-126-3p_huCB-stem_CD133pos-CD38neg_72h",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.086457938960451,
+            "spearman_above_decoys_shrunk": 0.038335743293963,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "GSE81417_hsa-miR-372-3p_U1810_30h",
+            "auroc_d05": 0.635411271107428,
+            "spearman_shrunk": -0.022612702084388,
+            "spearman_above_decoys_shrunk": -0.002548197794894,
+            "precision_at_50_recall": 0.035436742306497,
+            "precision_over_random": 1.535747590923221,
+            "false_positives_per_true_positive": 27.219298245614038
+          },
+          {
+            "experiment_id": "GSE87785_hsa-miR-1271-5p_MKN74",
+            "auroc_d05": 0.570627320424179,
+            "spearman_shrunk": 0.022097134655871,
+            "spearman_above_decoys_shrunk": 0.001957566599124,
+            "precision_at_50_recall": 0.019887730553328,
+            "precision_over_random": 1.183480352846832,
+            "false_positives_per_true_positive": 49.28225806451613
+          },
+          {
+            "experiment_id": "GSE87785_hsa-miR-1271-5p_SNU601",
+            "auroc_d05": 0.516829825848717,
+            "spearman_shrunk": -0.02602613366134,
+            "spearman_above_decoys_shrunk": 0.030136349595744,
+            "precision_at_50_recall": 0.123593163818258,
+            "precision_over_random": 1.036786160900375,
+            "false_positives_per_true_positive": 7.09106239460371
+          },
+          {
+            "experiment_id": "PRJNA427217_hsa-miR-942-5p_OS-RC-2",
+            "auroc_d05": null,
+            "spearman_shrunk": 0.001683212936917,
+            "spearman_above_decoys_shrunk": -0.012875452832776,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "PRJNA531758_hsa-let-7d-5p_HUVEC",
+            "auroc_d05": null,
+            "spearman_shrunk": -0.026470799815023,
+            "spearman_above_decoys_shrunk": 0.004330730984388,
+            "precision_at_50_recall": null,
+            "precision_over_random": null,
+            "false_positives_per_true_positive": null
+          },
+          {
+            "experiment_id": "PRJNA758728_hsa-miR-20a-5p_LX-2",
+            "auroc_d05": 0.655302122781256,
+            "spearman_shrunk": 0.190830563532137,
+            "spearman_above_decoys_shrunk": -0.031704611493488,
+            "precision_at_50_recall": 0.072551390568319,
+            "precision_over_random": 1.810963321241435,
+            "false_positives_per_true_positive": 12.783333333333331
+          },
+          {
+            "experiment_id": "PRJNA758728_hsa-miR-20a-5p_THP-1",
+            "auroc_d05": 0.516231305300976,
+            "spearman_shrunk": 0.01716094217773,
+            "spearman_above_decoys_shrunk": 0.009376928046602,
+            "precision_at_50_recall": 0.138184362427847,
+            "precision_over_random": 1.032750893610525,
+            "false_positives_per_true_positive": 6.236708860759494
+          },
+          {
+            "experiment_id": "PRJNA758728_hsa-miR-340-5p_LX-2",
+            "auroc_d05": 0.746386422908938,
+            "spearman_shrunk": 0.393831704054086,
+            "spearman_above_decoys_shrunk": 0.148518054603302,
+            "precision_at_50_recall": 0.380176211453744,
+            "precision_over_random": 2.108269935516823,
+            "false_positives_per_true_positive": 1.630359212050985
+          },
+          {
+            "experiment_id": "PRJNA758728_hsa-miR-340-5p_THP-1",
+            "auroc_d05": 0.507074254021576,
+            "spearman_shrunk": 0.02472748351276,
+            "spearman_above_decoys_shrunk": 0.004295258616812,
+            "precision_at_50_recall": 0.11963136845766,
+            "precision_over_random": 1.016431924882629,
+            "false_positives_per_true_positive": 7.359011627906977
+          },
+          {
+            "experiment_id": "PRJNA760808_hsa-miR-638_SPC-A1",
+            "auroc_d05": 0.631261385119808,
+            "spearman_shrunk": 0.102954039169423,
+            "spearman_above_decoys_shrunk": -0.020696112605307,
+            "precision_at_50_recall": 0.019743979171187,
+            "precision_over_random": 1.506214720418494,
+            "false_positives_per_true_positive": 49.64835164835165
+          },
+          {
+            "experiment_id": "PRJNA992921_hsa-miR-574-5p_HUVEC",
+            "auroc_d05": 0.463114363229418,
+            "spearman_shrunk": -0.001159929141771,
+            "spearman_above_decoys_shrunk": 0.009205427612208,
+            "precision_at_50_recall": 0.006728160607705,
+            "precision_over_random": 0.869289202387412,
+            "false_positives_per_true_positive": 147.6290322580645
+          }
+        ]
+      }
+    ]
+  }
+}
