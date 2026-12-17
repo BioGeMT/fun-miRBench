@@ -76,6 +76,8 @@ The main report's coverage, ranking and recovery plots summarize these results. 
 - `pipelines/processing/`: workflow for rebuilding expression tables from reads.
 - `pipelines/standardized_predictors/`: one data-preparation pipeline per predictor.
 - `benchmark_results/`: checked-in report, tables and plots for the 72-experiment reference run.
+- `leaderboard/`: published baseline snapshot (`baseline.json`), community submissions (`submissions/`), and submission validator / site builder (`scripts/process_submission.py`).
+- `docs/`: static GitHub Pages leaderboard website (`index.html`, `app.js`, `styles.css`, `data/leaderboard_site.json`).
 - `results/`: benchmark run outputs.
 
 Downloaded data and generated run directories under `data/` and `results/` are not tracked by Git. The checked-in `benchmark_results/` contains the report and tables from the 72-experiment reference run. Default benchmark tables are available from [Zenodo record 23988869](https://doi.org/10.5281/zenodo.23988869); the download command also fetches standardized predictor scores registered in `metadata/predictions_info.tsv`.
@@ -87,6 +89,10 @@ Downloaded data and generated run directories under `data/` and `results/` are n
 A standardized score file is a TSV with `Ensembl_ID`, `Gene_Name`, `miRNA_ID`, `miRNA_Name` and `Score` columns, using Ensembl 115 / GRCh38 and miRBase 22.1 identifiers. Put the file under `data/predictions/`, add its entry to `metadata/predictions_info.tsv`, then include its `tool_id` in the config.
 
 To rebuild a published predictor's scores, run `uv run python pipelines/standardized_predictors/<tool>/pipeline.py`. TargetScan's benchmark entry, `targetscan_family_expanded`, assigns each family score to every member miRNA; the ordinary `targetscan` entry is also available.
+
+### Submit to the leaderboard
+
+Run `funmirbench` with your predictor included, then open the [Submit predictor](https://github.com/BioGeMT/fun-miRBench/issues/new?template=submit_predictor.yml) issue form with your public GitHub repository URL and the generated `leaderboard.json`. A GitHub Action validates the schema, verifies the repository is public, stores `leaderboard/submissions/<tool_id>.json` on the `leaderboard-data` branch, recalculates per-experiment rankings across all listed predictors, and deploys the updated site to GitHub Pages. Community submissions are marked as self-reported.
 
 | Benchmark entry | Source and score direction |
 |---|---|

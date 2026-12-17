@@ -1,0 +1,250 @@
+name: Process leaderboard submission
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: leaderboard-submissions
+  cancel-in-progress: false
+
+jobs:
+  process:
+    if: >-
+      github.event.issue.state == 'open' &&
+      contains(github.event.issue.labels.*.name, 'leaderboard-submission') &&
+      !contains(github.event.issue.labels.*.name, 'accepted')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Anti-bot account age check
+        id: antibot
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const login = context.payload.issue.user.login;
+            const { data: user } = await github.rest.users.getByUsername({ username: login });
+            const ageDays = (Date.now() - Date.parse(user.created_at)) / (1000 * 60 * 60 * 24);
+            if (ageDays < 7) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: `Automated leaderboard submissions require a GitHub account at least 7 days old (account @${login} is ${ageDays.toFixed(1)} days old). Please ask a maintainer if this is a legitimate new lab account.`
+              });
+              core.setFailed("Submitter account is less than 7 days old.");
+              return;
+            }
+            const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+            const recent = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              creator: login,
+              labels: "leaderboard-submission",
+              state: "all",
+              since,
+              per_page: 10
+            });
+            if (recent.data.length > 3) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: `Rate limit exceeded: at most 3 leaderboard submissions per GitHub account per 24 hours. Please retry tomorrow.`
+              });
+              core.setFailed("Rate limit exceeded.");
+            }
+
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Load existing submissions from leaderboard-data branch
+        run: |
+          if git ls-remote --exit-code --heads origin leaderboard-data >/dev/null 2>&1; then
+            git fetch origin leaderboard-data
+            git checkout origin/leaderboard-data -- leaderboard/submissions/ 2>/dev/null || true
+          fi
+
+      - name: Save issue body
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python3 -c 'import os, pathlib; pathlib.Path("/tmp/issue_body.md").write_text(os.environ["ISSUE_BODY"], encoding="utf-8")'
+
+      - name: Validate submission and verify site build
+        id: validate
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SUBMITTED_BY: ${{ github.event.issue.user.login }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          set +e
+          OUTPUT=$(python3 leaderboard/scripts/process_submission.py ingest \
+            --issue-body-file /tmp/issue_body.md \
+            --submitted-by "$SUBMITTED_BY" \
+            --issue-number "$ISSUE_NUMBER" 2>&1)
+          STATUS=$?
+          if [ $STATUS -eq 0 ]; then
+            BUILD_OUT=$(python3 leaderboard/scripts/process_submission.py build 2>&1)
+            STATUS=$?
+            OUTPUT="$OUTPUT"$'\n'"$BUILD_OUT"
+          fi
+          SUB_PATH=$(printf '%s\n' "$OUTPUT" | sed -n 's/^Accepted submission: //p' | tail -n 1)
+          TOOL_TITLE=""
+          if [ $STATUS -eq 0 ] && [ -n "$SUB_PATH" ] && [ -f "$SUB_PATH" ]; then
+            TOOL_TITLE=$(python3 -c 'import json, sys; d = json.load(open(sys.argv[1])); print(f"Leaderboard: {d[\"name\"]} ({d[\"predictor\"]})")' "$SUB_PATH")
+          fi
+          {
+            echo "ok=$([ $STATUS -eq 0 ] && echo true || echo false)"
+            echo "title=$TOOL_TITLE"
+            echo "log<<EOF"
+            echo "$OUTPUT"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Report validation error
+        if: steps.validate.outputs.ok != 'true'
+        uses: actions/github-script@v7
+        env:
+          VALIDATION_LOG: ${{ steps.validate.outputs.log }}
+        with:
+          script: |
+            const msg = process.env.VALIDATION_LOG || "Unknown validation error.";
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              labels: ["needs-fix"]
+            });
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `### Validation failed\n\nEdit this issue to fix the problem below and validation will re-run automatically:\n\n\`\`\`text\n${msg}\n\`\`\``
+            });
+            core.setFailed("Submission validation failed.");
+
+      - name: Commit submission to leaderboard-data branch
+        if: steps.validate.outputs.ok == 'true'
+        env:
+          SUBMITTED_BY: ${{ github.event.issue.user.login }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/lb_submissions
+          mkdir -p /tmp/lb_submissions
+          cp -a leaderboard/submissions/. /tmp/lb_submissions/
+
+          git reset --hard HEAD
+          git clean -fd
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git ls-remote --exit-code --heads origin leaderboard-data >/dev/null 2>&1; then
+            git fetch origin leaderboard-data
+            git checkout -B leaderboard-data origin/leaderboard-data
+          else
+            git checkout --orphan leaderboard-data
+            git rm -rf . >/dev/null 2>&1 || true
+            git clean -fd
+          fi
+
+          mkdir -p leaderboard/submissions
+          cp -a /tmp/lb_submissions/. leaderboard/submissions/
+          git add leaderboard/submissions/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "leaderboard: add submission from @${SUBMITTED_BY} (#${ISSUE_NUMBER})"
+          git push origin leaderboard-data
+
+      - name: Mark issue accepted and close
+        if: steps.validate.outputs.ok == 'true'
+        uses: actions/github-script@v7
+        env:
+          VALIDATION_LOG: ${{ steps.validate.outputs.log }}
+          ISSUE_TITLE: ${{ steps.validate.outputs.title }}
+        with:
+          script: |
+            const pagesUrl = `https://${context.repo.owner.toLowerCase()}.github.io/${context.repo.repo}/`;
+            try {
+              await github.rest.issues.removeLabel({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                name: "needs-fix"
+              });
+            } catch (_) {}
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              labels: ["accepted"]
+            });
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `### Accepted\n\nYour predictor has been validated and added to the leaderboard.\nThe GitHub Pages site (${pagesUrl}) will update within ~1 minute.\n\n\`\`\`text\n${process.env.VALIDATION_LOG}\n\`\`\``
+            });
+            const update = {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: "closed"
+            };
+            if (process.env.ISSUE_TITLE) {
+              update.title = process.env.ISSUE_TITLE;
+            }
+            await github.rest.issues.update(update);
+
+  build_pages:
+    needs: process
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild leaderboard site data with community submissions
+        run: |
+          if git ls-remote --exit-code --heads origin leaderboard-data >/dev/null 2>&1; then
+            git fetch origin leaderboard-data
+            git checkout origin/leaderboard-data -- leaderboard/submissions/ 2>/dev/null || true
+          fi
+          python3 leaderboard/scripts/process_submission.py build
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload docs artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: build_pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
