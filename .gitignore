@@ -13,6 +13,8 @@ miniconda3/
 
 # Data and results (NOT tracked)
 data/
+!docs/data/
+!docs/data/leaderboard_site.json
 results/
 
 # Processing environment, logs and runs
