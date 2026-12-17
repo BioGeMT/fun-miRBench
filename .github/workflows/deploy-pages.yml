@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "leaderboard/**"
   workflow_dispatch:
 
 permissions:
@@ -20,8 +21,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout main
         uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild leaderboard site data with community submissions
+        run: |
+          if git ls-remote --exit-code --heads origin leaderboard-data >/dev/null 2>&1; then
+            git fetch origin leaderboard-data
+            git checkout origin/leaderboard-data -- leaderboard/submissions/ 2>/dev/null || true
+          fi
+          python3 leaderboard/scripts/process_submission.py build
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload docs artifact

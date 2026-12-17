@@ -71,13 +71,20 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Load existing submissions from leaderboard-data branch
+        run: |
+          if git ls-remote --exit-code --heads origin leaderboard-data >/dev/null 2>&1; then
+            git fetch origin leaderboard-data
+            git checkout origin/leaderboard-data -- leaderboard/submissions/ 2>/dev/null || true
+          fi
+
       - name: Save issue body
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
         run: |
           python3 -c 'import os, pathlib; pathlib.Path("/tmp/issue_body.md").write_text(os.environ["ISSUE_BODY"], encoding="utf-8")'
 
-      - name: Validate submission and rebuild site data
+      - name: Validate submission and verify site build
         id: validate
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -130,21 +137,40 @@ jobs:
             });
             core.setFailed("Submission validation failed.");
 
-      - name: Commit submission and updated site data
+      - name: Commit submission to leaderboard-data branch
         if: steps.validate.outputs.ok == 'true'
         env:
           SUBMITTED_BY: ${{ github.event.issue.user.login }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
+          set -euo pipefail
+          rm -rf /tmp/lb_submissions
+          mkdir -p /tmp/lb_submissions
+          cp -a leaderboard/submissions/. /tmp/lb_submissions/
+
+          git reset --hard HEAD
+          git clean -fd
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add leaderboard/submissions/ docs/data/leaderboard_site.json
+
+          if git ls-remote --exit-code --heads origin leaderboard-data >/dev/null 2>&1; then
+            git fetch origin leaderboard-data
+            git checkout -B leaderboard-data origin/leaderboard-data
+          else
+            git checkout --orphan leaderboard-data
+            git rm -rf . >/dev/null 2>&1 || true
+            git clean -fd
+          fi
+
+          mkdir -p leaderboard/submissions
+          cp -a /tmp/lb_submissions/. leaderboard/submissions/
+          git add leaderboard/submissions/
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
           fi
           git commit -m "leaderboard: add submission from @${SUBMITTED_BY} (#${ISSUE_NUMBER})"
-          git push origin main
+          git push origin leaderboard-data
 
       - name: Mark issue accepted and close
         if: steps.validate.outputs.ok == 'true'
@@ -190,10 +216,21 @@ jobs:
     needs: process
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout updated main
+      - name: Checkout main
         uses: actions/checkout@v4
         with:
           ref: main
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild leaderboard site data with community submissions
+        run: |
+          if git ls-remote --exit-code --heads origin leaderboard-data >/dev/null 2>&1; then
+            git fetch origin leaderboard-data
+            git checkout origin/leaderboard-data -- leaderboard/submissions/ 2>/dev/null || true
+          fi
+          python3 leaderboard/scripts/process_submission.py build
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload docs artifact

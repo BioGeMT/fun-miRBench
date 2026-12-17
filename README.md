@@ -92,7 +92,7 @@ To rebuild a published predictor's scores, run `uv run python pipelines/standard
 
 ### Submit to the leaderboard
 
-Run `funmirbench` with your predictor included, then open the [Submit predictor](https://github.com/BioGeMT/fun-miRBench/issues/new?template=submit_predictor.yml) issue form with your public GitHub repository URL and the generated `leaderboard.json`. A GitHub Action validates the schema, verifies the repository is public, stores `leaderboard/submissions/<tool_id>.json`, recalculates per-experiment rankings across all listed predictors, and deploys the updated site to GitHub Pages. Community submissions are marked as self-reported.
+Run `funmirbench` with your predictor included, then open the [Submit predictor](https://github.com/BioGeMT/fun-miRBench/issues/new?template=submit_predictor.yml) issue form with your public GitHub repository URL and the generated `leaderboard.json`. A GitHub Action validates the schema, verifies the repository is public, stores `leaderboard/submissions/<tool_id>.json` on the `leaderboard-data` branch, recalculates per-experiment rankings across all listed predictors, and deploys the updated site to GitHub Pages. Community submissions are marked as self-reported.
 
 | Benchmark entry | Source and score direction |
 |---|---|
