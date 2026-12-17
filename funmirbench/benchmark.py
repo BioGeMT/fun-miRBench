@@ -8,7 +8,7 @@ For every overexpression (OE) comparison and every tool:
     expression, only where each state has at least min_per_state genes;
   * a decoy check: the same Spearman for the predictor's scores of unrelated
     benchmark miRNAs (different nt 2-8 seed); the cognate miRNA's Spearman minus the mean of its decoys.
-Comparisons are summarised on all comparisons and on unflagged ones, as the mean over comparisons with 95% intervals
+Comparisons are summarised across all evaluated comparisons as the mean with 95% intervals
 from a bootstrap over dependency groups.
 
 Usage:
@@ -291,17 +291,16 @@ def run_benchmark(config_path: pathlib.Path, *, gene_property_plots: bool = Fals
     metrics = ["spearman_shrunk", "spearman_within_tenths_shrunk", "auroc_d05", "auroc_within_tenths_d05",
                "spearman_above_decoys_shrunk", "coverage"]
     summary = []
-    for subset, sub in (("all", per), ("unflagged", per[per.action == "keep"])):
-        for name, g in sub.groupby("predictor"):
-            gi = g.set_index("experiment_id")
-            for metric in metrics:
-                v = gi[metric]
-                # a generator of its own, so the interval does not depend on the other predictors and metrics of the run
-                lo, hi = group_bootstrap(v, gi.dependency_group, n=bootstrap, rng=np.random.default_rng(seed + 1))
-                summary.append({"subset": subset, "predictor": name, "metric": metric,
-                                "mean": v.mean(), "ci95_low": lo, "ci95_high": hi,
-                                "n_comparisons": int(v.notna().sum()),
-                                "n_groups": int(gi.dependency_group[v.notna()].nunique())})
+    for name, g in per.groupby("predictor"):
+        gi = g.set_index("experiment_id")
+        for metric in metrics:
+            v = gi[metric]
+            # a generator of its own, so the interval does not depend on the other predictors and metrics of the run
+            lo, hi = group_bootstrap(v, gi.dependency_group, n=bootstrap, rng=np.random.default_rng(seed + 1))
+            summary.append({"subset": "all", "predictor": name, "metric": metric,
+                            "mean": v.mean(), "ci95_low": lo, "ci95_high": hi,
+                            "n_comparisons": int(v.notna().sum()),
+                            "n_groups": int(gi.dependency_group[v.notna()].nunique())})
     summary = pd.DataFrame(summary)
     summary.to_csv(out / "summary.tsv", sep="\t", index=False)
     pairs = pd.DataFrame(pair_rows)

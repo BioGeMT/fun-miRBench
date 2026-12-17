@@ -62,8 +62,7 @@ def _leaderboard_rows(summary: pd.DataFrame, per_comparison: pd.DataFrame, cover
             "predictor": predictor,
             "name": labels[predictor],
             "performance": {
-                subset: _performance(summary, predictor, subset)
-                for subset in ("all", "unflagged")
+                "all": _performance(summary, predictor, "all"),
             },
             "coverage": {
                 "gene_coverage": {

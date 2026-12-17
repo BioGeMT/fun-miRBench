@@ -171,10 +171,9 @@ class EndToEndTests(unittest.TestCase):
             self.assertAlmostEqual(tool.loc["E1", "spearman_above_decoys_shrunk"],
                                    tool.loc["E1", "spearman_shrunk"] - spearmanr(decoy, e1.oriented_logFC_shrunk).statistic)
             summary = pd.read_csv(out / "summary.tsv", sep="\t")
-            self.assertEqual(set(summary.subset), {"all", "unflagged"})
+            self.assertEqual(set(summary.subset), {"all"})
             spearman = summary[summary.metric == "spearman_shrunk"].set_index(["subset", "predictor"]).n_comparisons
             self.assertEqual(spearman["all", "tool"], 2)  # the KO comparison E3 is not scored
-            self.assertEqual(spearman["unflagged", "tool"], 1)
             self.assertEqual(set(per.experiment_id), {"E1", "E2"})
             for stem in ("coverage", "oe_all_genes", "recovery"):
                 self.assertTrue((out / f"plots/{stem}.png").exists())
@@ -216,6 +215,7 @@ class EndToEndTests(unittest.TestCase):
             self.assertEqual(len(leaderboard["main"]["leaderboard"]), 1)
             entry = leaderboard["main"]["leaderboard"][0]
             self.assertEqual(entry["predictor"], "tool")
+            self.assertEqual(set(entry["performance"]), {"all"})
             self.assertEqual([r["budget"] for r in entry["recovery"]], list(benchmark.BUDGETS))
             self.assertEqual({e["experiment_id"] for e in entry["per_experiment"]}, {"E1", "E2"})
             e1_row = {e["experiment_id"]: e for e in entry["per_experiment"]}["E1"]

@@ -32,7 +32,7 @@ HEADER_RULE_DROP = 0.04  # from the top of the page title to the rule under it
 TITLE_DROP, LINE_STEP, PARAGRAPH_STEP = 0.038, 0.030, 0.007  # block title to first line, lines, extra after each item
 PLOT_BORDER_PIXELS = 45  # the white border of the plot PNGs (0.15 inches at 300 dpi), cropped so that the margins hold
 OUTPUT_TABLES = ["per_comparison.tsv: every metric, for each experiment and tool.",
-                 "summary.tsv: means and 95% intervals, on all experiments and on unflagged ones.",
+                 "summary.tsv: means and 95% intervals on all evaluated experiments.",
                  "coverage.tsv: genes and pairs covered, and experiments retained, per tool.",
                  "recovery.tsv: recall per experiment and tool, at each prediction budget.",
                  "precision_at_recall.tsv: precision and false positives at 50% recall."]
