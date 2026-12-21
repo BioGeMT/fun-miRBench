@@ -224,6 +224,38 @@ class LeaderboardSiteTests(unittest.TestCase):
                     issue_number=4,
                     skip_network_check=True,
                 )
+            # Multiline / control characters in predictor display name blocked
+            for bad_name in ("Demo\nNet", "Demo\r\nNet", "DemoNet\n", "Demo\tNet"):
+                bad_payload = copy.deepcopy(payload)
+                bad_payload["main"]["leaderboard"][-1]["name"] = bad_name
+                with self.assertRaisesRegex(ps.SubmissionError, "newlines or control characters"):
+                    ps.ingest_submission(
+                        baseline_path=self.baseline_path,
+                        submissions_dir=subs,
+                        payload=bad_payload,
+                        requested_tool_id="demo_net",
+                        display_name=None,
+                        repo_url="https://github.com/example/repo",
+                        paper_url="",
+                        description="",
+                        submitted_by="alice",
+                        issue_number=5,
+                        skip_network_check=True,
+                    )
+                with self.assertRaisesRegex(ps.SubmissionError, "newlines or control characters"):
+                    ps.ingest_submission(
+                        baseline_path=self.baseline_path,
+                        submissions_dir=subs,
+                        payload=payload,
+                        requested_tool_id="demo_net",
+                        display_name=bad_name,
+                        repo_url="https://github.com/example/repo",
+                        paper_url="",
+                        description="",
+                        submitted_by="alice",
+                        issue_number=6,
+                        skip_network_check=True,
+                    )
         # Disallowed JSON download host blocked
         with self.assertRaisesRegex(ps.SubmissionError, "not allowed"):
             ps.load_submitted_payload("https://evil.example.com/leaderboard.json")

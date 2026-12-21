@@ -194,6 +194,17 @@ def load_baseline_reference(baseline_path: pathlib.Path) -> tuple[dict, set[str]
     return baseline, baseline_ids, expected_experiments, expected_budgets
 
 
+def _validate_display_name(value: object) -> str:
+    if not isinstance(value, str):
+        raise SubmissionError("Predictor display name must be 1-80 characters.")
+    if any(ord(ch) < 32 or ord(ch) == 127 or ch in "\u0085\u2028\u2029" for ch in value):
+        raise SubmissionError("Predictor display name must not contain newlines or control characters.")
+    cleaned = value.strip()
+    if not (1 <= len(cleaned) <= 80):
+        raise SubmissionError("Predictor display name must be 1-80 characters.")
+    return cleaned
+
+
 def validate_predictor_entry(entry: dict, *, expected_experiments: list[str], expected_budgets: list[int]) -> dict:
     """Validate one predictor entry from leaderboard.json and return a cleaned copy."""
     if not isinstance(entry, dict):
@@ -204,9 +215,7 @@ def validate_predictor_entry(entry: dict, *, expected_experiments: list[str], ex
         raise SubmissionError(
             f"Invalid predictor id {predictor_id!r}; use lowercase letters, digits, '-' or '_' (2-49 chars)."
         )
-    name = entry.get("name")
-    if not isinstance(name, str) or not (1 <= len(name.strip()) <= 80):
-        raise SubmissionError("Predictor display name must be 1-80 characters.")
+    name = _validate_display_name(entry.get("name"))
 
     # Validate per_experiment first so we can cross-check aggregate means against it.
     per_exp = entry.get("per_experiment")
@@ -388,8 +397,8 @@ def ingest_submission(
     tool_id = cleaned["predictor"]
     if tool_id in baseline_ids:
         raise SubmissionError(f"Predictor id {tool_id!r} is reserved for an official baseline.")
-    if display_name and display_name.strip():
-        cleaned["name"] = display_name.strip()[:80]
+    if display_name is not None and display_name != "":
+        cleaned["name"] = _validate_display_name(display_name)
 
     clean_repo = normalize_github_repo_url(repo_url)
     if not skip_network_check:

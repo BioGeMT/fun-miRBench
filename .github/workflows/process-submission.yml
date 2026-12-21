@@ -107,12 +107,15 @@ jobs:
           if [ $STATUS -eq 0 ] && [ -n "$SUB_PATH" ] && [ -f "$SUB_PATH" ]; then
             TOOL_TITLE=$(python3 -c 'import json, sys; d = json.load(open(sys.argv[1])); print(f"Leaderboard: {d[\"name\"]} ({d[\"predictor\"]})")' "$SUB_PATH")
           fi
+          DELIM="EOF_$(python3 -c 'import secrets; print(secrets.token_hex(16))')"
           {
             echo "ok=$([ $STATUS -eq 0 ] && echo true || echo false)"
-            echo "title=$TOOL_TITLE"
-            echo "log<<EOF"
-            echo "$OUTPUT"
-            echo "EOF"
+            echo "title<<$DELIM"
+            printf '%s\n' "$TOOL_TITLE"
+            echo "$DELIM"
+            echo "log<<$DELIM"
+            printf '%s\n' "$OUTPUT"
+            echo "$DELIM"
           } >> "$GITHUB_OUTPUT"
 
       - name: Report validation error
