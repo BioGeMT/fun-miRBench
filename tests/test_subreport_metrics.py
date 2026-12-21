@@ -10,7 +10,7 @@ from scipy.integrate import trapezoid
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 from funmirbench.subreport_metrics import (
-    masks, metrics, threshold_curves, top_weights, weighted_cdf,
+    UNIVERSE_DISPLAY_LABELS, UNIVERSE_LABELS, masks, metrics, threshold_curves, top_weights, weighted_cdf,
 )
 from funmirbench.subreports import (
     component, key_results, pdf_report, responsive_gene_rank_data,
@@ -21,6 +21,18 @@ from funmirbench.benchmark import rank_last, run_benchmark, score_metrics
 
 
 class DetailedMetricTests(unittest.TestCase):
+    def test_pair_set_display_labels_preserve_legacy_exports(self):
+        self.assertEqual(UNIVERSE_DISPLAY_LABELS, {
+            "fps": "Full Pair Set (FPS)",
+            "ips": "Intersection Pair Set (IPS)",
+            "own_scored": "Predictor-specific pair set",
+        })
+        self.assertEqual(UNIVERSE_LABELS, {
+            "fps": "All benchmark pairs",
+            "ips": "Pairs scored by every predictor",
+            "own_scored": "Each predictor's scored pairs",
+        })
+
     def test_metric_details_columns_fit_and_keep_fifteen_rows_on_one_page(self):
         widths = [.18, .23, .20, .09, .12, .18]
         wrap_scale = 74

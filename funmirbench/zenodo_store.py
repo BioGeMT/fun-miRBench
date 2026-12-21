@@ -1,4 +1,4 @@
-"""Shared helpers for accessing the fun-miRBench Zenodo record."""
+"""Shared helpers for accessing the published fun-miREval Zenodo records."""
 
 from __future__ import annotations
 

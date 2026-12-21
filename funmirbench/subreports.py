@@ -1,4 +1,4 @@
-"""Per-experiment and per-experiment/predictor reports on v2 benchmark inputs."""
+"""Per-experiment and per-experiment/predictor reports on the experimental reference data."""
 from __future__ import annotations
 
 import hashlib
@@ -20,7 +20,7 @@ from funmirbench.report_pdf import (
     _save_page, _table_row_weight, draw_plot,
 )
 from funmirbench.subreport_metrics import (
-    UNIVERSES, UNIVERSE_LABELS, metrics, top_weights, weighted_cdf,
+    UNIVERSES, UNIVERSE_LABELS, UNIVERSE_DISPLAY_LABELS, metrics, top_weights, weighted_cdf,
 )
 
 logger = logging.getLogger(__name__)
@@ -117,7 +117,7 @@ def pdf_report(path, title, settings, specs, frame, *, predictor_labels=None):
         y -= setting_height + BLOCK_GAP
         y = _bullet_block(ax, "Evaluation design", [
             "Positives: responsive. Negatives: no_response_above_margin. Unresolved genes are excluded from PR and ROC.",
-            "Classification on all benchmark pairs ranks missing predictions last; each plot names the pairs it includes.",
+            "Classification on the Full Pair Set (FPS) ranks missing predictions last; each plot names the pairs it includes.",
             "Spearman uses eligible genes with finite scores and effects. Enrichment is descriptive, without an NES or p-value.",
         ], y=y)
         y = _bullet_block(ax, "Key results", key_results(frame, predictor_labels), y=y)
@@ -156,7 +156,7 @@ def pdf_report(path, title, settings, specs, frame, *, predictor_labels=None):
             return
 
         columns = ["Predictor", "Pair set", "n (+ / -)", "AP", "AUROC", "Spearman"]
-        rows = [[(predictor_labels or {}).get(r.predictor, r.predictor), UNIVERSE_LABELS[r.universe],
+        rows = [[(predictor_labels or {}).get(r.predictor, r.predictor), UNIVERSE_DISPLAY_LABELS[r.universe],
                  f"{r.n_responsive} / {r.n_no_response}", number(r.average_precision),
                  number(r.auroc), number(r.spearman)] for r in frame.itertuples(index=False)]
         widths = [.18, .23, .20, .09, .12, .18]
@@ -191,11 +191,11 @@ def _write_experiment_subreports(task):
             exp_records.append(rec)
             export(curve, plot_data / f"{universe}_{component(tool)}_curves.tsv.gz")
         image = plots.classification(curves, recs, labels, overview_plots, f"{universe}_classification")
-        specs.append((image, f"Classification - {UNIVERSE_LABELS[universe]}", ["PR baselines are dashed; tied genes enter at one threshold.",
+        specs.append((image, f"Classification - {UNIVERSE_DISPLAY_LABELS[universe]}", ["PR baselines are dashed; tied genes enter at one threshold.",
                       "Missing curves have too few labelled genes; counts and reasons are in metrics.tsv."]))
         image = plots.enrichment(curves, labels, overview_plots, f"{universe}_enrichment_burden")
-        specs.append((image, f"Enrichment and false-positive burden - {UNIVERSE_LABELS[universe]}", [
-                      f"This view uses {UNIVERSE_LABELS[universe].lower()}.",
+        specs.append((image, f"Enrichment and false-positive burden - {UNIVERSE_DISPLAY_LABELS[universe]}", [
+                      f"This view uses {UNIVERSE_DISPLAY_LABELS[universe].lower()}.",
                       "Running ES uses score blocks, so gene order inside ties cannot create enrichment."]))
         if universe == "fps":
             for tool in labels:
@@ -212,7 +212,7 @@ def _write_experiment_subreports(task):
                             f"Cell line: {comparison['cell_line']}", f"Predictor: {labels[tool]}",
                             f"QC action: {comparison['action']}",
                             f"Dependency group: {comparison['dependency_group']}",
-                            f"Pair set: {UNIVERSE_LABELS['fps']}",
+                            f"Pair set: {UNIVERSE_DISPLAY_LABELS['fps']}",
                             f"Minimum classification genes: {max(1, min_per_state)}"],
                            [(first, "Classification", ["Unresolved genes are excluded from PR and ROC."]),
                             (second, "Score and enrichment", ["Coloured points: responsive; grey: no-response or unresolved."])],
@@ -277,7 +277,7 @@ def _write_experiment_subreports(task):
 
 
 def write_subreports(tables, comps, preds, tools, out, *, min_per_state=30, top_n=100, workers=2):
-    # Imported at call time, after the benchmark module has loaded.
+    # Imported at call time, after the evaluation module has loaded.
     from concurrent.futures import ProcessPoolExecutor
 
     labels, colors = drawn_tools(tools), tool_colors(list(preds))

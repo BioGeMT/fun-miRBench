@@ -1,4 +1,4 @@
-"""Config-driven experiment ingestion pipeline for benchmark-ready DE tables."""
+"""Config-driven experiment ingestion pipeline for experimental expression tables."""
 
 from __future__ import annotations
 
@@ -337,7 +337,7 @@ def run_de_from_counts(
     required = {"gene_id", "logFC", "control_mean_normalized_count", "FDR"}
     if not required.issubset(de_df.columns):
         raise ValueError(
-            f"DE output is missing required benchmark columns. Expected at least {sorted(required)}, "
+            f"DE output is missing required evaluation columns. Expected at least {sorted(required)}, "
             f"found {sorted(de_df.columns)}"
         )
 
@@ -1317,7 +1317,7 @@ def parse_args() -> argparse.Namespace:
     if argv and argv[0] == "run":
         argv = argv[1:]
 
-    parser = argparse.ArgumentParser(description="Run one experiment-ingestion config.")
+    parser = argparse.ArgumentParser(description="Prepare differential-expression data for one fun-miREval comparison.")
     parser.add_argument("--config", type=pathlib.Path, required=True)
     parser.add_argument("--force", action="store_true")
     parser.add_argument(

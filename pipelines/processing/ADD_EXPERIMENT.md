@@ -5,11 +5,11 @@ Add a miRNA overexpression experiment from raw reads or from a count matrix. Bot
 ```bash
 pipelines/processing/setup.sh                      # once: R and the aligners (needs conda)
 pipelines/processing/download.sh --references-only # reads only: the genome and GTF
-uv run funmirbench-add --config my_experiment.yaml
-uv run funmirbench --config benchmark.yaml
+uv run fun-mireval-add --config my_experiment.yaml
+uv run fun-mireval --config benchmark.yaml
 ```
 
-`funmirbench-add` adds the table and its rows to `data/benchmark_data/`. To score it next to the published experiments, run `funmirbench-download-data` first; otherwise the folder holds only your experiments. The config lists the input files and which samples are control and treated, under any file names.
+`fun-mireval-add` adds the table and its rows to `data/benchmark_data/`. To score it next to the published experiments, run `fun-mireval-download-data` first; otherwise the folder holds only your experiments. The config lists the input files and which samples are control and treated, under any file names.
 
 With raw reads:
 
@@ -54,5 +54,5 @@ metadata:
 - **Counts:** raw integer counts per gene with Ensembl gene IDs, without version suffixes. Counts made with another aligner or annotation are not processed exactly like the published experiments; `source_mode` in `comparisons.tsv` records the route of each added experiment.
 - **Samples:** at least two per side. Add `batch_by_sample` under `comparison`, with the batch of each sample, for a `~ batch + condition` design.
 - **Shared samples:** experiments that share samples should get the same `dependency_group` in the config, so that the bootstrap treats them as one group.
-- **miRNA:** a mature human miRNA name from miRBase 22.1. A miRNA new to the benchmark gets its sequence added to `metadata/benchmark_mirnas.tsv`, which also adds it to the decoys of the other experiments. A predictor without scores for it ranks every gene last.
-- **Keeping it:** `funmirbench-download-data --force` replaces `data/benchmark_data/` and removes added experiments.
+- **miRNA:** a mature human miRNA name from miRBase 22.1. A miRNA new to the reference data gets its sequence added to `metadata/benchmark_mirnas.tsv`, which also adds it to the decoys of the other experiments. A predictor without scores for it ranks every gene last.
+- **Keeping it:** `fun-mireval-download-data --force` replaces `data/benchmark_data/` and removes added experiments.

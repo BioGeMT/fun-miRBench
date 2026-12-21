@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Run the experiments pipeline for each test comparison, then build the per-gene benchmark tables.
-# Arguments: the comparisons to run (default: all 72). Finished runs are skipped; the benchmark tables are built once
+# Run the experiments pipeline for each test comparison, then build the per-gene experimental reference tables.
+# Arguments: the comparisons to run (default: all 72). Finished runs are skipped; the experimental reference tables are built once
 # every comparison has a finished run.
 set -euo pipefail
 
@@ -27,7 +27,7 @@ latest_fit() {
 run_one() {
   if [[ -n "$(latest_fit "$1")" ]]; then echo "done    $1"; return; fi
   echo "running $1"
-  uv run --quiet funmirbench-experiments --config "pipelines/processing/configs/$1.yaml" >"$work/logs/$1.log" 2>&1 \
+  uv run --quiet fun-mireval-experiments --config "pipelines/processing/configs/$1.yaml" >"$work/logs/$1.log" 2>&1 \
     || { echo "FAILED  $1 (log: $work/logs/$1.log)" >&2; return 1; }
   echo "ran     $1"
 }
@@ -55,11 +55,11 @@ for id in "${all_ids[@]}"; do
   printf '%s\t%s\n' "$id" "$repo/$fit" >>"$fits"
 done
 if (( missing > 0 )); then
-  echo "$missing of ${#all_ids[@]} comparisons have no finished run yet; the benchmark tables need all of them."
+  echo "$missing of ${#all_ids[@]} comparisons have no finished run yet; the experimental reference tables need all of them."
   exit 0
 fi
 
-echo "[3/3] Benchmark tables in $out_dir..."
+echo "[3/3] Experimental reference tables in $out_dir..."
 [[ ! -e "$out_dir" ]] || { echo "ERROR: $out_dir exists; move it or set BENCHMARK_DATA_DIR" >&2; exit 1; }
 uv run --quiet python pipelines/processing/src/build_benchmark_data.py --fits "$fits" \
   --genes metadata/benchmark_genes.tsv.gz --out "$out_dir" --rscript "$env_prefix/bin/Rscript"

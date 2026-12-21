@@ -1,4 +1,4 @@
-"""REPORT.pdf of the benchmark."""
+"""Main functional evaluation report."""
 from __future__ import annotations
 
 import pathlib
@@ -225,7 +225,7 @@ def draw_inventory(pdf, rows: list[list[str]]) -> None:
 
 
 def draw_gene_property_page(pdf, plots_dir: pathlib.Path, *, stem: str, title: str) -> None:
-    """Append a full-page gene-property figure to the main benchmark report."""
+    """Append a full-page gene-property figure to the main evaluation report."""
     fig, ax = _new_page()
     _header(ax, title)
     fig.text(
@@ -318,7 +318,7 @@ def write_report(path: pathlib.Path, *, comps: pd.DataFrame, set_aside: pd.DataF
               c.experiment_id] for c in set_aside.itertuples(index=False)]
     with PdfPages(path) as pdf:
         fig, ax = _new_page()
-        y = _header(ax, "fun-miRBench Benchmark Report")
+        y = _header(ax, "fun-miREval Functional Evaluation")
         settings = [["Experiments evaluated", str(len(comps))],
                     ["Experiments skipped", str(len(set_aside))],
                     ["Predictors evaluated", str(len(means))],
@@ -331,8 +331,8 @@ def write_report(path: pathlib.Path, *, comps: pd.DataFrame, set_aside: pd.DataF
             font_size=REPORT_TABLE_SIZE, column_wrap_scales=[96, 70])
         y = _bullet_block(
             ax, "Evaluation design",
-            [f"Every predictor is scored on the same {n_genes:,} genes; unscored genes rank last.",
-             "Unresolved genes are left out of the AUROC.",
+            [f"Every predictor is evaluated on the same {n_genes:,} genes; unscored genes rank last.",
+             "AUROC excludes unresolved genes; no-response does not mean non-target.",
              f"AUROC on {n_auroc} of {len(comps)} experiments (at least {min_per_state} responsive and "
              f"{min_per_state} no-response genes).",
              f"Spearman on all {len(comps)} experiments."],

@@ -1,4 +1,4 @@
-"""Download the published benchmark tables and standardized predictors of the fun-miRBench benchmark."""
+"""Download the published experimental reference tables and standardized predictors for fun-miREval."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            f"Download the benchmark tables and family-expanded TargetScan scores from Zenodo record {BENCHMARK_DATA_RECORD} "
+            f"Download the experimental reference tables and family-expanded TargetScan scores from Zenodo record {BENCHMARK_DATA_RECORD} "
             f"and the other standardized predictors from Zenodo record {ZENODO_RECORD}."
         )
     )
@@ -36,7 +36,7 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     setup_logging(parse_log_level(args.log_level))
-    logger.info("Preparing published fun-miRBench data from Zenodo records %s and %s.", BENCHMARK_DATA_RECORD, ZENODO_RECORD)
+    logger.info("Preparing published fun-miREval data from Zenodo records %s and %s.", BENCHMARK_DATA_RECORD, ZENODO_RECORD)
 
     benchmark_data = sync_benchmark_data(repo=args.repo, timeout=args.timeout, force=args.force)
     predictors = sync_all_zenodo_predictors(

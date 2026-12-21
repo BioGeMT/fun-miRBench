@@ -1,4 +1,4 @@
-"""Plots of the benchmark, OE comparisons, written by funmirbench to plots/ as PNG.
+"""Functional evaluation plots for OE comparisons, written by fun-mireval to plots/ as PNG.
 
 coverage: genes each tool scores and the responsive and no-response pairs it covers.
 oe_all_genes: AUROC of responsive against no-response genes at d = 0.5, Spearman with the shrunken log2FC, the Spearman

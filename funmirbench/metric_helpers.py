@@ -1,4 +1,4 @@
-"""Shared ranking metrics used by the benchmark and detailed reports."""
+"""Shared ranking metrics used by the functional evaluation and detailed reports."""
 from __future__ import annotations
 
 import numpy as np

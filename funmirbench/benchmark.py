@@ -1,4 +1,4 @@
-"""Run the fun-miRBench benchmark from a single YAML config: TSV/JSON outputs, plots and REPORT.pdf.
+"""Run the fun-miREval functional evaluation from a single YAML config: TSV/JSON outputs, plots and REPORT.pdf.
 
 For every overexpression (OE) comparison and every tool:
   * all scores are on the same fixed gene list; a gene the tool does not score is ranked last;
@@ -7,12 +7,12 @@ For every overexpression (OE) comparison and every tool:
   * AUROC of responsive against no-response genes at d = 0.5 (unresolved left out), plain and within tenths of control
     expression, only where each state has at least min_per_state genes;
   * a decoy check: the same Spearman for the predictor's scores of unrelated
-    benchmark miRNAs (different nt 2-8 seed); the cognate miRNA's Spearman minus the mean of its decoys.
+    miRNAs in the reference data (different nt 2-8 seed); the cognate miRNA's Spearman minus the mean of its decoys.
 Comparisons are summarised across all evaluated comparisons as the mean with 95% intervals
 from a bootstrap over dependency groups.
 
 Usage:
-  uv run funmirbench --config benchmark.yaml
+  uv run fun-mireval --config benchmark.yaml
 """
 from __future__ import annotations
 
@@ -193,7 +193,7 @@ def run_benchmark(config_path: pathlib.Path, *, gene_property_plots: bool = Fals
     report_workers = _positive_int_setting(report_config.get("workers", 2), "reports.workers")
     input_dir = resolve_predictor_output_path(config["input_dir"], root)
     if not (input_dir / "comparisons.tsv").is_file():
-        raise FileNotFoundError(f"no benchmark tables in {input_dir}; run `uv run funmirbench-download-data`")
+        raise FileNotFoundError(f"no experimental reference tables in {input_dir}; run `uv run fun-mireval-download-data`")
     evaluation = config.get("evaluation") or {}
     min_per_state = int(evaluation.get("min_per_state", 30))
     bootstrap = int(evaluation.get("bootstrap", 2000))
@@ -219,7 +219,7 @@ def run_benchmark(config_path: pathlib.Path, *, gene_property_plots: bool = Fals
     final = pd.read_csv(input_dir / "experiments.tsv", sep="\t").set_index("experiment_id")
     missing = set(comps.experiment_id) - set(final.index)
     if missing:
-        raise ValueError(f"comparisons without a benchmark table: {sorted(missing)}")
+        raise ValueError(f"comparisons without an experimental reference table: {sorted(missing)}")
     if (set(comps.mirna_name) - set(mirnas.index)):
         raise ValueError("every comparison miRNA needs a sequence in mirnas_tsv")
 
@@ -231,7 +231,7 @@ def run_benchmark(config_path: pathlib.Path, *, gene_property_plots: bool = Fals
         tables[exp] = t
     universe = next(iter(tables.values())).index
     if any(not t.index.equals(universe) for t in tables.values()):
-        raise ValueError("benchmark tables must share the same gene list in the same order")
+        raise ValueError("experimental reference tables must share the same gene list in the same order")
     logger.info("%d comparisons, %d genes", len(tables), len(universe))
 
     seeds = mirnas.mirna_sequence.str.upper().str.replace("T", "U").str[1:8]
@@ -379,7 +379,7 @@ def run_benchmark(config_path: pathlib.Path, *, gene_property_plots: bool = Fals
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run the fun-miRBench benchmark.")
+    parser = argparse.ArgumentParser(description="Run the fun-miREval functional evaluation.")
     parser.add_argument("--config", type=pathlib.Path, required=True)
     parser.add_argument(
         "--gene-property-plots",

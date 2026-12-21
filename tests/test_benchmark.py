@@ -270,7 +270,7 @@ class EndToEndTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             config = pathlib.Path(tmp) / "benchmark.yaml"
             config.write_text(yaml.safe_dump({"input_dir": "final"}))
-            with self.assertRaisesRegex(FileNotFoundError, "funmirbench-download-data"):
+            with self.assertRaisesRegex(FileNotFoundError, "fun-mireval-download-data"):
                 benchmark.run_benchmark(config)
 
 

@@ -1,4 +1,4 @@
-"""Benchmark gene list: Ensembl 115 protein-coding genes with a MANE Select transcript.
+"""Fixed evaluation gene universe: Ensembl 115 protein-coding genes with a MANE Select transcript.
 
 The list depends only on the annotation, never on a comparison's counts, so every comparison is scored on the
 same genes.

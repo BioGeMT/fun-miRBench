@@ -352,7 +352,7 @@ wheels = [
 ]
 
 [[package]]
-name = "funmirbench"
+name = "fun-mireval"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

@@ -1,6 +1,6 @@
-# Rebuild the benchmark tables
+# Rebuild the experimental reference tables
 
-This workflow processes the 72 miRNA overexpression comparisons, fits differential-expression models, and builds the per-gene tables used by fun-miRBench. It requires Conda, `uv`, `curl`, `sha256sum`, `sum`, and the tools installed by `environment.yml` (FastQC, fastp, STAR, featureCounts, R, DESeq2 and apeglm).
+This workflow processes the 72 miRNA overexpression comparisons, fits differential-expression models, and builds the per-gene tables used by fun-miREval. It requires Conda, `uv`, `curl`, `sha256sum`, `sum`, and the tools installed by `environment.yml` (FastQC, fastp, STAR, featureCounts, R, DESeq2 and apeglm).
 
 The full workflow downloads 738 FASTQ files (about 1.3 TB), plus the Ensembl 115 reference genome and annotation. Downloads are checked and can be resumed. To prepare the environment and download references and reads, run these commands from the repository root:
 
@@ -30,14 +30,14 @@ bash pipelines/processing/download.sh --study GSE124411
 RUN_WORKERS=4 bash pipelines/processing/run.sh GSE124411_OE_miR_150_5p_1
 ```
 
-Benchmark tables are built only after all 72 comparisons have completed, even when a subset was requested. The output defaults to `data/benchmark_data/`; set `BENCHMARK_DATA_DIR` to choose another location. The output directory must not already exist.
+Experimental reference tables are built only after all 72 comparisons have completed, even when a subset was requested. The output defaults to `data/benchmark_data/`; set `BENCHMARK_DATA_DIR` to choose another location. The output directory must not already exist.
 
 ## Processing steps
 
 1. **Download reads and references.** FASTQ files are fetched from ENA and checked against the manifest's MD5 and file size. The genome and GTF are from Ensembl release 115. Files are stored under `data/experiments/raw/`.
-2. **Fit each comparison.** For each config, `funmirbench-experiments` runs FastQC, fastp, STAR, featureCounts and DESeq2. A fit is saved as `complete_analysis.rds` with a `run_manifest.json` under `pipelines/processing/work/runs/<timestamp>_<comparison-id>/`. The per-gene DE table is written to `data/experiments/processed/<comparison-id>.tsv`.
+2. **Fit each comparison.** For each config, `fun-mireval-experiments` runs FastQC, fastp, STAR, featureCounts and DESeq2. A fit is saved as `complete_analysis.rds` with a `run_manifest.json` under `pipelines/processing/work/runs/<timestamp>_<comparison-id>/`. The per-gene DE table is written to `data/experiments/processed/<comparison-id>.tsv`.
 3. **Build the gene list.** `src/build_gene_list.py` uses Ensembl 115 to select protein-coding genes with a MANE Select transcript. The fixed list contains 19,226 genes and is stored in `metadata/benchmark_genes.tsv.gz`.
-4. **Build benchmark tables.** `src/build_benchmark_data.py` applies `src/label_states.R` to each fit and copies the comparison metadata into the output directory. `pipelines/processing/work/fits.tsv` records the fit file used for each comparison.
+4. **Build experimental reference tables.** `src/build_benchmark_data.py` applies `src/label_states.R` to each fit and copies the comparison metadata into the output directory. `pipelines/processing/work/fits.tsv` records the fit file used for each comparison.
 
 The published reruns include unpaired FASTQ files where available, including samples in GSE210778, GSE158317 and both GSE78078 comparisons. GSE115646 configs include TR block information in the model design.
 
@@ -52,7 +52,7 @@ Each `configs/<comparison-id>.yaml` describes one experiment:
 
 See [`ADD_EXPERIMENT.md`](ADD_EXPERIMENT.md) for examples of adding one comparison without rerunning the full dataset.
 
-## Benchmark table columns
+## Experimental reference table columns
 
 Each comparison table has one row per gene in the 19,226-gene universe. The number of per-sample count columns varies by comparison.
 
@@ -73,11 +73,11 @@ Genes with zero counts in all samples retain a row but have no statistics.
 
 ### Response states
 
-The primary benchmark uses `state_d05`, with a minimum effect margin of 0.5 on the log2 scale:
+The primary functional evaluation uses `state_d05`, with a minimum effect margin of 0.5 on the log2 scale:
 
 - **`responsive`:** the oriented shrunken effect is positive and the FSOS s-value against the margin is below 0.05, unless the entire oriented shrunken 95% interval is below the margin. The s-value is calculated over the listed genes.
 - **`no_response_above_margin`:** the entire oriented shrunken 95% interval is below the margin. This rule takes precedence over the s-value and includes genes that move in the opposite direction.
-- **`unresolved`:** all other genes. They are not treated as negatives in the benchmark.
+- **`unresolved`:** all other genes. They are not treated as negatives in the evaluation.
 
 The raw labels use the one-sided DESeq2 margin test at FDR < 0.05 for responsiveness; a gene is a no-response gene when its raw 95% interval is below the margin.
 
@@ -85,22 +85,12 @@ The raw labels use the one-sided DESeq2 margin test at FDR < 0.05 for responsive
 
 Each comparison is normalized against its own controls. DESeq2 size factors are calculated relative to the geometric mean of control counts, then rescaled to have a geometric mean of 1 among controls. Thus, control normalized counts do not depend on treated samples, and a control shared across comparisons has the same normalized counts in each.
 
-## Comparison metadata and flags
+## Comparison metadata and dependency groups
 
-The output `comparisons.tsv` contains one row per comparison, including the design, dependency group, `action` (`keep` or `flag`) and `flags`. Dependency groups identify comparisons that share controls or samples and are used for grouped bootstrap intervals. Human RNA-seq samples not used by any comparison are listed with role `not_used`.
+The output `comparisons.tsv` contains one row per comparison, including the design, dependency group, `action` and `flags`. Dependency groups identify comparisons that share controls or treated samples and are used for grouped bootstrap intervals. Human RNA-seq samples not used by any comparison are listed with role `not_used`.
 
-Flags do not remove comparisons. Results should be reported both across all comparisons and across unflagged comparisons.
-
-| Flag | Rule |
-|---|---|
-| `low_depth` (set aside) | Median counted reads per sample below 100,000. |
-| `global_shift` | Median log2 fold change outside ±0.15. |
-| `most_genes_changed` | More than 75% of genes have FDR < 0.05. |
-| `gc_shift` | Spearman correlation between log2 fold change and CDS GC outside ±0.3. |
-| `qc_samples_k_of_n` | At least `k` samples have STAR unique mapping below 60% or featureCounts assignment below 20%. |
-
-The current dataset keeps 49 comparisons and flags 23. Sixteen comparisons have a GC shift, seven have QC-flagged samples (five are GSE115646), and GSE168484 is flagged for most genes changing. GSE115646 libraries have substantial multimapping but 7–10 million assigned reads per sample.
+All 72 comparisons in the current reference metadata are marked `keep`. Comparisons explicitly marked `set_aside` are excluded from evaluation; existing metadata fields are retained for compatibility.
 
 ## Provenance
 
-The Zenodo benchmark tables were built on 2026-11-05 from reruns using this pipeline's reads, references and tools, with size factors estimated from control samples.
+The Zenodo experimental reference tables were built on 2026-11-05 from reruns using this pipeline's reads, references and tools, with size factors estimated from control samples.
