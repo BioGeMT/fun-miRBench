@@ -11,8 +11,8 @@ The evaluation quantifies prediction coverage, agreement with observed repressio
 Requirements: Python 3.10 or later and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/BioGeMT/fun-miRBench.git
-cd fun-miRBench
+git clone https://github.com/BioGeMT/fun-miREval.git
+cd fun-miREval
 python -m pip install uv
 uv sync
 uv run fun-mireval-download-data
@@ -86,10 +86,6 @@ The main report's coverage, ranking and recovery plots summarize these results. 
 
 Downloaded data and generated run directories under `data/` and `results/` are not tracked by Git. The checked-in `benchmark_results/` contains the report and tables from the 72-experiment reference run. Published experimental reference tables are available from [Zenodo record 23988869](https://doi.org/10.5281/zenodo.23988869); the download command also fetches standardized predictor scores registered in `metadata/predictions_info.tsv`.
 
-### Compatibility and provenance
-
-The project was previously named fun-miRBench. The canonical CLI commands are now `fun-mireval`, `fun-mireval-experiments`, `fun-mireval-add` and `fun-mireval-download-data`. The previous commands remain available as aliases. The internal Python package (`funmirbench`), YAML configuration names, data paths, exported field names and pair-set labels are retained for existing workflows. Existing Zenodo archive names and the checked-in reference report retain their original names for reproducibility.
-
 ## Add data
 
 ### Add a predictor
@@ -100,7 +96,7 @@ To rebuild a published predictor's scores, run `uv run python pipelines/standard
 
 ### Submit to the leaderboard
 
-Run `fun-mireval` on the published reference comparisons with your predictor included, then open the [Submit predictor](https://github.com/BioGeMT/fun-miRBench/issues/new?template=submit_predictor.yml) issue form with your public GitHub repository URL and the generated `leaderboard.json`. A GitHub Action validates the schema, verifies the repository is public, stores `leaderboard/submissions/<tool_id>.json` on the `leaderboard-data` branch, recalculates per-experiment rankings across all listed predictors, and deploys the updated site to GitHub Pages. Community submissions are marked as self-reported. The leaderboard compares predictors under the same functional evaluation settings; it does not rank their accuracy against confirmed direct target labels.
+Run `fun-mireval` on the published reference comparisons with your predictor included, then open the [Submit predictor](https://github.com/BioGeMT/fun-miREval/issues/new?template=submit_predictor.yml) issue form with your public GitHub repository URL and the generated `leaderboard.json`. A GitHub Action validates the schema, verifies the repository is public, stores `leaderboard/submissions/<tool_id>.json` on the `leaderboard-data` branch, recalculates per-experiment rankings across all listed predictors, and deploys the updated site to GitHub Pages. Community submissions are marked as self-reported. The leaderboard compares predictors under the same functional evaluation settings; it does not rank their accuracy against confirmed direct target labels.
 
 | Predictor ID | Source and score direction |
 |---|---|

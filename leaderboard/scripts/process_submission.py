@@ -437,7 +437,7 @@ def ingest_submission(
 
 
 def _compute_wins_and_best(predictors: list[dict], experiment_ids: list[str]) -> tuple[dict[str, dict[str, int]], list[dict]]:
-    """Recalculate experiments ranked first (matching funmirbench.plots tie-break rules)."""
+    """Recalculate experiments ranked first (matching funmireval.plots tie-break rules)."""
     tool_ids = [p["predictor"] for p in predictors]
     wins = {tid: {"auroc_d05": 0, "spearman_shrunk": 0, "precision_at_50_recall": 0} for tid in tool_ids}
     per_by_tool = {p["predictor"]: {r["experiment_id"]: r for r in p["per_experiment"]} for p in predictors}
@@ -489,7 +489,7 @@ def build_site_data(*, baseline_path: pathlib.Path, submissions_dir: pathlib.Pat
             **entry,
             "submission": {
                 "official_baseline": True,
-                "repo_url": "https://github.com/BioGeMT/fun-miRBench",
+                "repo_url": "https://github.com/BioGeMT/fun-miREval",
                 "paper_url": None,
                 "description": "Published baseline predictor evaluated by fun-miREval.",
                 "submitted_by": "BioGeMT",

@@ -13,8 +13,8 @@ import requests
 
 logger = logging.getLogger(__name__)
 
-from funmirbench.benchmark_config import resolve_predictor_output_path
-from funmirbench.zenodo_store import (
+from funmireval.benchmark_config import resolve_predictor_output_path
+from funmireval.zenodo_store import (
     ZENODO_RECORD,
     compute_md5,
     fetch_zenodo_file_registry,
@@ -87,7 +87,7 @@ def _download_archive(meta: dict, *, directory: pathlib.Path, timeout: int) -> p
         with tempfile.NamedTemporaryFile(
             mode="wb",
             dir=directory,
-            prefix=".funmirbench_predictors.",
+            prefix=".funmireval_predictors.",
             suffix=".zip",
             delete=False,
         ) as handle:

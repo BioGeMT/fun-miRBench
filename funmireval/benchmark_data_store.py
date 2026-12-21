@@ -11,9 +11,9 @@ import zipfile
 
 import pandas as pd
 
-from funmirbench.benchmark_config import resolve_predictor_output_path
-from funmirbench.predictor_store import _download_archive, repo_root
-from funmirbench.zenodo_store import BENCHMARK_DATA_RECORD, fetch_zenodo_file_registry
+from funmireval.benchmark_config import resolve_predictor_output_path
+from funmireval.predictor_store import _download_archive, repo_root
+from funmireval.zenodo_store import BENCHMARK_DATA_RECORD, fetch_zenodo_file_registry
 
 logger = logging.getLogger(__name__)
 

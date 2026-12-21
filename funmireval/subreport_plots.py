@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from funmirbench.plots import LARGE, PAIR_LEFT, PAIR_SIZE, RIGHT, SMALL, save, tool_colors, tool_legend, two_panels
+from funmireval.plots import LARGE, PAIR_LEFT, PAIR_SIZE, RIGHT, SMALL, save, tool_colors, tool_legend, two_panels
 def finish(fig, axes, tools: dict[str, str], out: pathlib.Path, stem: str, *, legend=True, palette=None,
            legend_ncol=None):
     for ax in axes:

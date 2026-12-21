@@ -7,7 +7,7 @@ from unittest.mock import patch
 import pandas as pd
 import yaml
 
-from funmirbench.experiments_pipeline import (
+from funmireval.experiments_pipeline import (
     combine_count_matrices,
     group_sample_ids_by_layout,
     infer_library_layout,
@@ -195,9 +195,9 @@ class ExperimentInputTests(unittest.TestCase):
                 return {"run_dir": str(root), "de_table_path": "output.tsv"}
 
             with (
-                patch("funmirbench.experiments_pipeline.load_reads_samples", return_value=samples),
+                patch("funmireval.experiments_pipeline.load_reads_samples", return_value=samples),
                 patch(
-                    "funmirbench.experiments_pipeline.prepare_reads_reference_assets",
+                    "funmireval.experiments_pipeline.prepare_reads_reference_assets",
                     return_value={
                         "star_index": root / "star",
                         "gtf_path": root / "genes.gtf",
@@ -206,16 +206,16 @@ class ExperimentInputTests(unittest.TestCase):
                         "reused_star_index": True,
                     },
                 ),
-                patch("funmirbench.experiments_pipeline.run_fastqc", side_effect=fake_fastqc),
-                patch("funmirbench.experiments_pipeline.run_fastp", side_effect=fake_fastp),
-                patch("funmirbench.experiments_pipeline.run_star_alignment", side_effect=fake_star),
-                patch("funmirbench.experiments_pipeline.run_featurecounts", side_effect=fake_featurecounts),
+                patch("funmireval.experiments_pipeline.run_fastqc", side_effect=fake_fastqc),
+                patch("funmireval.experiments_pipeline.run_fastp", side_effect=fake_fastp),
+                patch("funmireval.experiments_pipeline.run_star_alignment", side_effect=fake_star),
+                patch("funmireval.experiments_pipeline.run_featurecounts", side_effect=fake_featurecounts),
                 patch(
-                    "funmirbench.experiments_pipeline.build_featurecounts_matrix",
+                    "funmireval.experiments_pipeline.build_featurecounts_matrix",
                     side_effect=fake_build_featurecounts_matrix,
                 ),
                 patch(
-                    "funmirbench.experiments_pipeline.run_de_from_counts",
+                    "funmireval.experiments_pipeline.run_de_from_counts",
                     side_effect=fake_run_de_from_counts,
                 ),
             ):

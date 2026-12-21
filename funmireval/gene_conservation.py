@@ -9,8 +9,8 @@ import pathlib
 import numpy as np
 import pandas as pd
 
-from funmirbench.gene_ids import strip_ensembl_version
-from funmirbench.protein_coding import (
+from funmireval.gene_ids import strip_ensembl_version
+from funmireval.protein_coding import (
     DEFAULT_GTF_REL_PATH,
     ENSEMBL_RELEASE,
     _download_file,

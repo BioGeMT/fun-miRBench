@@ -25,18 +25,18 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from funmirbench.benchmark_config import (
+from funmireval.benchmark_config import (
     build_run_dir_name,
     filter_df,
     resolve_predictor_output_path,
     validate_predictor_output_files,
 )
-from funmirbench.gene_ids import strip_ensembl_version
-from funmirbench.leaderboard import write_leaderboard
-from funmirbench.logger import parse_log_level, setup_logging
-from funmirbench.metric_helpers import auroc, spearman
-from funmirbench.plots import plot_all_genes, plot_coverage, plot_recovery
-from funmirbench.report_pdf import write_report
+from funmireval.gene_ids import strip_ensembl_version
+from funmireval.leaderboard import write_leaderboard
+from funmireval.logger import parse_log_level, setup_logging
+from funmireval.metric_helpers import auroc, spearman
+from funmireval.plots import plot_all_genes, plot_coverage, plot_recovery
+from funmireval.report_pdf import write_report
 
 logger = logging.getLogger(__name__)
 BUDGETS = (10, 25, 50, 100, 250, 500, 1000, 2500, 5000)
@@ -327,13 +327,13 @@ def run_benchmark(config_path: pathlib.Path, *, gene_property_plots: bool = Fals
                  recovery=recovery, precision=precision, tools=tools,
                  n_genes=len(universe), min_per_state=min_per_state, plots=plots)
     if report_config.get("detailed", True):
-        from funmirbench.subreports import write_subreports
+        from funmireval.subreports import write_subreports
         logger.info("Writing detailed experiment and predictor reports...")
         write_subreports(tables, comps, preds, tools, out, min_per_state=min_per_state,
                          top_n=top_n, workers=report_workers)
     if gene_property_plots:
-        from funmirbench.gene_conservation import load_utr3_conservation
-        from funmirbench.gene_property_plots import gene_property_membership, write_gene_property_outputs
+        from funmireval.gene_conservation import load_utr3_conservation
+        from funmireval.gene_property_plots import gene_property_membership, write_gene_property_outputs
 
         logger.info("Preparing 3'UTR length and conservation plots...")
         membership = gene_property_membership(comps, tables, preds)

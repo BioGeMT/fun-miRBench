@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import pandas as pd
 
-from funmirbench import add_experiment as add
+from funmireval import add_experiment as add
 
 CONFIG = {"dataset_id": "my_experiment", "mirna_name": "hsa-miR-new-5p", "experiment_type": "Overexpression",
           "source": {"mode": "count_matrix"}, "metadata": {"tested_cell_line": "HeLa"},

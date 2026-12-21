@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.backends.backend_pdf import PdfPages
 
-from funmirbench.plots import best_per_experiment, drawn_tools, experiments_won
+from funmireval.plots import best_per_experiment, drawn_tools, experiments_won
 
 REPORT_PAGE_SIZE = (8.27, 11.69)
 

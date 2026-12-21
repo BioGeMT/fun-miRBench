@@ -29,7 +29,7 @@ ROOT = repo_root()
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from funmirbench.logger import parse_log_level, setup_logging  # noqa: E402
+from funmireval.logger import parse_log_level, setup_logging  # noqa: E402
 
 
 def predictor_dir(tool_id: str, *, root: Path | None = None) -> Path:

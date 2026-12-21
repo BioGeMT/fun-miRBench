@@ -52,7 +52,7 @@
   }
 
   function assignVisuals(predictors) {
-    // Match funmirbench.plots.tool_colors: sorted tool_id order for colors, file order for markers.
+    // Match funmireval.plots.tool_colors: sorted tool_id order for colors, file order for markers.
     const sortedIds = predictors.map((p) => p.predictor).slice().sort();
     sortedIds.forEach((id, i) => {
       state.colors[id] = CURVE_COLORS[i % CURVE_COLORS.length];

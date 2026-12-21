@@ -12,7 +12,7 @@ from matplotlib.ticker import MaxNLocator
 from matplotlib.ticker import LogFormatter, LogLocator
 from scipy.ndimage import gaussian_filter1d
 
-from funmirbench.gene_ids import strip_ensembl_version
+from funmireval.gene_ids import strip_ensembl_version
 
 logger = logging.getLogger(__name__)
 

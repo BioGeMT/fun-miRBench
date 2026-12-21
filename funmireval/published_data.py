@@ -6,10 +6,10 @@ import argparse
 import logging
 import pathlib
 
-from funmirbench.benchmark_data_store import sync_family_expanded_targetscan, sync_benchmark_data
-from funmirbench.predictor_store import sync_all_zenodo_predictors
-from funmirbench.logger import parse_log_level, setup_logging
-from funmirbench.zenodo_store import BENCHMARK_DATA_RECORD, ZENODO_RECORD
+from funmireval.benchmark_data_store import sync_family_expanded_targetscan, sync_benchmark_data
+from funmireval.predictor_store import sync_all_zenodo_predictors
+from funmireval.logger import parse_log_level, setup_logging
+from funmireval.zenodo_store import BENCHMARK_DATA_RECORD, ZENODO_RECORD
 
 
 logger = logging.getLogger(__name__)

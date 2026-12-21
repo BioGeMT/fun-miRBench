@@ -19,8 +19,8 @@ import sys
 
 import pandas as pd
 
-from funmirbench.experiments_pipeline import load_yaml, repo_root, run_ingestion_config, write_json
-from funmirbench.logger import parse_log_level, setup_logging
+from funmireval.experiments_pipeline import load_yaml, repo_root, run_ingestion_config, write_json
+from funmireval.logger import parse_log_level, setup_logging
 
 sys.path.insert(0, str(repo_root() / "pipelines/processing/src"))  # the labelling step is shared with the full rebuild
 from build_benchmark_data import build_manifest, run_one, sha256  # noqa: E402

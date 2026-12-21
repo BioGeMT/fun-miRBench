@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from funmirbench.logger import (
+from funmireval.logger import (
     DEFAULT_DATE_FORMAT,
     DEFAULT_LOG_FORMAT,
     parse_log_level,

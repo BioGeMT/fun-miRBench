@@ -6,7 +6,7 @@ import pathlib
 
 import pandas as pd
 
-from funmirbench.plots import drawn_tools
+from funmireval.plots import drawn_tools
 
 MAIN_METRICS = ("auroc_d05", "spearman_shrunk", "spearman_above_decoys_shrunk")
 SUMMARY_FIELDS = ("mean", "ci95_low", "ci95_high", "n_comparisons", "n_groups")

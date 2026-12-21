@@ -12,14 +12,14 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 
-from funmirbench import subreport_plots as plots
-from funmirbench.plots import drawn_tools, tool_colors
-from funmirbench.report_pdf import (
+from funmireval import subreport_plots as plots
+from funmireval.plots import drawn_tools, tool_colors
+from funmireval.report_pdf import (
     BLOCK_GAP, BOTTOM, LEFT, REPORT_TABLE_SIZE, ROW_HEIGHT, TOP, WIDTH,
     _bullet_block, _draw_basic_table, _header, _new_page, _paginate_table_rows,
     _save_page, _table_row_weight, draw_plot,
 )
-from funmirbench.subreport_metrics import (
+from funmireval.subreport_metrics import (
     UNIVERSES, UNIVERSE_LABELS, UNIVERSE_DISPLAY_LABELS, metrics, top_weights, weighted_cdf,
 )
 
@@ -171,7 +171,7 @@ def pdf_report(path, title, settings, specs, frame, *, predictor_labels=None):
 def _write_experiment_subreports(task):
     """Write one experiment's complete report tree; workers never share output paths."""
     comparison, table, raw, labels, colors, report_root, min_per_state, top_n = task
-    from funmirbench.benchmark import rank_last, recall_at_budgets
+    from funmireval.benchmark import rank_last, recall_at_budgets
 
     exp = comparison["experiment_id"]
     logger.info("Detailed reports: %s", exp)

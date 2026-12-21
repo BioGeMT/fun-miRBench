@@ -8,7 +8,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from funmirbench.metric_helpers import auroc, spearman
+from funmireval.metric_helpers import auroc, spearman
 
 UNIVERSES = ("fps", "ips", "own_scored")
 # Stable exported labels in metrics.tsv (including for previously generated runs).

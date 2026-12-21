@@ -18,7 +18,7 @@ import pandas as pd
 import yaml
 
 
-from funmirbench.logger import parse_log_level, setup_logging
+from funmireval.logger import parse_log_level, setup_logging
 
 DEFAULT_HSA_MATURE_MIRNAS_PATH = pathlib.Path(
     "data/experiments/raw/refs/mirbase/hsa_mature_mirnas.txt"

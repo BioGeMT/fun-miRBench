@@ -7,7 +7,7 @@ from typing import Optional
 import pandas as pd
 import requests
 
-from funmirbench.logger import (
+from funmireval.logger import (
     DEFAULT_DATE_FORMAT,
     DEFAULT_LOG_FORMAT,
     parse_log_level,
