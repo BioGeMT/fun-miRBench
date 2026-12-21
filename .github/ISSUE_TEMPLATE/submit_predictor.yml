@@ -1,0 +1,43 @@
+name: Submit predictor to leaderboard
+description: Add your predictor's leaderboard.json output to the fun-miRBench leaderboard.
+title: "Leaderboard submission"
+labels: ["leaderboard-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit a predictor evaluated locally with `funmirbench`. Your predictor ID and display name are read automatically from `leaderboard.json`, and you can leave the issue title as-is.
+
+  - type: textarea
+    id: leaderboard_json
+    attributes:
+      label: leaderboard.json
+      description: Drag and drop your `leaderboard.json` file here (or click "Paste, drop, or click to add files" below).
+    validations:
+      required: true
+
+  - type: input
+    id: repo_url
+    attributes:
+      label: Public GitHub repository URL
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Short description (optional)
+      description: Brief 1-2 sentence summary of your method.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I ran fun-miRBench on the official published test set without modifying test labels or evaluation code.
+          required: true
+        - label: I understand that community leaderboard entries are marked as self-reported and linked to my public GitHub repository.
+          required: true
