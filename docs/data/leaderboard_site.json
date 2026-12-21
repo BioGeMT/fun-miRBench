@@ -837,7 +837,7 @@
         "official_baseline": true,
         "repo_url": "https://github.com/BioGeMT/fun-miRBench",
         "paper_url": null,
-        "description": "Published baseline predictor evaluated by fun-miRBench.",
+        "description": "Published baseline predictor evaluated by fun-miREval.",
         "submitted_by": "BioGeMT",
         "submitted_at": null,
         "issue_number": null
@@ -1587,7 +1587,7 @@
         "official_baseline": true,
         "repo_url": "https://github.com/BioGeMT/fun-miRBench",
         "paper_url": null,
-        "description": "Published baseline predictor evaluated by fun-miRBench.",
+        "description": "Published baseline predictor evaluated by fun-miREval.",
         "submitted_by": "BioGeMT",
         "submitted_at": null,
         "issue_number": null
@@ -2337,7 +2337,7 @@
         "official_baseline": true,
         "repo_url": "https://github.com/BioGeMT/fun-miRBench",
         "paper_url": null,
-        "description": "Published baseline predictor evaluated by fun-miRBench.",
+        "description": "Published baseline predictor evaluated by fun-miREval.",
         "submitted_by": "BioGeMT",
         "submitted_at": null,
         "issue_number": null
@@ -3087,7 +3087,7 @@
         "official_baseline": true,
         "repo_url": "https://github.com/BioGeMT/fun-miRBench",
         "paper_url": null,
-        "description": "Published baseline predictor evaluated by fun-miRBench.",
+        "description": "Published baseline predictor evaluated by fun-miREval.",
         "submitted_by": "BioGeMT",
         "submitted_at": null,
         "issue_number": null
@@ -3837,7 +3837,7 @@
         "official_baseline": true,
         "repo_url": "https://github.com/BioGeMT/fun-miRBench",
         "paper_url": null,
-        "description": "Published baseline predictor evaluated by fun-miRBench.",
+        "description": "Published baseline predictor evaluated by fun-miREval.",
         "submitted_by": "BioGeMT",
         "submitted_at": null,
         "issue_number": null

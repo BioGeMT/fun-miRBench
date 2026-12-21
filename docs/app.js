@@ -1,4 +1,4 @@
-/* fun-miRBench interactive leaderboard & inline SVG charts (zero external dependencies) */
+/* fun-miREval interactive leaderboard & inline SVG charts (zero external dependencies) */
 (function () {
   "use strict";
 
@@ -115,7 +115,7 @@
 
   function renderStats() {
     const dt = state.data.generated_at ? state.data.generated_at.slice(0, 10) : "";
-    document.getElementById("footer-meta").textContent = `fun-miRBench · updated ${dt}`;
+    document.getElementById("footer-meta").textContent = `fun-miREval · updated ${dt}`;
   }
 
   function getSortValue(p, key) {

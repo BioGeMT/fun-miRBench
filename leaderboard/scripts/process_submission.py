@@ -122,7 +122,7 @@ def _fetch_json_url(url: str, github_token: str | None = None) -> dict:
             owner, repo, _, ref = parts[:4]
             rest = "/".join(parts[4:])
             url = f"https://raw.githubusercontent.com/{owner}/{repo}/{ref}/{rest}"
-    headers = {"User-Agent": "fun-miRBench-leaderboard"}
+    headers = {"User-Agent": "fun-miREval-leaderboard"}
     if github_token and parsed.hostname in {"github.com", "raw.githubusercontent.com"}:
         headers["Authorization"] = f"Bearer {github_token}"
     req = urllib.request.Request(url, headers=headers)
@@ -166,7 +166,7 @@ def verify_public_github_repo(repo_url: str, *, github_token: str | None = None)
         raise SubmissionError(f"Invalid GitHub repository URL: {repo_url!r}")
     owner, repo = match.group(1), match.group(2)
     api_url = f"https://api.github.com/repos/{owner}/{repo}"
-    headers = {"Accept": "application/vnd.github+json", "User-Agent": "fun-miRBench-leaderboard"}
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "fun-miREval-leaderboard"}
     if github_token:
         headers["Authorization"] = f"Bearer {github_token}"
     req = urllib.request.Request(api_url, headers=headers)
@@ -228,7 +228,7 @@ def validate_predictor_entry(entry: dict, *, expected_experiments: list[str], ex
         missing = sorted(set(expected_experiments) - set(exp_ids))
         extra = sorted(set(exp_ids) - set(expected_experiments))
         raise SubmissionError(
-            f"per_experiment experiment_id set does not match the official benchmark "
+            f"per_experiment experiment_id set does not match the published reference comparisons "
             f"(missing {len(missing)}, extra {len(extra)})."
         )
     by_exp = {row["experiment_id"]: row for row in per_exp}
@@ -491,7 +491,7 @@ def build_site_data(*, baseline_path: pathlib.Path, submissions_dir: pathlib.Pat
                 "official_baseline": True,
                 "repo_url": "https://github.com/BioGeMT/fun-miRBench",
                 "paper_url": None,
-                "description": "Published baseline predictor evaluated by fun-miRBench.",
+                "description": "Published baseline predictor evaluated by fun-miREval.",
                 "submitted_by": "BioGeMT",
                 "submitted_at": None,
                 "issue_number": None,
@@ -536,7 +536,7 @@ def build_site_data(*, baseline_path: pathlib.Path, submissions_dir: pathlib.Pat
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Validate submissions and build fun-miRBench leaderboard site data.")
+    parser = argparse.ArgumentParser(description="Validate submissions and build fun-miREval leaderboard site data.")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_ingest = sub.add_parser("ingest", help="Validate and store one community submission.")
