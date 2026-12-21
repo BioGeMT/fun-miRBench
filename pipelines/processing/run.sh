@@ -7,7 +7,7 @@ set -euo pipefail
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 env_prefix="${ENV_PREFIX:-$repo/pipelines/processing/work/env}"
 workers="${RUN_WORKERS:-2}"
-out_dir="${BENCHMARK_DATA_DIR:-$repo/data/benchmark_data}"
+out_dir="${MIREVAL_DATA_DIR:-$repo/data/benchmark_data}"
 work="$repo/pipelines/processing/work"
 
 [[ -x "$env_prefix/bin/uv" ]] || { echo "ERROR: run setup.sh first" >&2; exit 1; }
@@ -60,6 +60,6 @@ if (( missing > 0 )); then
 fi
 
 echo "[3/3] Experimental reference tables in $out_dir..."
-[[ ! -e "$out_dir" ]] || { echo "ERROR: $out_dir exists; move it or set BENCHMARK_DATA_DIR" >&2; exit 1; }
+[[ ! -e "$out_dir" ]] || { echo "ERROR: $out_dir exists; move it or set MIREVAL_DATA_DIR" >&2; exit 1; }
 uv run --quiet python pipelines/processing/src/build_benchmark_data.py --fits "$fits" \
   --genes metadata/benchmark_genes.tsv.gz --out "$out_dir" --rscript "$env_prefix/bin/Rscript"

@@ -30,7 +30,7 @@ bash pipelines/processing/download.sh --study GSE124411
 RUN_WORKERS=4 bash pipelines/processing/run.sh GSE124411_OE_miR_150_5p_1
 ```
 
-Experimental reference tables are built only after all 72 comparisons have completed, even when a subset was requested. The output defaults to `data/benchmark_data/`; set `BENCHMARK_DATA_DIR` to choose another location. The output directory must not already exist.
+Experimental reference tables are built only after all 72 comparisons have completed, even when a subset was requested. The output defaults to `data/benchmark_data/`; set `MIREVAL_DATA_DIR` to choose another location. The output directory must not already exist.
 
 ## Processing steps
 
