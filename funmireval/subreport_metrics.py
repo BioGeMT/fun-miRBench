@@ -8,13 +8,21 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from funmirbench.metric_helpers import auroc, spearman
+from funmireval.metric_helpers import auroc, spearman
 
 UNIVERSES = ("fps", "ips", "own_scored")
+# Stable exported labels in metrics.tsv (including for previously generated runs).
 UNIVERSE_LABELS = {
     "fps": "All benchmark pairs",
     "ips": "Pairs scored by every predictor",
     "own_scored": "Each predictor's scored pairs",
+}
+
+# Terminology in new human-readable reports.
+UNIVERSE_DISPLAY_LABELS = {
+    "fps": "Full Pair Set (FPS)",
+    "ips": "Intersection Pair Set (IPS)",
+    "own_scored": "Predictor-specific pair set",
 }
 
 

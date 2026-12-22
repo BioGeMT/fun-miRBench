@@ -1,5 +1,5 @@
-# Configuration for the publication benchmark run.
-# Run with: uv run funmirbench --config benchmark.publication.yaml
+# Configuration for the publication evaluation run.
+# Run with: uv run fun-mireval --config benchmark.publication.yaml
 # Add --gene-property-plots to also create the 3'UTR length and conservation plots.
 
 # These inputs are relative to this configuration file.
@@ -19,7 +19,7 @@ evaluation:
   bootstrap: 2000
   seed: 0
 
-# Keep publication runs separate from exploratory benchmark runs.
+# Keep publication runs separate from exploratory evaluation runs.
 out_dir: results/publication
 
 reports:

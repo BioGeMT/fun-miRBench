@@ -121,7 +121,7 @@ out <- out[order(out$PValue, na.last = TRUE), ]
 
 write.table(out, file = output_path, sep = "\t", quote = FALSE, row.names = FALSE)
 
-# Keep uncertainty and all input genes available for a future benchmark redesign.
+# Keep uncertainty and all input genes available for a future evaluation analyses.
 # The canonical DE output and raw, unshrunk estimates above are unchanged.
 output_dir <- dirname(output_path)
 native <- data.frame(gene_id = rownames(res), as.data.frame(res), dispersion = dispersions(dds))

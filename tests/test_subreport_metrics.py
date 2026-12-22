@@ -9,18 +9,30 @@ import pandas as pd
 from scipy.integrate import trapezoid
 from sklearn.metrics import average_precision_score, roc_auc_score
 
-from funmirbench.subreport_metrics import (
-    masks, metrics, threshold_curves, top_weights, weighted_cdf,
+from funmireval.subreport_metrics import (
+    UNIVERSE_DISPLAY_LABELS, UNIVERSE_LABELS, masks, metrics, threshold_curves, top_weights, weighted_cdf,
 )
-from funmirbench.subreports import (
+from funmireval.subreports import (
     component, key_results, pdf_report, responsive_gene_rank_data,
 )
-from funmirbench.report_pdf import _paginate_table_rows, _wrap_table_cell
-from funmirbench.subreport_plots import classification, responsive_gene_heatmap
-from funmirbench.benchmark import rank_last, run_benchmark, score_metrics
+from funmireval.report_pdf import _paginate_table_rows, _wrap_table_cell
+from funmireval.subreport_plots import classification, responsive_gene_heatmap
+from funmireval.benchmark import rank_last, run_benchmark, score_metrics
 
 
 class DetailedMetricTests(unittest.TestCase):
+    def test_pair_set_display_labels_preserve_legacy_exports(self):
+        self.assertEqual(UNIVERSE_DISPLAY_LABELS, {
+            "fps": "Full Pair Set (FPS)",
+            "ips": "Intersection Pair Set (IPS)",
+            "own_scored": "Predictor-specific pair set",
+        })
+        self.assertEqual(UNIVERSE_LABELS, {
+            "fps": "All benchmark pairs",
+            "ips": "Pairs scored by every predictor",
+            "own_scored": "Each predictor's scored pairs",
+        })
+
     def test_metric_details_columns_fit_and_keep_fifteen_rows_on_one_page(self):
         widths = [.18, .23, .20, .09, .12, .18]
         wrap_scale = 74
@@ -36,7 +48,7 @@ class DetailedMetricTests(unittest.TestCase):
                                                    max_weight=18)), 1)
 
     def test_report_moves_tall_plots_to_separate_pages_without_duplicate_captions(self):
-        from funmirbench.report_pdf import _save_page
+        from funmireval.report_pdf import _save_page
 
         frame = pd.DataFrame([{"experiment_id": "E1", "predictor": "tool", "universe": "fps",
                                "n_responsive": 40, "n_no_response": 100, "average_precision": .4,
@@ -52,7 +64,7 @@ class DetailedMetricTests(unittest.TestCase):
             root = pathlib.Path(tmp)
             image = root / "tall.png"
             plt.imsave(image, np.ones((1000, 1000, 3)))
-            with patch("funmirbench.subreports._save_page", side_effect=capture):
+            with patch("funmireval.subreports._save_page", side_effect=capture):
                 pdf_report(root / "REPORT.pdf", "Test report", ["Experiment: E1"],
                            [(image, "First plot", ["First caption"]), (image, "Second plot", ["Second caption"])], frame)
         self.assertEqual(len(pages), 3)
@@ -67,7 +79,7 @@ class DetailedMetricTests(unittest.TestCase):
         tools = {f"tool_{i}": f"Synthetic predictor {i}" for i in range(10)}
         curves = {tool: threshold_curves(np.array([3., 2., 1., 0.]), np.array([True, False, True, False]))
                   for tool in tools}
-        with patch("funmirbench.subreport_plots.save") as save:
+        with patch("funmireval.subreport_plots.save") as save:
             classification(curves, {tool: {"prevalence": .5} for tool in tools}, tools,
                            pathlib.Path("unused"), "classification")
         fig = save.call_args.args[0]
@@ -97,7 +109,7 @@ class DetailedMetricTests(unittest.TestCase):
         curves = {tool: curve for tool in tools}
         records = {tool: {"prevalence": .5, "n_genes": 100, "n_scored": scored}
                    for tool, scored in zip(tools, [30, 5, 85, 60, 100])}
-        with patch("funmirbench.subreport_plots.save") as save:
+        with patch("funmireval.subreport_plots.save") as save:
             classification(curves, records, tools, pathlib.Path("unused"), "fps_classification")
         fig = save.call_args.args[0]
         try:
@@ -125,7 +137,7 @@ class DetailedMetricTests(unittest.TestCase):
             with self.subTest(count=count):
                 tools = {f"tool_{i}": name for i, name in enumerate(names[:count])}
                 matrix = pd.DataFrame(.5, index=[f"ENSG{i:011d}" for i in range(20)], columns=tools)
-                with patch("funmirbench.subreport_plots.save") as save:
+                with patch("funmireval.subreport_plots.save") as save:
                     responsive_gene_heatmap(matrix, tools, pathlib.Path("unused"))
                 fig = save.call_args.args[0]
                 try:
@@ -219,7 +231,7 @@ class DetailedMetricTests(unittest.TestCase):
         self.assertAlmostEqual(curve.precision.iloc[0], 1 / n_genes)
 
         saved = []
-        with patch("funmirbench.subreport_plots.save", side_effect=lambda fig, *_: saved.append(fig)):
+        with patch("funmireval.subreport_plots.save", side_effect=lambda fig, *_: saved.append(fig)):
             classification({"tool": curve}, {"tool": rec}, {"tool": "No scores"},
                            pathlib.Path("unused"), "fps_classification")
         fig = saved[0]
@@ -299,7 +311,7 @@ class DetailedMetricTests(unittest.TestCase):
         self.assertEqual(curve.threshold.iloc[-1], -1.)
 
     def test_metric_helpers_are_invariant_to_gene_order_with_ties(self):
-        from funmirbench.metric_helpers import auroc, spearman
+        from funmireval.metric_helpers import auroc, spearman
 
         scores = np.array([3., 3., 2., 1., 1., -2.])
         positive = np.array([True, False, True, False, True, False])

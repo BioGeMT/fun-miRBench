@@ -1,6 +1,6 @@
-"""Build the benchmark tables from saved DESeq2 analyses.
+"""Build the experimental reference tables from saved DESeq2 analyses.
 
-For each comparison, label_states.R writes one row per gene of the benchmark gene list: statistics, shrunken
+For each comparison, label_states.R writes one row per gene in the fixed gene universe: statistics, shrunken
 log2FC, FSOS s-values and the three states for each d of the grid (from the shrunken log2FC), and the raw threshold
 tests and raw states at d = 0.5 and 1.0 as a check. This driver runs it for every comparison and writes a summary
 table and a manifest with SHA-256 hashes.

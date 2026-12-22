@@ -9,7 +9,7 @@ import yaml
 from scipy.stats import spearmanr
 from sklearn.metrics import roc_auc_score
 
-from funmirbench import benchmark, plots, report_pdf
+from funmireval import benchmark, plots, report_pdf
 
 MIR = "UAGCAGCACGUAAAUAUUGGCG"  # miR-16-5p, seed nt 2-8 AGCAGCA
 
@@ -154,7 +154,7 @@ class EndToEndTests(unittest.TestCase):
             (tmp / "benchmark.yaml").write_text(yaml.safe_dump({
                 "input_dir": "final", "mirnas_tsv": "mirnas.tsv",
                 "predictions_tsv": "predictions.tsv", "evaluation": {"bootstrap": 100}, "out_dir": "results"}))
-            with self.assertLogs("funmirbench.benchmark", "WARNING") as logs:
+            with self.assertLogs("funmireval.benchmark", "WARNING") as logs:
                 out = benchmark.run_benchmark(tmp / "benchmark.yaml")
             self.assertIn("skipping 1 others: E3", logs.output[0])
             self.assertEqual(out.parent, (tmp / "results").resolve())
@@ -270,7 +270,7 @@ class EndToEndTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             config = pathlib.Path(tmp) / "benchmark.yaml"
             config.write_text(yaml.safe_dump({"input_dir": "final"}))
-            with self.assertRaisesRegex(FileNotFoundError, "funmirbench-download-data"):
+            with self.assertRaisesRegex(FileNotFoundError, "fun-mireval-download-data"):
                 benchmark.run_benchmark(config)
 
 

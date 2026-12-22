@@ -1,6 +1,6 @@
 # Final per-gene table for one comparison, from its saved DESeq2 analysis (complete_analysis.rds).
 #
-# Every gene of the benchmark gene list gets one row. Genes the fit did not include (zero counts in
+# Every gene in the fixed gene universe gets one row. Genes the fit did not include (zero counts in
 # every sample) are kept, with no statistics and the reason.
 #
 #  1. Standard test against 0 and the one-sided tests against each margin d (altHypothesis

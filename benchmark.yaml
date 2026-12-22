@@ -1,9 +1,9 @@
-# fun-miRBench benchmark configuration.
+# fun-miREval evaluation configuration.
 #
 # All file paths are relative to this YAML file's directory.
-# Run: uv run funmirbench --config benchmark.yaml
+# Run: uv run fun-mireval --config benchmark.yaml
 
-# The per-gene benchmark tables, from `uv run funmirbench-download-data` or pipelines/processing.
+# The per-gene experimental reference tables, from `uv run fun-mireval-download-data` or pipelines/processing.
 input_dir: data/benchmark_data
 mirnas_tsv: metadata/benchmark_mirnas.tsv
 predictions_tsv: metadata/predictions_info.tsv

@@ -10,9 +10,9 @@ from unittest.mock import patch
 
 import requests
 
-from funmirbench.benchmark_data_store import sync_family_expanded_targetscan, sync_benchmark_data
-from funmirbench.predictor_store import _download_archive, sync_zenodo_predictors
-from funmirbench.zenodo_store import compute_md5
+from funmireval.benchmark_data_store import sync_family_expanded_targetscan, sync_benchmark_data
+from funmireval.predictor_store import _download_archive, sync_zenodo_predictors
+from funmireval.zenodo_store import compute_md5
 
 
 class FakeResponse:
@@ -50,14 +50,14 @@ class ZenodoArtifactTests(unittest.TestCase):
                 }
             }
             registry = {
-                "fun-miRBench_standardized_predictions.zip": {
-                    "filename": "fun-miRBench_standardized_predictions.zip",
+                "fun-miREval_standardized_predictions.zip": {
+                    "filename": "fun-miREval_standardized_predictions.zip",
                     "checksum": "",
                     "url": "https://example.test/predictions.zip",
                 }
             }
 
-            with patch("funmirbench.predictor_store._download_archive", return_value=archive_path):
+            with patch("funmireval.predictor_store._download_archive", return_value=archive_path):
                 paths = sync_zenodo_predictors(predictions, repo=repo, registry=registry)
 
             destination = repo / "data/predictions/targetscan/targetscan_standardized.tsv"
@@ -84,9 +84,9 @@ class ZenodoArtifactTests(unittest.TestCase):
             }
 
             with patch(
-                "funmirbench.predictor_store.fetch_zenodo_file_registry"
+                "funmireval.predictor_store.fetch_zenodo_file_registry"
             ) as fetch_registry, patch(
-                "funmirbench.predictor_store._download_archive"
+                "funmireval.predictor_store._download_archive"
             ) as download_archive:
                 paths = sync_zenodo_predictors(predictions, repo=repo)
 
@@ -112,15 +112,15 @@ class ZenodoArtifactTests(unittest.TestCase):
                 archive.writestr("published/targetscan_standardized.tsv", payload)
             predictions = {
                 "custom": {
-                    "predictor_output_path": "$FUNMIRBENCH_USER_PREDICTORS/custom.tsv",
+                    "predictor_output_path": "$FUNMIREVAL_USER_PREDICTORS/custom.tsv",
                 },
                 "targetscan": {
                     "predictor_output_path": str(published_destination),
                 },
             }
             registry = {
-                "fun-miRBench_standardized_predictions.zip": {
-                    "filename": "fun-miRBench_standardized_predictions.zip",
+                "fun-miREval_standardized_predictions.zip": {
+                    "filename": "fun-miREval_standardized_predictions.zip",
                     "checksum": "",
                     "url": "https://example.test/predictions.zip",
                 }
@@ -129,9 +129,9 @@ class ZenodoArtifactTests(unittest.TestCase):
             try:
                 with patch.dict(
                     os.environ,
-                    {"FUNMIRBENCH_USER_PREDICTORS": str(user_dir)},
+                    {"FUNMIREVAL_USER_PREDICTORS": str(user_dir)},
                 ), patch(
-                    "funmirbench.predictor_store._download_archive",
+                    "funmireval.predictor_store._download_archive",
                     return_value=archive_path,
                 ):
                     sync_zenodo_predictors(
@@ -143,7 +143,7 @@ class ZenodoArtifactTests(unittest.TestCase):
 
                 self.assertEqual(user_destination.read_bytes(), b"user predictor\n")
                 self.assertEqual(published_destination.read_bytes(), payload)
-                self.assertFalse((repo / "$FUNMIRBENCH_USER_PREDICTORS").exists())
+                self.assertFalse((repo / "$FUNMIREVAL_USER_PREDICTORS").exists())
             finally:
                 published_destination.unlink(missing_ok=True)
                 published_destination.parent.rmdir()
@@ -159,13 +159,13 @@ class ZenodoArtifactTests(unittest.TestCase):
             }
 
             with patch(
-                "funmirbench.predictor_store.requests.get",
+                "funmireval.predictor_store.requests.get",
                 return_value=FailingResponse(b""),
             ), self.assertRaisesRegex(requests.ConnectionError, "interrupted"):
                 _download_archive(meta, directory=directory, timeout=10)
 
             self.assertEqual(
-                list(directory.glob(".funmirbench_predictors.*.zip")),
+                list(directory.glob(".funmireval_predictors.*.zip")),
                 [],
             )
 
@@ -180,7 +180,7 @@ class ZenodoArtifactTests(unittest.TestCase):
             archive.unlink()
             meta = {"filename": "benchmark_data.zip", "url": "https://example.org/benchmark_data.zip", "size": len(payload)}
             registry = {"benchmark_data.zip": {**meta, "checksum": "md5:" + hashlib.md5(payload).hexdigest()}}
-            with patch("funmirbench.predictor_store.requests.get", return_value=FakeResponse(payload)) as get:
+            with patch("funmireval.predictor_store.requests.get", return_value=FakeResponse(payload)) as get:
                 final = sync_benchmark_data(repo=repo, registry=registry)
                 self.assertEqual(sync_benchmark_data(repo=repo, registry=registry), final)
             self.assertEqual(get.call_count, 1)
@@ -189,7 +189,7 @@ class ZenodoArtifactTests(unittest.TestCase):
             self.assertEqual([p.name for p in final.parent.iterdir()], ["benchmark_data"])
             # An existing folder, such as tables built from reads, is only replaced on request.
             (final / "own.tsv").write_text("x")
-            with patch("funmirbench.predictor_store.requests.get", return_value=FakeResponse(payload)):
+            with patch("funmireval.predictor_store.requests.get", return_value=FakeResponse(payload)):
                 sync_benchmark_data(repo=repo, registry=registry)
                 self.assertTrue((final / "own.tsv").exists())
                 sync_benchmark_data(repo=repo, registry=registry, force=True)
@@ -205,7 +205,7 @@ class ZenodoArtifactTests(unittest.TestCase):
             name = "targetscan_family_expanded_standardized.tsv.gz"
             registry = {name: {"filename": name, "url": "https://example.org/x", "size": len(payload),
                                "checksum": "md5:" + hashlib.md5(payload).hexdigest()}}
-            with patch("funmirbench.predictor_store.requests.get", return_value=FakeResponse(payload)):
+            with patch("funmireval.predictor_store.requests.get", return_value=FakeResponse(payload)):
                 path = sync_family_expanded_targetscan(repo=repo, registry=registry)
             self.assertEqual(path.read_bytes(), b"scores")
             self.assertEqual([p.name for p in path.parent.iterdir()], ["expanded.tsv"])

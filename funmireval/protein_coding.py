@@ -1,4 +1,4 @@
-"""Protein-coding gene-set helpers for benchmark evaluation."""
+"""Protein-coding gene-set helpers for functional evaluation."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Cache the per-gene benchmark tables and the family-expanded TargetScan scores from their Zenodo record."""
+"""Cache the per-gene experimental reference tables and the family-expanded TargetScan scores from their Zenodo record."""
 
 from __future__ import annotations
 
@@ -11,9 +11,9 @@ import zipfile
 
 import pandas as pd
 
-from funmirbench.benchmark_config import resolve_predictor_output_path
-from funmirbench.predictor_store import _download_archive, repo_root
-from funmirbench.zenodo_store import BENCHMARK_DATA_RECORD, fetch_zenodo_file_registry
+from funmireval.benchmark_config import resolve_predictor_output_path
+from funmireval.predictor_store import _download_archive, repo_root
+from funmireval.zenodo_store import BENCHMARK_DATA_RECORD, fetch_zenodo_file_registry
 
 logger = logging.getLogger(__name__)
 
@@ -37,7 +37,7 @@ def sync_benchmark_data(
     """Ensure data/benchmark_data is available locally; an existing folder is kept unless force is set."""
     destination = (repo or repo_root()).resolve() / BENCHMARK_DATA_DIR
     if destination.exists() and not force:
-        logger.info("Benchmark tables already present: %s", destination)
+        logger.info("Experimental reference tables already present: %s", destination)
         return destination
     destination.parent.mkdir(parents=True, exist_ok=True)
     archive = _download_archive(_registry(registry, timeout)[BENCHMARK_DATA_ARCHIVE], directory=destination.parent,

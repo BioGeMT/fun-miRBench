@@ -30,7 +30,7 @@ logger = logging.getLogger("pipeline")
 
 
 def parse_args(root: Path) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Standardize miRBind2 predictions for fun-miRBench.")
+    parser = argparse.ArgumentParser(description="Standardize miRBind2 predictions for fun-miREval.")
     add_standard_pipeline_args(
         parser,
         tool_id="mirbind2",

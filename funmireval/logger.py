@@ -1,4 +1,4 @@
-"""Centralized logging configuration for fun-miRBench."""
+"""Centralized logging configuration for fun-miREval."""
 
 from __future__ import annotations
 

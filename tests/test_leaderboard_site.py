@@ -8,7 +8,7 @@ import unittest
 import pandas as pd
 import yaml
 
-from funmirbench import plots
+from funmireval import plots
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCRIPT_PATH = ROOT / "leaderboard/scripts/process_submission.py"

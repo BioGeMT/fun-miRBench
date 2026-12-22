@@ -1,11 +1,11 @@
-"""Add one OE experiment, from raw reads or a count matrix, to the benchmark tables.
+"""Add one OE experiment, from raw reads or a count matrix, to the experimental reference tables.
 
 Both routes reach the same DESeq2 fit and the same labels as the published experiments. The table goes to
-<benchmark data>/genes/, with its rows in experiments.tsv, comparisons.tsv and the manifest. A miRNA new to the benchmark
+<reference data>/genes/, with its rows in experiments.tsv, comparisons.tsv and the manifest. A miRNA new to the reference data
 gets its miRBase sequence added to metadata/benchmark_mirnas.tsv.
 
 Usage:
-  uv run funmirbench-add --config my_experiment.yaml
+  uv run fun-mireval-add --config my_experiment.yaml
 """
 from __future__ import annotations
 
@@ -19,8 +19,8 @@ import sys
 
 import pandas as pd
 
-from funmirbench.experiments_pipeline import load_yaml, repo_root, run_ingestion_config, write_json
-from funmirbench.logger import parse_log_level, setup_logging
+from funmireval.experiments_pipeline import load_yaml, repo_root, run_ingestion_config, write_json
+from funmireval.logger import parse_log_level, setup_logging
 
 sys.path.insert(0, str(repo_root() / "pipelines/processing/src"))  # the labelling step is shared with the full rebuild
 from build_benchmark_data import build_manifest, run_one, sha256  # noqa: E402
@@ -60,7 +60,7 @@ def replace_table(table: pd.DataFrame, path: pathlib.Path) -> None:
 
 
 def add_mirna(name: str, mirnas_path: pathlib.Path, mature_fasta: pathlib.Path) -> bool:
-    """Adds the miRNA if it is new to the benchmark; returns whether it was added."""
+    """Adds the miRNA if it is new to the reference data; returns whether it was added."""
     mirnas = pd.read_csv(mirnas_path, sep="\t", keep_default_na=False)
     if name in set(mirnas.mirna_name):
         return False
@@ -108,7 +108,7 @@ def add_experiment(config_path: pathlib.Path, benchmark_data: pathlib.Path, repo
     row = run_one(next(fit.itertuples(index=False)), genes=repo / GENES, out=benchmark_data, rscript=rscript)
     if row["n_eligible"] == 0:
         (benchmark_data / row["table"]).unlink()
-        raise ValueError("No gene of the benchmark gene list has a usable estimate. Counts need Ensembl gene IDs without "
+        raise ValueError("No gene in the fixed gene universe has a usable estimate. Counts need Ensembl gene IDs without "
                          "version suffixes, such as ENSG00000141510.")
 
     mirnas_before = (repo / MIRNAS).read_bytes()
@@ -143,7 +143,7 @@ def add_experiment(config_path: pathlib.Path, benchmark_data: pathlib.Path, repo
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Add one OE experiment to the benchmark tables.")
+    parser = argparse.ArgumentParser(description="Add one OE experiment to the experimental reference tables.")
     parser.add_argument("--config", type=pathlib.Path, required=True)
     parser.add_argument("--benchmark-data", type=pathlib.Path, default=pathlib.Path("data/benchmark_data"))
     parser.add_argument("--log-level", default="INFO", choices=["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"])
